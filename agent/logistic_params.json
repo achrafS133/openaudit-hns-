@@ -1,0 +1,29 @@
+{
+  "numeric": [
+    "consumption_gap_pct",
+    "idle_time_pct",
+    "load_variability_pct"
+  ],
+  "mean": [
+    38.75794444444444,
+    34.91416666666667,
+    46.23444444444444
+  ],
+  "scale": [
+    22.62084420266755,
+    19.930191903380045,
+    26.19729231602682
+  ],
+  "intercept": -0.2959529596699457,
+  "coefficients": {
+    "consumption_gap_pct": 1.642639209985936,
+    "idle_time_pct": 1.287551716849868,
+    "load_variability_pct": 1.0406862819985325
+  },
+  "segment_coefficients": {
+    "ligne_A": -0.3595687199881358,
+    "ligne_B": -0.20819064616014527,
+    "ligne_C": 0.28468651531966443
+  },
+  "note": "Linear contributions explain the logistic logit. The displayed score and rank come from submission.csv."
+}

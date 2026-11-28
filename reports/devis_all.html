@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<title>Devis d'audit OA-GLOBAL</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #eef2f7; color: #152338; }
+.sheet { max-width: 860px; margin: 24px auto; background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 40px rgba(15,35,56,.12); }
+.head { display: flex; justify-content: space-between; align-items: flex-start; padding: 32px 40px; background: linear-gradient(135deg,#0f2744,#1f4e79); color: white; }
+.brand { font-size: 26px; font-weight: 700; letter-spacing: .5px; }
+.brand span { color: #f2b45c; }
+.head small { color: #cfe0f2; display: block; margin-top: 4px; }
+.meta { text-align: right; font-size: 13px; line-height: 1.7; }
+.meta b { font-size: 15px; }
+.body { padding: 28px 40px 40px; }
+.parties { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+.party { background: #f6f9fc; border-radius: 12px; padding: 14px 16px; font-size: 14px; }
+.party h3 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #5c6b80; }
+.kpis { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-bottom: 22px; }
+.kpi { border: 1px solid #e3eaf3; border-radius: 12px; padding: 12px; }
+.kpi span { display: block; font-size: 12px; color: #5c6b80; }
+.kpi b { font-size: 20px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid #e8eef5; font-size: 14px; vertical-align: top; }
+th { background: #0f2744; color: white; font-size: 12px; letter-spacing: .04em; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+small { color: #6a7890; }
+tfoot td { font-weight: 700; border-top: 2px solid #0f2744; }
+.assumption { margin-top: 18px; font-size: 13px; background: #fff6e9; border-left: 4px solid #f2b45c; border-radius: 8px; padding: 12px 16px; }
+.note { margin-top: 18px; font-size: 12px; color: #5c6b80; }
+</style>
+</head>
+<body>
+<div class="sheet">
+<div class="head">
+<div>
+<div class="brand">Open<span>Audit</span></div>
+<small>Priorisation des audits énergétiques · Dislog / DMD</small>
+</div>
+<div class="meta">
+<b>Devis OA-GLOBAL</b><br>
+Émis le 2026-11-28<br>
+Périmètre : fenêtre d&#x27;évaluation
+</div>
+</div>
+<div class="body">
+<div class="parties">
+<div class="party"><h3>Prestataire</h3>OpenAudit<br><small>Assistant d'audit local</small></div>
+<div class="party"><h3>Client</h3>Dislog / DMD<br><small>Responsable d'audit énergétique</small></div>
+</div>
+<div class="kpis">
+<div class="kpi"><span>Shifts analysés</span><b>600</b></div>
+<div class="kpi"><span>Score moyen</span><b>0.460</b></div>
+<div class="kpi"><span>Part à risque</span><b>47.2%</b></div>
+<div class="kpi"><span>Audits proposés</span><b>3</b></div>
+</div>
+<table>
+<thead>
+<tr><th>#</th><th>Shift prioritaire</th><th>Prestation</th><th class="num">Durée</th><th class="num">Montant</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>energy-loss-2247<br><small>ligne_B · rang 1 · score 0.996</small></td><td>Relevé compteur + ligne de base énergie<br><small>verify the energy baseline and metering for this line</small></td><td class="num">4.0 h</td><td class="num">1 400 MAD</td></tr><tr><td>2</td><td>energy-loss-2229<br><small>ligne_C · rang 2 · score 0.994</small></td><td>Relevé compteur + ligne de base énergie<br><small>verify the energy baseline and metering for this line</small></td><td class="num">4.0 h</td><td class="num">1 400 MAD</td></tr><tr><td>3</td><td>energy-loss-2394<br><small>ligne_B · rang 3 · score 0.992</small></td><td>Revue arrêts / mise en veille<br><small>check shutdown / standby procedures, reduce idle time</small></td><td class="num">4.0 h</td><td class="num">1 400 MAD</td></tr>
+</tbody>
+<tfoot>
+<tr><td colspan="3">Total</td><td class="num">12.0 h</td><td class="num">4 200 MAD</td></tr>
+</tfoot>
+</table>
+<div class="assumption">
+Hypothèses de chiffrage : 4.0 h par audit, 350 MAD/h.
+Ces paramètres sont saisis par l'utilisateur, pas calculés par le modèle.
+</div>
+<p class="note">Données synthétiques : les résultats ne mesurent pas une performance réelle.
+Le score est une priorité d'audit, pas un arrêt de ligne. Décision finale : responsable d'audit.</p>
+</div>
+</div>
+</body>
+</html>
