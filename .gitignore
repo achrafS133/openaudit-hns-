@@ -6,3 +6,5 @@ venv/
 .env
 *.log
 .cursor/
+.ipynb_checkpoints/
+.DS_Store

@@ -1,0 +1,15 @@
+# Ports printed by streamlit: app 8501 (default), agent dashboard 8502.
+APP_PORT=8501
+AGENT_PORT=8502
+PY=.venv/Scripts/python
+
+.PHONY: app agent test
+
+app:
+	$(PY) -m streamlit run app.py --server.port $(APP_PORT) --server.headless true
+
+agent:
+	$(PY) -m streamlit run agent/dashboard.py --server.port $(AGENT_PORT) --server.headless true
+
+test:
+	$(PY) -m pytest -q
