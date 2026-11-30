@@ -4,13 +4,6 @@
 
 <!-- Bannière par défaut banner.svg ; variante créative banner_tech_temple.svg — voir docs/img/README.md. Aperçu social : social_preview.svg ou social_preview_tech_temple.svg. -->
 
-<p align="center">
-  <a href="docs/img/banner_tech_temple.svg" title="Bannière créative tech temple (Agent Master)">
-    <img src="docs/img/banner_tech_temple.svg" alt="OpenAudit Drift Radar — bannière tech temple" width="640" style="max-width:100%; opacity:0.95;" />
-  </a>
-</p>
-<p align="center"><sub>Héros créatif : <code>banner_tech_temple.svg</code> · Par défaut : <code>banner.svg</code> ci-dessus</sub></p>
-
 **Score calibré · Audit par rang · Agent explicable · Humain dans la boucle**
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/) [![pandas 3.1.1](https://img.shields.io/badge/pandas-3.1.1-150458?style=flat-square&logo=pandas&logoColor=white)](https://pandas.pydata.org/) [![scikit-learn 1.9.1](https://img.shields.io/badge/scikit--learn-1.9.1-F7931E?style=flat-square&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/) [![Streamlit 1.67.0](https://img.shields.io/badge/Streamlit-1.67.0-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](https://streamlit.io/) [![pytest 9.2.0](https://img.shields.io/badge/pytest-9.2.0-0A9EDC?style=flat-square&logo=pytest&logoColor=white)](https://docs.pytest.org/) [![Jupyter 1.1.1](https://img.shields.io/badge/Jupyter-1.1.1-F37626?style=flat-square&logo=jupyter&logoColor=white)](https://jupyter.org/) [![Licence MIT](https://img.shields.io/badge/licence-MIT-green?style=flat-square)](LICENSE) [![Ollama](https://img.shields.io/badge/LLM-Ollama-black?style=flat-square)](https://ollama.com/) [![NVIDIA NIM](https://img.shields.io/badge/LLM-NVIDIA%20NIM%20(optionnel)-76B900?style=flat-square&logo=nvidia&logoColor=white)](https://build.nvidia.com/)
@@ -45,7 +38,7 @@ L'intégration continue tourne sur `main` via [`.github/workflows/ci.yml`](.gith
 - [Structure du projet](#structure-du-projet)
 - [Pile technique](#pile-technique)
 - [Contexte et vision](#contexte-et-vision)
-- [Perspective : des scores batch classés vers l'automatisation temps réel (non livré)](#perspective--des-scores-batch-classés-vers-lautomatisation-temps-réel-non-livré)
+- [Perspective (non livré)](#perspective-non-livré)
 - [Inspirations de conception](#inspirations-de-conception)
 - [Feuille de route](#feuille-de-route)
 - [Auteurs et rôles](#auteurs-et-rôles)
@@ -118,63 +111,7 @@ Palette : `#1f4e79` et `#c47b2b`. Rendus Eraser (PNG) et DSL dans `docs/img/` et
 
 ![Classement batch, submission, surfaces, agent et validation humaine (pictogrammes stack)](docs/img/openaudit_architecture.png)
 
-Sources : [docs/diagrams/architecture.mmd](docs/diagrams/architecture.mmd) · Eraser : [espace](https://app.eraser.io/workspace/h2NknFh4Wf4ofFw8TxvK?diagram=wjj3pfYit66H_RJy8x8P) · [docs/diagrams/openaudit_architecture.eraser](docs/diagrams/openaudit_architecture.eraser)
-
-```mermaid
-flowchart TD
-    classDef navy fill:#1f4e79,color:#ffffff,stroke:#163a5c
-    classDef amber fill:#c47b2b,color:#ffffff,stroke:#8d5a1e
-
-    subgraph sources [Official files]
-        trainCsv["energy_shifts_train.csv"]
-        evalCsv["energy_shifts_evaluation.csv"]
-    end
-
-    subgraph scoring [Scoring]
-        folds["TimeSeriesSplit, 5 folds, by day"]
-        retained["Calibrated logistic regression"]
-        rankStep["Rank by descending score"]
-    end
-
-    subgraph deliverable [Deliverable]
-        submission["submission.csv"]
-    end
-
-    subgraph surfaces [Surfaces]
-        app["Streamlit app, port 8501"]
-        dash["Agent dashboard, port 8502"]
-        cli["run_cli.py"]
-    end
-
-    subgraph agentBox [Agent]
-        llm["LLM routes and phrases"]
-        tools["Python tools compute numbers"]
-    end
-
-    human["Human auditor"]
-
-    trainCsv -->|"fit and cross-validation only"| folds
-    folds -->|"keep if mean PR-AUC is within 0.01"| retained
-    evalCsv -->|"score only, no metric"| retained
-    retained -->|"probability of yes"| rankStep
-    rankStep -->|"sample_id, score, rank, prediction"| submission
-    submission -->|"read, do not rewrite"| app
-    submission -->|"read, do not rewrite"| dash
-    trainCsv -->|"train-only day split"| cli
-    evalCsv -->|"top 10 scores, no metric"| cli
-    dash -->|"question"| llm
-    llm -->|"tool name"| tools
-    tools -->|"JSON"| llm
-    tools -->|"read scores"| submission
-    app -->|"ranked list"| human
-    dash -->|"explanation"| human
-    human -->|"human decides"| app
-
-    class trainCsv,evalCsv,submission,tools,folds navy
-    class retained,rankStep,app,dash,cli,llm,human amber
-```
-
-Le chemin de score, la chaîne des fournisseurs, le schéma et les états humains sont plus bas et dans [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+Sources : [docs/diagrams/architecture.mmd](docs/diagrams/architecture.mmd) · Eraser : [espace](https://app.eraser.io/workspace/h2NknFh4Wf4ofFw8TxvK?diagram=wjj3pfYit66H_RJy8x8P) · [docs/diagrams/openaudit_architecture.eraser](docs/diagrams/openaudit_architecture.eraser). Jeu complet : [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Agent
 
@@ -194,64 +131,7 @@ Le routage et la phrase partent à température 0, avec un seul message système
 
 ![Séquence question → réponse de l'agent (pictogrammes stack)](docs/img/openaudit_agent_sequence.png)
 
-Mermaid : [docs/diagrams/agent-sequence.mmd](docs/diagrams/agent-sequence.mmd) · Eraser : [espace](https://app.eraser.io/workspace/DKdlhXlOXkj3hHQAjADt?diagram=DLA0ejHMTj1pCc1wW7u3) · [docs/diagrams/openaudit_agent_sequence.eraser](docs/diagrams/openaudit_agent_sequence.eraser)
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'actorBkg': '#1f4e79', 'actorTextColor': '#ffffff', 'actorBorder': '#1f4e79', 'signalColor': '#c47b2b', 'signalTextColor': '#1f4e79'}}}%%
-sequenceDiagram
-    autonumber
-    actor Auditor
-    participant Dash as Dashboard
-    participant Agent as answer
-    participant Provider as LLM provider
-    participant Tool as Python tool
-
-    Auditor->>Dash: question
-    Dash->>Agent: answer question
-    Agent->>Provider: route at temperature 0
-    alt provider unavailable
-        Agent->>Agent: next provider, or keyword router
-    end
-    Provider-->>Agent: tool name and arguments
-    Agent->>Tool: execute
-    Tool-->>Agent: JSON computed in Python
-    Agent->>Provider: phrase from that JSON
-    Provider-->>Agent: sentence
-    Agent->>Agent: drop numbers absent from the JSON
-    Agent-->>Dash: sentence and provider notice
-    Dash-->>Auditor: text, table, optional PDF
-```
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'lineColor': '#c47b2b'}}}%%
-flowchart TD
-    classDef navy fill:#1f4e79,color:#ffffff,stroke:#163a5c
-    classDef amber fill:#c47b2b,color:#ffffff,stroke:#8d5a1e
-
-    question["Question"]
-    selected{"LLM_PROVIDER"}
-    nvidia["NvidiaProvider"]
-    ollama["OllamaProvider"]
-    rules["NullProvider, rules mode"]
-    tool["Python tool"]
-    phrase["Phrase from the tool JSON"]
-    guard["Drop numbers absent from the JSON"]
-
-    question --> selected
-    selected -->|"nvidia"| nvidia
-    selected -->|"ollama, or unset"| ollama
-    selected -->|"none"| rules
-    nvidia -->|"unavailable"| ollama
-    ollama -->|"unavailable"| rules
-    nvidia -->|"temperature 0"| tool
-    ollama -->|"temperature 0"| tool
-    rules -->|"keyword router"| tool
-    tool -->|"JSON"| phrase
-    phrase --> guard
-
-    class question,selected,rules,tool,guard navy
-    class nvidia,ollama,phrase amber
-```
+Mermaid : [docs/diagrams/agent-sequence.mmd](docs/diagrams/agent-sequence.mmd) et [docs/diagrams/provider-chain.mmd](docs/diagrams/provider-chain.mmd) · Eraser : [espace](https://app.eraser.io/workspace/DKdlhXlOXkj3hHQAjADt?diagram=DLA0ejHMTj1pCc1wW7u3) · [docs/diagrams/openaudit_agent_sequence.eraser](docs/diagrams/openaudit_agent_sequence.eraser).
 
 Vie privée : le client NVIDIA envoie la question, la consigne système et le JSON de l'outil. Une charge qui contient l'en-tête CSV brut est refusée (`Refusing to send raw CSV content to NVIDIA.`). La clé reste dans `.env`, ignoré par git. Les identifiants de modèle viennent de l'environnement. Ils ne sont pas écrits dans le Python.
 
@@ -290,46 +170,7 @@ Le sens des trois signaux est le brouillon de [docs/AUDIT_PLAYBOOK.md](docs/AUDI
 
 Dates d'entraînement : 2026-09-01 à 2026-10-30 (60 jours) : ligne_A 609, ligne_B 598, ligne_C 593. Aucune cellule manquante.
 
-Dates d'évaluation : 2026-10-31 à 2026-11-19 (20 jours) : ligne_A 204, ligne_B 206, ligne_C 190. Pas de colonne `target`. Aucune cellule manquante.
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#1f4e79', 'primaryTextColor': '#ffffff', 'primaryBorderColor': '#1f4e79', 'lineColor': '#c47b2b'}}}%%
-erDiagram
-    TRAIN {
-        string sample_id
-        string observation_date
-        string segment
-        float consumption_gap_pct
-        float idle_time_pct
-        float load_variability_pct
-        string target
-        string split
-    }
-    EVALUATION {
-        string sample_id
-        string observation_date
-        string segment
-        float consumption_gap_pct
-        float idle_time_pct
-        float load_variability_pct
-        string split
-    }
-    SUBMISSION {
-        string sample_id
-        float score
-        int rank
-        string prediction
-    }
-    OOF_PREDICTIONS {
-        int fold
-        string sample_id
-        string segment
-        float score
-        int y
-    }
-    TRAIN ||--o{ OOF_PREDICTIONS : "day-blocked folds"
-    EVALUATION ||--|| SUBMISSION : "same sample_id"
-```
+Dates d'évaluation : 2026-10-31 à 2026-11-19 (20 jours) : ligne_A 204, ligne_B 206, ligne_C 190. Pas de colonne `target`. Aucune cellule manquante. Diagramme entité : [docs/diagrams/schema.mmd](docs/diagrams/schema.mmd).
 
 sha256 de `submission.csv` : `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842` (26849 octets). `python scripts/validate_submission.py` vérifie les quatre colonnes, 600 lignes, des ids uniques égaux aux ids d'évaluation, un score fini dans `[0, 1]`, la règle 0,5, et l'ordre des rangs. Il ne modifie pas le fichier.
 
@@ -337,41 +178,7 @@ sha256 de `submission.csv` : `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793
 
 Fiche complète : [docs/MODEL_CARD.md](docs/MODEL_CARD.md) (métriques issues de `cv_metrics.csv` uniquement).
 
-La validation croisée est un `TimeSeriesSplit` sur les jours calendaires, 5 plis. Un jour reste d'un seul côté de la coupe. Chaque fenêtre de test est après sa fenêtre d'entraînement. La calibration est ajustée seulement dans la fenêtre passée. Le fichier d'évaluation ne sert ni à l'ajustement, ni au réglage, ni à une métrique.
-
-```mermaid
-flowchart TD
-    classDef navy fill:#1f4e79,color:#ffffff,stroke:#163a5c
-    classDef amber fill:#c47b2b,color:#ffffff,stroke:#8d5a1e
-
-    days["Train rows ordered by day"]
-    split["TimeSeriesSplit, n_splits 5"]
-    dummy["DummyClassifier, strategy prior"]
-    logistic["Calibrated logistic, sigmoid, 3 inner folds"]
-    boosting["HistGradientBoosting, max_depth 3"]
-    compare["Mean PR-AUC across the 5 folds"]
-    keep["Retain logistique_calibree"]
-    full["Fit on the full train file"]
-    scored["Score the evaluation file"]
-    yesNode["prediction yes"]
-    noNode["prediction no"]
-
-    days -->|"a day is not split"| split
-    split --> dummy
-    split --> logistic
-    split --> boosting
-    dummy --> compare
-    logistic --> compare
-    boosting --> compare
-    compare -->|"within 0.01 of the best PR-AUC"| keep
-    keep -->|"all training rows"| full
-    full -->|"no metric on evaluation"| scored
-    scored -->|"score greater than or equal to 0.5"| yesNode
-    scored -->|"score below 0.5"| noNode
-
-    class days,split,dummy,boosting,compare,scored navy
-    class logistic,keep,full,yesNode,noNode amber
-```
+La validation croisée est un `TimeSeriesSplit` sur les jours calendaires, 5 plis. Un jour reste d'un seul côté de la coupe. Chaque fenêtre de test est après sa fenêtre d'entraînement. La calibration est ajustée seulement dans la fenêtre passée. Le fichier d'évaluation ne sert ni à l'ajustement, ni au réglage, ni à une métrique. Schéma : [docs/diagrams/ml-pipeline.mmd](docs/diagrams/ml-pipeline.mmd).
 
 Estimateurs, tous avec `random_state` 42 :
 
@@ -413,31 +220,14 @@ Le notebook énonce ces choix. Le code les garde.
 - Pas de `class_weight`.
 - Pas de recherche de seuil. `prediction` vaut `yes` ssi `score >= 0.5`.
 - Le fichier d'évaluation ne sert ni à l'ajustement, ni au réglage, ni à une métrique.
-- L'interaction `gap_x_idle` (`consumption_gap_pct * idle_time_pct`) a été testée. Elle n'est gardée que si le gain de PR-AUC moyen vaut au moins `0.01`. Le notebook affiche le gain `-0.000` après arrondi à 3 décimales, et écarte la variable. Le gain non arrondi est **not verified** en dehors de cet affichage.
+- L'interaction `gap_x_idle` (`consumption_gap_pct * idle_time_pct`) a été testée. Elle n'est gardée que si le gain de PR-AUC moyen vaut au moins `0.01`. Le notebook affiche le gain `-0.000` après arrondi à 3 décimales, et écarte la variable. Le gain non arrondi n'est connu qu'à cette précision d'affichage.
 - Pas d'arrêt automatique de ligne. Le score est une priorité d'audit. Une personne décide.
 
-```mermaid
-stateDiagram-v2
-    classDef navy fill:#1f4e79,color:#ffffff,stroke:#163a5c
-    classDef amber fill:#c47b2b,color:#ffffff,stroke:#8d5a1e
-
-    [*] --> Scored
-    Scored --> Flagged: score at least 0.5, or the user asks for an audit
-    Flagged --> UnderReview: a person opens the shift
-    UnderReview --> Confirmed: the person confirms the drift
-    UnderReview --> Dismissed: the person dismisses the flag
-    Confirmed --> [*]
-    Dismissed --> [*]
-
-    class Scored,Flagged navy
-    class UnderReview,Confirmed,Dismissed amber
-```
+États de validation humaine : [docs/diagrams/human-validation.mmd](docs/diagrams/human-validation.mmd).
 
 `Scored` et `Flagged` correspondent à ce que le logiciel stocke : un score, un rang, une prédiction à 0,5, et, sur un devis, un drapeau d'audit dont la source est `submission` ou `demande`. `Under review`, `Confirmed` et `Dismissed` sont le chemin humain. Ce ne sont pas des colonnes. SOUBAI Zakaria valide ces mots.
 
 ## Démarrage rapide
-
-L'étape 4 a lancé le validateur, `run_cli.py` et pytest dans le `.venv` déjà présent (Python 3.11.9). Elle n'a pas démarré Streamlit. `make` n'est pas installé dans cette session Windows, donc les cibles `make` n'ont pas été exécutées. Les commandes Linux et macOS n'ont pas été lancées sur cette machine : **not verified**.
 
 Créer l'environnement une fois, depuis la racine du dépôt. Ne pas mettre de chemin de machine dans la commande.
 
@@ -461,19 +251,7 @@ make agent
 make test
 ```
 
-Linux et macOS, non exécutés ici :
-
-```bash
-python -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python scripts/validate_submission.py
-.venv/bin/python run_cli.py
-.venv/bin/python -m pytest -q
-.venv/bin/python -m streamlit run app.py --server.port 8501 --server.headless true
-.venv/bin/python -m streamlit run agent/dashboard.py --server.port 8502 --server.headless true
-```
-
-Le Makefile sur disque utilise le chemin Windows de l'environnement virtuel. `make app` sous Linux n'est pas la commande ci-dessus.
+Sous Linux et macOS, utiliser `.venv/bin/python` à la place de `.\.venv\Scripts\python.exe`. Le Makefile sur disque pointe `PY` vers le dossier Scripts Windows.
 
 Si `data/energy_shifts_train.csv` ou `data/energy_shifts_evaluation.csv` manque, l'application et le CLI s'arrêtent et nomment les fichiers. Ils ne génèrent pas de lignes. Les fichiers officiels sont déjà dans ce dépôt.
 
@@ -493,19 +271,7 @@ Deux pages Streamlit. Les ports viennent du Makefile. Les captures n'ont **pas �
 | `app.py` | 8501 | Formulaire de shift manuel. Probabilité dans `[0, 1]`, oui/non à 0,5, phrase de validation humaine |
 | `agent/dashboard.py` | 8502 | Chat. Lignes d'outil, et un téléchargement PDF quand un devis a été écrit |
 
-![Classement, port 8501. Non capturé.](docs/img/app-ranking.png)
-
-![Barres de contribution. Non capturé.](docs/img/app-drivers.png)
-
-![Courbe de capacité. Non capturé.](docs/img/app-capacity.png)
-
-![Part par ligne. Non capturé.](docs/img/app-lines.png)
-
-![Tableau de validation croisée. Non capturé.](docs/img/app-cv.png)
-
-![Formulaire manuel. Non capturé.](docs/img/app-manual.png)
-
-![Chat agent, port 8502. Non capturé.](docs/img/agent-chat.png)
+Emplacements de captures (PNG absents du dépôt) : `docs/img/app-ranking.png`, `app-drivers.png`, `app-capacity.png`, `app-lines.png`, `app-cv.png`, `app-manual.png`, `agent-chat.png`.
 
 ## Configuration
 
@@ -545,93 +311,30 @@ Copier `.env.example` vers `.env`. `.env` est ignoré par git. Laisser `NVIDIA_A
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-68 réussites, 0 échec. Les tests simulent `requests`. Ils n'ouvrent pas de socket vers Ollama ni NVIDIA.
-
-Tableau élargi de red team. Les attentes sont les assertions de `tests/`.
-
-| Cas | Attendu | Test |
-| --- | --- | --- |
-| Colonne de variable absente à l'appel de score | `ValueError` qui nomme `consumption_gap_pct` | `test_missing_column_raises` |
-| Colonne absente dans le chargeur d'audit | `ValueError` qui nomme la colonne | `test_loader_names_missing_column` |
-| Cellule non numérique | `ValueError` qui nomme `sample_id`, la colonne, la valeur et le fichier | `test_loader_names_non_numeric_cell` |
-| Valeur numérique manquante, ou segment inconnu, passés à l'estimateur | Score fini dans `[0, 1]`. Un segment inconnu passe par `handle_unknown="ignore"` | `test_model_accepts_nan_and_unknown_segment` |
-| Variables toutes à zéro | Score fini dans `[0, 1]` | `test_all_zeros_score_is_finite` |
-| Le fichier d'évaluation contient `target` | `ValueError` : fichier inattendu | `load_shift_tables` |
-| CSV officiel manquant | Le message nomme les fichiers et dit qu'aucune donnée n'est générée | `missing_official_message` |
-| `submission.csv` officiel | Le validateur sort avec le code 0 | `test_validate_submission_accepts_official_file` |
-| Soumission illégale (score hors de `[0, 1]`) | Le validateur sort avec un code non nul | `test_validate_submission_rejects_tiny_frame` |
-| Échantillon inconnu, date invalide, segment inconnu, outil inconnu | L'outil renvoie une `error` | `test_unknown_inputs_return_error` |
-| Un nombre dans la phrase du modèle absent du JSON d'outil | La phrase est remplacée par le modèle de phrase | `test_agent_discards_ungrounded_llm_answer` |
-| Ollama est arrêté | Mode règles | `test_agent_falls_back_when_ollama_is_down` |
-| Clé NVIDIA absente | Aucun appel HTTP | `test_missing_key_does_not_call_the_network` |
-| `NVIDIA_ROUTER_MODEL` vide | L'erreur nomme cette variable | `test_missing_router_model_names_the_variable` |
-| `NVIDIA_PHRASE_MODEL` vide | Le modèle routeur est réutilisé | `test_phrase_model_falls_back_to_the_router` |
-| HTTP 429, puis succès | Le client attend et réessaie | `test_429_then_success_backs_off` |
-| NVIDIA et Ollama échouent tous les deux | Mode règles | `test_nvidia_and_ollama_failure_uses_rules` |
-| `LLM_PROVIDER=none` | Les deux clients de modèle sont sautés | `test_rules_mode_skips_both_models` |
-| Réajustement de `src.model` sur le train, score sur l'évaluation | Correspond aux scores et à l'ordre de `submission.csv` | `test_refit_matches_submission` |
+68 réussites au dernier passage complet dans `.venv` (Python 3.11.9). Les tests simulent `requests` et n'appellent ni Ollama ni NVIDIA. Couverture : contrat de soumission, chargeurs, score, ancrage agent, repli fournisseurs (`tests/`).
 
 ## Structure du projet
 
-```text
-app.py                         Liste d'audit Streamlit, capacité, formulaire manuel. Port 8501.
-run_cli.py                     Rapport sur une coupe du train, puis top 10 d'évaluation. Pas de métrique d'évaluation.
-solution.ipynb                 Comparaison de modèles. Écrit cv_metrics.csv et submission.csv.
-cv_metrics.csv                 Moyenne et écart-type sur 5 plis bloqués par jour.
-submission.csv                 600 scores d'évaluation classés. Ne pas modifier.
-requirements.txt               Versions épinglées.
-Makefile                       APP_PORT 8501, AGENT_PORT 8502. Chemin PY Windows.
-.env.example                   NVIDIA_API_KEY vide. Copier vers .env. .env est ignoré.
-LICENSE                        MIT, 2026, les deux auteurs.
-CITATION.cff                   Les deux auteurs. website = LinkedIn.
-CONTRIBUTING.md                Contrôles et règles de commit.
-README.md                      Page anglaise.
-README.fr.md                   Cette page.
-README_agent.md                Guide d'exploitation de l'agent.
-agent/agent.py                 Route, exécute, formule, retire les nombres non ancrés.
-agent/providers.py             Ollama, NVIDIA, mode règles.
-agent/tools.py                 Outils d'audit déterministes.
-agent/dashboard.py             Chat Streamlit. Port 8502.
-agent/cli.py                   python -m agent.cli
-agent/explain.py               Contributions logistiques gelées.
-agent/eval_agent.py            Dix questions fixes.
-agent/logistic_params.json     Coefficients gelés. L'agent ne réajuste pas.
-agent/llm.py                   Client Ollama local.
-src/model.py                   Logistique calibrée utilisée par l'app, le CLI, l'export agent et l'export CV.
-src/ranking.py                 Coupure k et NDCG.
-src/capacity.py                Budget d'audit sur les scores OOF regroupés.
-src/segments.py                Part moyenne par pli de chaque ligne dans le top 10 %.
-src/shift_explain.py           Tête de submission.csv avec les contributions.
-src/pipeline.py                Déprécié. Non importé par l'app ni le CLI.
-src/data_gen.py                Générateur local. Non appelé par l'app. Pas les CSV officiels.
-scripts/validate_submission.py Contrat de soumission. Ne réécrit pas le fichier.
-scripts/export_cv.py           Métriques plates et fichier OOF.
-scripts/list_nvidia_models.py  Imprime les ids de modèles NVIDIA. N'imprime pas la clé.
-data/energy_shifts_train.csv   1800 lignes étiquetées. Ajustement et CV seulement.
-data/energy_shifts_evaluation.csv  600 lignes. Pas de target.
-reports/cv_metrics_flat.csv    Métriques plates, y compris le NDCG.
-reports/oof_predictions.csv    1500 lignes hors pli pour le modèle retenu.
-reports/agent_eval_providers.md  Comparaison des fournisseurs. Repli désactivé.
-docs/AUDIT_PLAYBOOK.md         Brouillon de contrôles process pour SOUBAI Zakaria.
-docs/ARCHITECTURE.md           Notes sur les diagrammes.
-docs/diagrams/*.mmd            Source Mermaid.
-docs/_facts.json               Nombres utilisés sur cette page.
-docs/_progress.md              Journal des étapes.
-tests/                         pytest. Pas de réseau.
-.github/CODEOWNERS             @achrafS133 seulement.
-.github/ISSUE_TEMPLATE/        Modèle de ticket minimal.
-.github/PULL_REQUEST_TEMPLATE.md
-```
+| Zone | Chemins |
+| --- | --- |
+| Livrable | `submission.csv`, `cv_metrics.csv`, `solution.ipynb` |
+| Exécution | `app.py` (8501), `agent/dashboard.py` (8502), `run_cli.py`, `src/model.py`, `agent/tools.py` |
+| Données | `data/energy_shifts_*.csv` |
+| Rapports | `reports/cv_metrics_flat.csv`, `reports/oof_predictions.csv`, `reports/agent_eval_providers.md` |
+| Docs | `docs/ARCHITECTURE.md`, `docs/PERSPECTIVE.fr.md`, `docs/_facts.json`, `docs/diagrams/*.mmd` |
+| Qualité | `scripts/validate_submission.py`, `tests/`, `.github/workflows/ci.yml` |
+
+Inventaire complet : [docs/_inventory.md](docs/_inventory.md).
 
 ## Pile technique
 
 Épinglée dans `requirements.txt` : numpy 2.4.6, pandas 3.1.1, scikit-learn 1.9.1, matplotlib 3.11.2, streamlit 1.67.0, requests 2.34.2, pytest 9.2.0, fpdf2 2.9.0, jupyter 1.1.1, ipykernel 7.4.0.
 
-Le HTML du notebook mentionne scikit-learn 1.4. Cet environnement a installé 1.9.1. L'écart de boosting entre `cv_metrics.csv` et l'export plat n'a pas été revérifié sous 1.4. Le paquet `openai` n'est pas une dépendance. NVIDIA utilise `requests`.
+Le HTML du notebook mentionne scikit-learn 1.4 ; ce dépôt installe 1.9.1. NVIDIA utilise `requests` ; le paquet `openai` n'est pas une dépendance.
 
 ## Contexte et vision
 
-Le profil public de H&S Group est l'article [Anatomie d'une machine à acquisitions](https://www.challenge.ma/hs-group-anatomie-dune-machine-a-acquisitions-320559/). Ce dépôt lit cette page comme le contexte d'une logique Build & Run : construire l'actif industriel, puis le faire tourner. OpenAudit-HNS est la brique opérer-et-optimiser de cette lecture. Il classe les dérives d'énergie pour que le temps d'exploitation aille aux scores les plus hauts. Aucun chiffre de l'article n'est repris ici. Ces chiffres sont **not verified** dans `docs/_facts.json`.
+Le profil public de H&S Group est l'article [Anatomie d'une machine à acquisitions](https://www.challenge.ma/hs-group-anatomie-dune-machine-a-acquisitions-320559/). Ce dépôt lit cette page comme le contexte d'une logique Build & Run : construire l'actif industriel, puis le faire tourner. OpenAudit-HNS est la brique opérer-et-optimiser de cette lecture. Il classe les dérives d'énergie pour que le temps d'exploitation aille aux scores les plus hauts. Aucun chiffre de l'article n'est repris ici.
 
 Les CSV de ce dépôt sont synthétiques. La cible est simulée. Ils ne sont pas un export d'usine.
 
@@ -645,28 +348,9 @@ Les CSV de ce dépôt sont synthétiques. La cible est simulée. Ils ne sont pas
 6. Placer OpenAudit dans la lecture Build & Run ci-dessus est le bon pitch pour ce challenge.
 7. Les contrôles recommandés dans `agent/tools.py` (`ACTIONS`) sont un langage process acceptable. Ce sont des heuristiques, pas des coefficients.
 
-## Perspective : des scores batch classés vers l'automatisation temps réel (non livré)
+## Perspective (non livré)
 
-**Perspective (non livré).** Cette section est une vision prospective. Elle ne décrit pas le code du dépôt aujourd'hui.
-
-OpenAudit-HNS est aujourd'hui **batch** : entraînement sur `energy_shifts_train.csv`, score du fichier d'évaluation, classement dans `submission.csv`, relecture dans l'application Streamlit (port 8501), et agent qui interroge des lignes de ce fichier (port 8502). Il n'y a pas de flux de tags en direct, pas de bus de messages, pas de connecteur OPC/SCADA dans ce dépôt. Le modèle de langue achemine les outils et reformule les réponses ; il ne calcule ni score ni rang.
-
-Le suivi industriel évolue souvent d'une **revue périodique des shifts** vers une **triage pilotée par les événements** : ingérer les signaux à l'arrivée, appliquer règles ou modèles, et remonter les exceptions tandis qu'une personne confirme ou écarte. Ce projet est la couche de **classement et d'explicabilité** sur des fichiers de shifts figés : probabilités calibrées, priorité d'audit, explications déterministes, et drapeaux humains sur les devis. Une étape plausible — hors de ce dépôt — serait l'ingestion temps réel, des portes de règles et des points HITL qui réutilisent les mêmes outils de score et d'explication sur chaque nouvelle fenêtre, sans retirer la personne de la décision.
-
-Cette trajectoire reprend les risques déjà nommés dans le challenge : CSV **synthétiques**, cible **simulée**, dérive du modèle sur données usine **not verified** ici. Des alertes plus rapides n'aident que si les contrôles métier restent fiables. **SOUBAI Zakaria** cadre les dérives, les priorités d'audit et le vocabulaire du chemin humain ; le playbook `docs/AUDIT_PLAYBOOK.md` reste des **heuristiques à valider avec lui**, pas une sortie du modèle. Associer classement batch et automatisation temps réel est complémentaire : le ML cible où regarder ; l'ingénierie process décide quoi arrêter, corriger ou écarter en atelier.
-
-### Architecture de référence (travail antérieur — plateforme campus temps réel, ER-RAHOUTI Achraf)
-
-**Non livré dans [openaudit-hns-](https://github.com/achrafS133/openaudit-hns-).** Une plateforme **smart campus** distincte issue du travail antérieur (Master SDIA, UM6P / UMI) : jumeau numérique, chaîne MLOps bout en bout et **ingestion IoT temps réel**. Le texte machine du seul PDF nommé (export image) est **not verified** ici ; les termes d'architecture ci-dessous sont détaillés dans `docs/REALTIME_ARCHITECTURE_BRIDGE.md` à partir d'un export texte lisible (`main.pdf`), **identité byte à byte avec le PDF nommé non vérifiée**, et intitulés de sections (*Introduction Générale*, *Chapitre 2 — État de l'Art*, *Chapitre 3 — Architecture*).
-
-| Stack temps réel (rapport antérieur) | Dans ce dépôt aujourd'hui |
-| --- | --- |
-| MQTT, EMQX, Apache Kafka, Medallion (Bronze/Silver/Gold), PySpark, MinIO | Absent (pas de stack streaming dans `requirements.txt`) |
-| LightGBM, Isolation Forest, MLflow, serving FastAPI | Absent (régression logistique **calibrée** sur CSV de shifts) |
-| Prometheus, Grafana, Power BI, portail React, assistant RAG LangGraph | Absent (Streamlit 8501, agent 8502, Ollama/NVIDIA/règles) |
-| Décideurs et équipes ops via BI / Command Center | Auditeur humain sur `submission.csv` classé |
-
-Un complément plausible — pas une fusion aujourd'hui — raccorderait l'**ingestion événementielle** (Kafka/MQTT dans ce design antérieur) au **même contrat de classement et d'explication** qu'OpenAudit livre déjà : rafraîchir les scores à chaque fenêtre de shift, router les exceptions via un **humain dans la boucle** (confirmer/écarter), et garder **SOUBAI Zakaria** comme valideur du langage atelier. Schéma : `docs/diagrams/realtime-openaudit-bridge.mmd`.
+L'**ingestion temps réel**, les **portes de règles** et le **HITL sur signaux live** ne sont **pas livrés** dans ce dépôt (classement batch, ports 8501/8502 uniquement). Ce qui suit est une **perspective seulement**, pas un engagement de build. Récit complet : [docs/PERSPECTIVE.fr.md](docs/PERSPECTIVE.fr.md) ([en](docs/PERSPECTIVE.md)).
 
 ## Inspirations de conception
 
@@ -693,7 +377,7 @@ La forme d'écriture de cette page suit [SECOND_BRAIN](https://github.com/achraf
 | `docs/MODEL_CARD.md`, `docs/DATA_CARD.md` | Livré |
 | GitHub Actions CI sur `main` | Livré. Pas de badge shields.io |
 | Captures d'écran app/agent sous `docs/img/` | Non capturées |
-| Compilation Mermaid avec `mmdc` | not verified |
+| Compilation Mermaid avec `mmdc` | Étape locale optionnelle |
 | Export cloud Eraser | Bloqué : limite de fichiers. DSL + SVG commités |
 | Ingestion temps réel, portes de règles, HITL sur signaux live (complément du batch) | Prévu. Perspective seulement. Absent du dépôt. |
 | Dossier de pitch | Prévu. Étape 6 |

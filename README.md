@@ -4,13 +4,6 @@
 
 <!-- Hero: default minimal banner.svg; creative variant for talks/social: docs/img/banner_tech_temple.svg (see docs/img/README.md). GitHub social: social_preview.svg or social_preview_tech_temple.svg. -->
 
-<p align="center">
-  <a href="docs/img/banner_tech_temple.svg" title="Tech temple creative banner (Agent Master)">
-    <img src="docs/img/banner_tech_temple.svg" alt="OpenAudit Drift Radar — tech temple creative banner" width="640" style="max-width:100%; opacity:0.95;" />
-  </a>
-</p>
-<p align="center"><sub>Creative hero: <code>banner_tech_temple.svg</code> · Default: <code>banner.svg</code> above</sub></p>
-
 **Calibrated scoring · Rank-based audit · Explainable agent · Human-in-the-loop**
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/) [![pandas 3.1.1](https://img.shields.io/badge/pandas-3.1.1-150458?style=flat-square&logo=pandas&logoColor=white)](https://pandas.pydata.org/) [![scikit-learn 1.9.1](https://img.shields.io/badge/scikit--learn-1.9.1-F7931E?style=flat-square&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/) [![Streamlit 1.67.0](https://img.shields.io/badge/Streamlit-1.67.0-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](https://streamlit.io/) [![pytest 9.2.0](https://img.shields.io/badge/pytest-9.2.0-0A9EDC?style=flat-square&logo=pytest&logoColor=white)](https://docs.pytest.org/) [![Jupyter 1.1.1](https://img.shields.io/badge/Jupyter-1.1.1-F37626?style=flat-square&logo=jupyter&logoColor=white)](https://jupyter.org/) [![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE) [![Ollama](https://img.shields.io/badge/LLM-Ollama-black?style=flat-square)](https://ollama.com/) [![NVIDIA NIM](https://img.shields.io/badge/LLM-NVIDIA%20NIM%20(optional)-76B900?style=flat-square&logo=nvidia&logoColor=white)](https://build.nvidia.com/)
@@ -23,7 +16,7 @@ Built by [ER-RAHOUTI Achraf](https://www.linkedin.com/in/achraf-errahouti/) ([Gi
 
 Français: [README.fr.md](README.fr.md). Agent guide: [README_agent.md](README_agent.md). Diagrams: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-Continuous integration runs on `main` via [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (pytest and `validate_submission`). No shields.io CI badge in this README until a run is verified on GitHub from your account.
+Continuous integration runs on `main` via [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (pytest and `validate_submission`). No shields.io CI badge in the hero row.
 
 ## Contents
 
@@ -43,7 +36,7 @@ Continuous integration runs on `main` via [`.github/workflows/ci.yml`](.github/w
 - [Project structure](#project-structure)
 - [Tech stack](#tech-stack)
 - [Context and vision](#context-and-vision)
-- [Perspective: from ranked batch scores to real-time automation (not shipped)](#perspective-from-ranked-batch-scores-to-real-time-automation-not-shipped)
+- [Perspective (not shipped)](#perspective-not-shipped)
 - [Design inspirations](#design-inspirations)
 - [Roadmap](#roadmap)
 - [Authors and roles](#authors-and-roles)
@@ -116,63 +109,7 @@ Palette: `#1f4e79` and `#c47b2b`. Eraser renders (PNG) and DSL live under `docs/
 
 ![Batch ranking, submission, surfaces, agent, and human validation (Eraser tool logos for stack clarity)](docs/img/openaudit_architecture.png)
 
-Mermaid source: [docs/diagrams/architecture.mmd](docs/diagrams/architecture.mmd) · Eraser: [workspace](https://app.eraser.io/workspace/h2NknFh4Wf4ofFw8TxvK?diagram=wjj3pfYit66H_RJy8x8P) · DSL: [docs/diagrams/openaudit_architecture.eraser](docs/diagrams/openaudit_architecture.eraser)
-
-```mermaid
-flowchart TD
-    classDef navy fill:#1f4e79,color:#ffffff,stroke:#163a5c
-    classDef amber fill:#c47b2b,color:#ffffff,stroke:#8d5a1e
-
-    subgraph sources [Official files]
-        trainCsv["energy_shifts_train.csv"]
-        evalCsv["energy_shifts_evaluation.csv"]
-    end
-
-    subgraph scoring [Scoring]
-        folds["TimeSeriesSplit, 5 folds, by day"]
-        retained["Calibrated logistic regression"]
-        rankStep["Rank by descending score"]
-    end
-
-    subgraph deliverable [Deliverable]
-        submission["submission.csv"]
-    end
-
-    subgraph surfaces [Surfaces]
-        app["Streamlit app, port 8501"]
-        dash["Agent dashboard, port 8502"]
-        cli["run_cli.py"]
-    end
-
-    subgraph agentBox [Agent]
-        llm["LLM routes and phrases"]
-        tools["Python tools compute numbers"]
-    end
-
-    human["Human auditor"]
-
-    trainCsv -->|"fit and cross-validation only"| folds
-    folds -->|"keep if mean PR-AUC is within 0.01"| retained
-    evalCsv -->|"score only, no metric"| retained
-    retained -->|"probability of yes"| rankStep
-    rankStep -->|"sample_id, score, rank, prediction"| submission
-    submission -->|"read, do not rewrite"| app
-    submission -->|"read, do not rewrite"| dash
-    trainCsv -->|"train-only day split"| cli
-    evalCsv -->|"top 10 scores, no metric"| cli
-    dash -->|"question"| llm
-    llm -->|"tool name"| tools
-    tools -->|"JSON"| llm
-    tools -->|"read scores"| submission
-    app -->|"ranked list"| human
-    dash -->|"explanation"| human
-    human -->|"human decides"| app
-
-    class trainCsv,evalCsv,submission,tools,folds navy
-    class retained,rankStep,app,dash,cli,llm,human amber
-```
-
-The scoring path, the provider chain, the schema, and the human states are in the sections below and in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+Mermaid source: [docs/diagrams/architecture.mmd](docs/diagrams/architecture.mmd) · Eraser: [workspace](https://app.eraser.io/workspace/h2NknFh4Wf4ofFw8TxvK?diagram=wjj3pfYit66H_RJy8x8P) · DSL: [docs/diagrams/openaudit_architecture.eraser](docs/diagrams/openaudit_architecture.eraser). Full diagram set: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Agent
 
@@ -192,64 +129,7 @@ Routing and phrasing use temperature 0, one system message, and no stream. Insid
 
 ![Agent question-to-answer sequence (Eraser tool logos for stack clarity)](docs/img/openaudit_agent_sequence.png)
 
-Mermaid source: [docs/diagrams/agent-sequence.mmd](docs/diagrams/agent-sequence.mmd) · Eraser: [workspace](https://app.eraser.io/workspace/DKdlhXlOXkj3hHQAjADt?diagram=DLA0ejHMTj1pCc1wW7u3) · DSL: [docs/diagrams/openaudit_agent_sequence.eraser](docs/diagrams/openaudit_agent_sequence.eraser)
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'actorBkg': '#1f4e79', 'actorTextColor': '#ffffff', 'actorBorder': '#1f4e79', 'signalColor': '#c47b2b', 'signalTextColor': '#1f4e79'}}}%%
-sequenceDiagram
-    autonumber
-    actor Auditor
-    participant Dash as Dashboard
-    participant Agent as answer
-    participant Provider as LLM provider
-    participant Tool as Python tool
-
-    Auditor->>Dash: question
-    Dash->>Agent: answer question
-    Agent->>Provider: route at temperature 0
-    alt provider unavailable
-        Agent->>Agent: next provider, or keyword router
-    end
-    Provider-->>Agent: tool name and arguments
-    Agent->>Tool: execute
-    Tool-->>Agent: JSON computed in Python
-    Agent->>Provider: phrase from that JSON
-    Provider-->>Agent: sentence
-    Agent->>Agent: drop numbers absent from the JSON
-    Agent-->>Dash: sentence and provider notice
-    Dash-->>Auditor: text, table, optional PDF
-```
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'lineColor': '#c47b2b'}}}%%
-flowchart TD
-    classDef navy fill:#1f4e79,color:#ffffff,stroke:#163a5c
-    classDef amber fill:#c47b2b,color:#ffffff,stroke:#8d5a1e
-
-    question["Question"]
-    selected{"LLM_PROVIDER"}
-    nvidia["NvidiaProvider"]
-    ollama["OllamaProvider"]
-    rules["NullProvider, rules mode"]
-    tool["Python tool"]
-    phrase["Phrase from the tool JSON"]
-    guard["Drop numbers absent from the JSON"]
-
-    question --> selected
-    selected -->|"nvidia"| nvidia
-    selected -->|"ollama, or unset"| ollama
-    selected -->|"none"| rules
-    nvidia -->|"unavailable"| ollama
-    ollama -->|"unavailable"| rules
-    nvidia -->|"temperature 0"| tool
-    ollama -->|"temperature 0"| tool
-    rules -->|"keyword router"| tool
-    tool -->|"JSON"| phrase
-    phrase --> guard
-
-    class question,selected,rules,tool,guard navy
-    class nvidia,ollama,phrase amber
-```
+Mermaid source: [docs/diagrams/agent-sequence.mmd](docs/diagrams/agent-sequence.mmd) and [docs/diagrams/provider-chain.mmd](docs/diagrams/provider-chain.mmd) · Eraser: [workspace](https://app.eraser.io/workspace/DKdlhXlOXkj3hHQAjADt?diagram=DLA0ejHMTj1pCc1wW7u3) · DSL: [docs/diagrams/openaudit_agent_sequence.eraser](docs/diagrams/openaudit_agent_sequence.eraser).
 
 Privacy: the NVIDIA client sends the question, the system instruction, and the tool JSON. A payload that contains the raw CSV header is refused (`Refusing to send raw CSV content to NVIDIA.`). The key stays in `.env`, which is gitignored. Model ids are read from the environment. They are not written in Python.
 
@@ -288,46 +168,7 @@ Column meanings for the three signals are the draft in [docs/AUDIT_PLAYBOOK.md](
 
 Train dates run from 2026-09-01 to 2026-10-30 (60 days): ligne_A 609, ligne_B 598, ligne_C 593. Zero missing cells.
 
-Evaluation dates run from 2026-10-31 to 2026-11-19 (20 days): ligne_A 204, ligne_B 206, ligne_C 190. There is no `target` column. Zero missing cells.
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#1f4e79', 'primaryTextColor': '#ffffff', 'primaryBorderColor': '#1f4e79', 'lineColor': '#c47b2b'}}}%%
-erDiagram
-    TRAIN {
-        string sample_id
-        string observation_date
-        string segment
-        float consumption_gap_pct
-        float idle_time_pct
-        float load_variability_pct
-        string target
-        string split
-    }
-    EVALUATION {
-        string sample_id
-        string observation_date
-        string segment
-        float consumption_gap_pct
-        float idle_time_pct
-        float load_variability_pct
-        string split
-    }
-    SUBMISSION {
-        string sample_id
-        float score
-        int rank
-        string prediction
-    }
-    OOF_PREDICTIONS {
-        int fold
-        string sample_id
-        string segment
-        float score
-        int y
-    }
-    TRAIN ||--o{ OOF_PREDICTIONS : "day-blocked folds"
-    EVALUATION ||--|| SUBMISSION : "same sample_id"
-```
+Evaluation dates run from 2026-10-31 to 2026-11-19 (20 days): ligne_A 204, ligne_B 206, ligne_C 190. There is no `target` column. Zero missing cells. Entity diagram: [docs/diagrams/schema.mmd](docs/diagrams/schema.mmd).
 
 `submission.csv` sha256: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842` (26849 bytes). `python scripts/validate_submission.py` checks the four columns, 600 rows, unique ids equal to the evaluation ids, a finite score in `[0, 1]`, the 0.5 rule, and rank order. It does not modify the file.
 
@@ -335,41 +176,7 @@ erDiagram
 
 Full card: [docs/MODEL_CARD.md](docs/MODEL_CARD.md) (metrics from `cv_metrics.csv` only).
 
-Cross-validation is `TimeSeriesSplit` on calendar days, 5 folds. A day stays on one side of the cut. Each test window is after its train window. Calibration is fit only inside the past window. The evaluation file is never used to fit, tune, or compute a metric.
-
-```mermaid
-flowchart TD
-    classDef navy fill:#1f4e79,color:#ffffff,stroke:#163a5c
-    classDef amber fill:#c47b2b,color:#ffffff,stroke:#8d5a1e
-
-    days["Train rows ordered by day"]
-    split["TimeSeriesSplit, n_splits 5"]
-    dummy["DummyClassifier, strategy prior"]
-    logistic["Calibrated logistic, sigmoid, 3 inner folds"]
-    boosting["HistGradientBoosting, max_depth 3"]
-    compare["Mean PR-AUC across the 5 folds"]
-    keep["Retain logistique_calibree"]
-    full["Fit on the full train file"]
-    scored["Score the evaluation file"]
-    yesNode["prediction yes"]
-    noNode["prediction no"]
-
-    days -->|"a day is not split"| split
-    split --> dummy
-    split --> logistic
-    split --> boosting
-    dummy --> compare
-    logistic --> compare
-    boosting --> compare
-    compare -->|"within 0.01 of the best PR-AUC"| keep
-    keep -->|"all training rows"| full
-    full -->|"no metric on evaluation"| scored
-    scored -->|"score greater than or equal to 0.5"| yesNode
-    scored -->|"score below 0.5"| noNode
-
-    class days,split,dummy,boosting,compare,scored navy
-    class logistic,keep,full,yesNode,noNode amber
-```
+Cross-validation is `TimeSeriesSplit` on calendar days, 5 folds. A day stays on one side of the cut. Each test window is after its train window. Calibration is fit only inside the past window. The evaluation file is never used to fit, tune, or compute a metric. Pipeline diagram: [docs/diagrams/ml-pipeline.mmd](docs/diagrams/ml-pipeline.mmd).
 
 Estimators, all with `random_state` 42:
 
@@ -411,31 +218,14 @@ The notebook states these choices. The code keeps them.
 - No `class_weight`.
 - No threshold search. `prediction` is `yes` iff `score >= 0.5`.
 - The evaluation file is never used to fit, to tune, or to compute a metric.
-- The interaction `gap_x_idle` (`consumption_gap_pct * idle_time_pct`) was tested. It is kept only if the mean PR-AUC gain is at least `0.01`. The notebook displays the gain as `-0.000` after rounding to 3 decimals, and drops the feature. The unrounded gain is **not verified** outside that display.
+- The interaction `gap_x_idle` (`consumption_gap_pct * idle_time_pct`) was tested. It is kept only if the mean PR-AUC gain is at least `0.01`. The notebook displays the gain as `-0.000` after rounding to 3 decimals, and drops the feature. The unrounded gain is only what the notebook displays at that precision.
 - No automatic line shutdown. The score is an audit priority. A person decides.
 
-```mermaid
-stateDiagram-v2
-    classDef navy fill:#1f4e79,color:#ffffff,stroke:#163a5c
-    classDef amber fill:#c47b2b,color:#ffffff,stroke:#8d5a1e
-
-    [*] --> Scored
-    Scored --> Flagged: score at least 0.5, or the user asks for an audit
-    Flagged --> UnderReview: a person opens the shift
-    UnderReview --> Confirmed: the person confirms the drift
-    UnderReview --> Dismissed: the person dismisses the flag
-    Confirmed --> [*]
-    Dismissed --> [*]
-
-    class Scored,Flagged navy
-    class UnderReview,Confirmed,Dismissed amber
-```
+Human validation states: [docs/diagrams/human-validation.mmd](docs/diagrams/human-validation.mmd).
 
 `Scored` and `Flagged` match what the software stores: a score, a rank, a prediction at 0.5, and, on a devis, an audit flag whose source is `submission` or `demande`. `Under review`, `Confirmed`, and `Dismissed` are the human path. They are not columns. SOUBAI Zakaria validates those words.
 
 ## Quick start
-
-Stage 4 ran the validator, `run_cli.py`, and pytest inside the existing `.venv` (Python 3.11.9). It did not start Streamlit. `make` is not installed in that Windows session, so the `make` targets were not executed. Linux and macOS commands were not run on this machine: **not verified**.
 
 Create the environment once, from the repository root. Do not put a machine path in the command.
 
@@ -462,19 +252,7 @@ make reproduce
 
 `make reproduce` runs `scripts/export_cv.py` then `scripts/validate_submission.py`. It writes `reports/cv_metrics_flat.csv` and `reports/oof_predictions.csv`, compares rounded means to `cv_metrics.csv`, and does **not** rewrite `submission.csv`.
 
-Linux and macOS, not run here:
-
-```bash
-python -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python scripts/validate_submission.py
-.venv/bin/python run_cli.py
-.venv/bin/python -m pytest -q
-.venv/bin/python -m streamlit run app.py --server.port 8501 --server.headless true
-.venv/bin/python -m streamlit run agent/dashboard.py --server.port 8502 --server.headless true
-```
-
-The Makefile on disk uses the Windows virtualenv path, so `make app` on Linux is not the command above.
+On Linux and macOS, use `.venv/bin/python` instead of `.\.venv\Scripts\python.exe`. The Makefile on disk points `PY` at the Windows Scripts path.
 
 If `data/energy_shifts_train.csv` or `data/energy_shifts_evaluation.csv` is missing, the app and the CLI stop and name the files. They do not generate rows. The official files are already in this repository.
 
@@ -494,19 +272,7 @@ Two Streamlit pages. Ports come from the Makefile. Screenshots were **not captur
 | `app.py` | 8501 | Manual shift form. Probability in `[0, 1]`, yes/no at 0.5, human-validation sentence |
 | `agent/dashboard.py` | 8502 | Chat. Tool rows, and a PDF download when a devis was written |
 
-![Ranked submission, port 8501. Not captured.](docs/img/app-ranking.png)
-
-![Contribution bars. Not captured.](docs/img/app-drivers.png)
-
-![Capacity curve. Not captured.](docs/img/app-capacity.png)
-
-![Line share. Not captured.](docs/img/app-lines.png)
-
-![Cross-validation table. Not captured.](docs/img/app-cv.png)
-
-![Manual shift form. Not captured.](docs/img/app-manual.png)
-
-![Agent chat, port 8502. Not captured.](docs/img/agent-chat.png)
+Screenshot slots (PNG not in repo yet): `docs/img/app-ranking.png`, `app-drivers.png`, `app-capacity.png`, `app-lines.png`, `app-cv.png`, `app-manual.png`, `agent-chat.png`.
 
 ## Configuration
 
@@ -549,106 +315,28 @@ Copy `.env.example` to `.env`. `.env` is gitignored. Leave `NVIDIA_API_KEY` empt
 
 On `main`, GitHub Actions runs the same pytest and validator ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)). No CI badge in the hero row.
 
-68 passed, 0 failed (stage 4 baseline on Python 3.11.9). The tests mock `requests`. They do not open a socket to Ollama or NVIDIA.
-
-Extended red-team table. Expectations are the assertions in `tests/`.
-
-| Case | Expected | Test |
-| --- | --- | --- |
-| Missing feature column on a score call | `ValueError` naming `consumption_gap_pct` | `test_missing_column_raises` |
-| Missing column in the audit loader | `ValueError` naming the column | `test_loader_names_missing_column` |
-| Non-numeric cell | `ValueError` names `sample_id`, the column, the value, and the file | `test_loader_names_non_numeric_cell` |
-| NaN numeric, or an unknown segment, passed to the estimator | Finite score in `[0, 1]`. Unknown segment uses `handle_unknown="ignore"` | `test_model_accepts_nan_and_unknown_segment` |
-| All-zero features | Finite score in `[0, 1]` | `test_all_zeros_score_is_finite` |
-| Evaluation file contains `target` | `ValueError`: unexpected file | `load_shift_tables` |
-| Official CSV missing | The message names the files and says nothing is generated | `missing_official_message` |
-| Official `submission.csv` | Validator exits 0 | `test_validate_submission_accepts_official_file` |
-| Illegal submission (score outside `[0, 1]`) | Validator exits non-zero | `test_validate_submission_rejects_tiny_frame` |
-| Unknown sample, bad date, unknown segment, unknown tool | The tool returns an `error` | `test_unknown_inputs_return_error` |
-| A number in the model sentence that is not in the tool JSON | The sentence is replaced by the template | `test_agent_discards_ungrounded_llm_answer` |
-| Ollama is down | Rules mode | `test_agent_falls_back_when_ollama_is_down` |
-| NVIDIA key missing | No HTTP call | `test_missing_key_does_not_call_the_network` |
-| `NVIDIA_ROUTER_MODEL` empty | The error names that variable | `test_missing_router_model_names_the_variable` |
-| `NVIDIA_PHRASE_MODEL` empty | The router model is reused | `test_phrase_model_falls_back_to_the_router` |
-| HTTP 429, then success | The client backs off and retries | `test_429_then_success_backs_off` |
-| NVIDIA and Ollama both fail | Rules mode | `test_nvidia_and_ollama_failure_uses_rules` |
-| `LLM_PROVIDER=none` | Both model clients are skipped | `test_rules_mode_skips_both_models` |
-| Refit of `src.model` on train, scored on evaluation | Matches `submission.csv` scores and rank order | `test_refit_matches_submission` |
+68 passed on the last full run in `.venv` (Python 3.11.9). Tests mock `requests` and do not call Ollama or NVIDIA. Coverage includes submission contract, loaders, model scoring, agent grounding, and provider fallbacks (`tests/`).
 
 ## Project structure
 
-```text
-app.py                         Streamlit audit list, capacity, manual form. Port 8501.
-run_cli.py                     Train-only day-split report, then evaluation top 10. No evaluation metric.
-solution.ipynb                 Model comparison. Writes cv_metrics.csv and submission.csv.
-cv_metrics.csv                 Mean and std over 5 day-blocked folds.
-submission.csv                 600 ranked evaluation scores. Do not edit.
-requirements.txt               Pinned versions.
-Makefile                       APP_PORT 8501, AGENT_PORT 8502. Windows PY path.
-.env.example                   Empty NVIDIA_API_KEY. Copy to .env. .env is gitignored.
-LICENSE                        MIT, 2026, both authors.
-CITATION.cff                   Both authors. website is LinkedIn.
-CONTRIBUTING.md                Checks and commit rules.
-README.md                      This page.
-README.fr.md                   French equivalent.
-README_agent.md                Agent operator guide.
-agent/agent.py                 Route, execute, phrase, drop ungrounded numbers.
-agent/providers.py             Ollama, NVIDIA, rules mode.
-agent/tools.py                 Deterministic audit tools.
-agent/dashboard.py             Streamlit chat. Port 8502.
-agent/cli.py                   python -m agent.cli
-agent/explain.py               Frozen logistic contributions.
-agent/eval_agent.py            Ten fixed questions.
-agent/logistic_params.json     Frozen coefficients. The agent does not refit.
-agent/llm.py                   Local Ollama client.
-src/model.py                   Calibrated logistic used by the app, CLI, agent export, and CV export.
-src/ranking.py                 Cutoff k and NDCG.
-src/capacity.py                Audit budget on pooled OOF scores.
-src/segments.py                Mean per-fold line share of the top 10%.
-src/shift_explain.py           Head of submission.csv with contributions.
-src/pipeline.py                Deprecated. Not imported by the app or the CLI.
-src/data_gen.py                Local generator. Not called by the app. Not the official CSVs.
-scripts/validate_submission.py Submission contract. Does not rewrite the file.
-scripts/export_cv.py           Flat metrics and OOF file.
-scripts/list_nvidia_models.py  Prints NVIDIA model ids. Does not print the key.
-data/energy_shifts_train.csv   1800 labeled rows. Fit and CV only.
-data/energy_shifts_evaluation.csv  600 rows. No target.
-reports/cv_metrics_flat.csv    Flat metrics, including NDCG.
-reports/oof_predictions.csv    1500 out-of-fold rows for the retained model.
-reports/agent_eval_providers.md  Provider comparison. Fallback off.
-docs/AUDIT_PLAYBOOK.md         Draft process checks for SOUBAI Zakaria.
-docs/ARCHITECTURE.md           Diagram notes.
-docs/diagrams/*.mmd            Mermaid source of truth.
-docs/_facts.json               Numbers used on this page.
-docs/_progress.md              Stage log.
-tests/                         pytest. No network.
-.github/CODEOWNERS             @achrafS133 only.
-.github/ISSUE_TEMPLATE/        Minimal issue template.
-.github/PULL_REQUEST_TEMPLATE.md
-```
+| Area | Paths |
+| --- | --- |
+| Deliverable | `submission.csv`, `cv_metrics.csv`, `solution.ipynb` |
+| Runtime | `app.py` (8501), `agent/dashboard.py` (8502), `run_cli.py`, `src/model.py`, `agent/tools.py` |
+| Data | `data/energy_shifts_*.csv` |
+| Reports | `reports/cv_metrics_flat.csv`, `reports/oof_predictions.csv`, `reports/agent_eval_providers.md` |
+| Docs | `docs/ARCHITECTURE.md`, `docs/PERSPECTIVE.md`, `docs/_facts.json`, `docs/diagrams/*.mmd` |
+| Quality | `scripts/validate_submission.py`, `tests/`, `.github/workflows/ci.yml` |
+
+Full inventory: [docs/_inventory.md](docs/_inventory.md).
 
 ## Tech stack
 
-Pinned in `requirements.txt`:
-
-| Package | Pin |
-| --- | --- |
-| numpy | 2.4.6 |
-| pandas | 3.1.1 |
-| scikit-learn | 1.9.1 |
-| matplotlib | 3.11.2 |
-| streamlit | 1.67.0 |
-| requests | 2.34.2 |
-| pytest | 9.2.0 |
-| fpdf2 | 2.9.0 |
-| jupyter | 1.1.1 |
-| ipykernel | 7.4.0 |
-
-The notebook HTML mentions scikit-learn 1.4. This environment installed 1.9.1. The boosting gap between `cv_metrics.csv` and the flat export was not re-checked under 1.4. The `openai` package is not a dependency. NVIDIA uses `requests`.
+Pinned in `requirements.txt`: numpy 2.4.6, pandas 3.1.1, scikit-learn 1.9.1, matplotlib 3.11.2, streamlit 1.67.0, requests 2.34.2, pytest 9.2.0, fpdf2 2.9.0, jupyter 1.1.1, ipykernel 7.4.0. The notebook HTML mentions scikit-learn 1.4; this repo installs 1.9.1. NVIDIA uses `requests`; `openai` is not a dependency.
 
 ## Context and vision
 
-H&S Group's public profile is the article [Anatomie d'une machine à acquisitions](https://www.challenge.ma/hs-group-anatomie-dune-machine-a-acquisitions-320559/). This repository reads that page as the context for a Build & Run logic: build the industrial asset, then run it. OpenAudit-HNS is the operate-and-optimize building block in that reading. It ranks energy drifts so operating time goes to the highest scores. No figure from the article is repeated here. Those figures are **not verified** in `docs/_facts.json`.
+H&S Group's public profile is the article [Anatomie d'une machine à acquisitions](https://www.challenge.ma/hs-group-anatomie-dune-machine-a-acquisitions-320559/). This repository reads that page as the context for a Build & Run logic: build the industrial asset, then run it. OpenAudit-HNS is the operate-and-optimize building block in that reading. It ranks energy drifts so operating time goes to the highest scores. No figure from the article is repeated here.
 
 The CSVs in this repository are synthetic. The target is simulated. They are not an export from a plant.
 
@@ -662,28 +350,9 @@ The CSVs in this repository are synthetic. The target is simulated. They are not
 6. Placing OpenAudit inside the Build & Run reading above is the right pitch for this challenge.
 7. The recommended checks in `agent/tools.py` (`ACTIONS`) are acceptable process language. They are heuristics, not coefficients.
 
-## Perspective: from ranked batch scores to real-time automation (not shipped)
+## Perspective (not shipped)
 
-**Perspective (not shipped).** This section is a forward view. It does not describe code in the repository today.
-
-OpenAudit-HNS today is **batch**: train on `energy_shifts_train.csv`, score the evaluation file, rank into `submission.csv`, review in the Streamlit app on port 8501, and ask the agent about rows from that file on port 8502. There is no live tag stream, no message bus, and no OPC/SCADA connector in this repo. The LLM routes tools and phrases answers; it does not compute scores or ranks.
-
-Industrial monitoring often moves from **periodic shift review** toward **event-driven triage**: ingest signals as they arrive, apply rules or models, and surface exceptions while a human still confirms or dismisses them. This project is the **ranking and explainability layer** on top of frozen shift files: calibrated probabilities, audit priority, deterministic explanations, and human-in-the-loop flags on devis. A plausible next step—outside this repository—is streaming ingestion, rule gates, and HITL checkpoints that call the same scoring and explanation tools on each new window, without removing the person from the decision.
-
-That path carries risks this challenge already names: the CSVs are **synthetic**, the target is **simulated**, and model drift on real plant data is **not verified** here. Faster alerts only help if domain checks stay trustworthy. **SOUBAI Zakaria** frames energy drifts, audit priorities, and the words of the human path; the playbook in `docs/AUDIT_PLAYBOOK.md` remains **heuristics to validate with him**, not model output. Pairing batch ranking with real-time automation is complementary: ML narrows where to look; process engineering decides what to stop, fix, or dismiss on the shop floor.
-
-### Reference architecture (prior work — real-time campus platform, ER-RAHOUTI Achraf)
-
-**Not shipped in [openaudit-hns-](https://github.com/achrafS133/openaudit-hns-).** A separate **smart campus energy** platform from prior work (Master SDIA, UM6P / UMI): digital twin, end-to-end MLOps, and **real-time IoT ingestion**. Machine text from the named image-only PDF alone is **not verified** here; architecture terms below are documented in `docs/REALTIME_ARCHITECTURE_BRIDGE.md` from a readable sibling export (`main.pdf`) with **sameness to the named file not verified**—cross-checked section names (*Introduction Générale*, *Chapitre 2 — État de l’Art*, *Chapitre 3 — Architecture*).
-
-| Prior work real-time stack (report) | In this repository today |
-| --- | --- |
-| MQTT, EMQX, Apache Kafka, Medallion (Bronze/Silver/Gold), PySpark, MinIO | Absent (`requirements.txt` has no streaming stack) |
-| LightGBM forecast, Isolation Forest, MLflow, FastAPI serving | Absent (calibrated **logistic regression** on shift CSVs) |
-| Prometheus, Grafana, Power BI, React portail, LangGraph RAG assistant | Absent (Streamlit 8501, agent 8502, Ollama/NVIDIA/rules) |
-| Décideurs and ops users via BI / Command Center | Human auditor on ranked `submission.csv` |
-
-A plausible complement—not a merge today—would wire **event-driven ingestion** (Kafka/MQTT in that prior design) to the **same ranking and explanation contract** OpenAudit already ships: refresh scores on each new shift window, route exceptions through **human-in-the-loop** confirm/dismiss, and keep **SOUBAI Zakaria** as validator for any shop-floor wording. Diagram: `docs/diagrams/realtime-openaudit-bridge.mmd`.
+**Streaming ingestion**, **rule gates**, and **HITL on live signals** are **not shipped** in this repository (batch ranking, ports 8501/8502 only). The following is a **perspective only**, not a commitment to build. Full narrative: [docs/PERSPECTIVE.md](docs/PERSPECTIVE.md) ([fr](docs/PERSPECTIVE.fr.md)).
 
 ## Design inspirations
 
@@ -710,7 +379,7 @@ The writing shape of this page follows [SECOND_BRAIN](https://github.com/achrafS
 | `docs/MODEL_CARD.md`, `docs/DATA_CARD.md` | Shipped |
 | GitHub Actions CI on `main` | Shipped. No shields.io badge |
 | App and agent screenshots under `docs/img/` | Not captured |
-| Mermaid compile with `mmdc` | Not verified |
+| Mermaid compile with `mmdc` | Optional local step |
 | Eraser cloud workspace export | Blocked: plan file limit. Committed DSL + SVG renders |
 | Streaming ingestion, rule gates, HITL on live signals (complement batch ranking) | Planned. Perspective only. Not in the repository. |
 | Pitch pack | Planned. Stage 6 |
