@@ -328,6 +328,15 @@ User **GO**. `docs/pitch` fast-forward into `main` at `58da648`; **pushed** `ori
 - `pytest -q` on `main` after merge: **68 passed** in 11.01s (`.venv`).
 - `submission.csv` sha256 unchanged: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`.
 
+## Banner hero — GitHub cache audit (`main`, 2026-11-30)
+
+Investigation on `main`: `docs/img/banner.svg` and `docs/img/social_preview.svg` are the minimal dark **OpenAudit-HNS** heroes (`#0a0a0b`, bilingual subtitles). The ugly screenshot (navy `#1f4e79`, orange **Drift Radar**, pipeline box, authors/palette footer) matches **`docs/img/archive/banner_tech_temple.svg`** only—not the README-linked file. README hero already pointed at `banner.svg`; stale GitHub Camo/cache was the likely cause.
+
+- **Moved:** `banner_tech_temple.svg`, `social_preview_tech_temple.svg` → `docs/img/archive/` (deprecated, unlinked).
+- **README.md / README.fr.md:** hero image URL `docs/img/banner.svg?v=2` (cache-bust query).
+- **docs/img/README.md:** GitHub cache verification notes.
+- `submission.csv` sha256 unchanged: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`.
+
 ## Do not start
 
 Stage 7 only. Do not build RAG or `playbook_search`. Do not add a CI badge without a verified GitHub run. Do not tag until Stage 7.

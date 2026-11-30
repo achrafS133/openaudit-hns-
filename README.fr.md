@@ -1,6 +1,6 @@
 # OpenAudit-HNS
 
-![OpenAudit-HNS — Mission Control · Energy drift ranking · Classement des dérives énergétiques](docs/img/banner.svg)
+![OpenAudit-HNS — Mission Control · Energy drift ranking · Classement des dérives énergétiques](docs/img/banner.svg?v=2)
 
 <!-- Bannière : docs/img/banner.svg (sombre, minimal). Aperçu social : docs/img/social_preview.svg. Voir docs/img/README.md. -->
 
