@@ -1,13 +1,13 @@
 # Progress
 
-Repo: `achrafS133/openaudit-hns-`. Stage 1 is on `fix/consistency` and is not pushed.
+Repo: `achrafS133/openaudit-hns-`. Stage 3 is on `feat/nvidia-provider` and is not pushed.
 
 ## Checklist
 
 - [x] Stage 0 — Recon (read only). Facts, inventory, this file. 2026-11-30.
 - [x] Stage 1 — Consistency and reproducibility. Branch `fix/consistency`. 2026-11-30. Not pushed, not merged.
 - [x] Stage 2 — Insights and creative features. Branch `feat/insights`. 2026-11-30. Not pushed, not merged.
-- [ ] Stage 3 — NVIDIA provider. Branch `feat/nvidia-provider`.
+- [x] Stage 3 — NVIDIA provider. Branch `feat/nvidia-provider`. 2026-11-30. Not pushed, not merged.
 - [ ] Stage 4 — README, diagrams, bilingual docs, governance. Branch `docs/readme-revamp`. License choice still open.
 - [ ] Stage 5 — Identity, cards, CI. Branch `chore/identity-ci`.
 - [ ] Stage 6 — Pitch pack. Branch `docs/pitch`.
@@ -127,6 +127,36 @@ The app was opened on port 8501. Rank 1 showed submission score 0.99640114186649
 
 `docs/AUDIT_PLAYBOOK.md` starts with the draft banner for SOUBAI Zakaria. It is heuristics, not model output.
 
+## Stage 3 result
+
+Branch `feat/nvidia-provider`, created from `49791c7` (the tip of `feat/insights`). Not pushed, not merged.
+
+Before this change, `route_question` called local Ollama `chat` at temperature 0, up to twice, then the keyword router. `answer()` phrased with `chat` at temperature 0. A number that was not in the tool JSON was replaced by the template. `OllamaProvider` still makes those two calls. The default provider is Ollama when `LLM_PROVIDER` is unset.
+
+Commits:
+
+- `fc33205` feat: add an optional NVIDIA chat provider
+- `b41ef2d` feat: score the fixed questions for one provider
+- `2d424c2` docs: describe the language provider chain
+
+`submission.csv` sha256 before any edit and after the last commit: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`. Unchanged. `cv_metrics.csv` was not rewritten. The official data CSVs were not edited.
+
+Pytest inside `.venv`: 68 collected, 68 passed. Command: `python -m pytest -q`. The tests mock `requests` and do not open a socket.
+
+Provider comparison on the same 10 questions, fallback off. Source: `reports/agent_eval_providers.md`. This NVIDIA run set `NVIDIA_TIMEOUT` to 120 seconds. The code default is 60.
+
+| provider | model | grounded-answer rate | routing accuracy | median latency (s) | 429 count | note |
+| --- | --- | --- | --- | --- | --- | --- |
+| none | rules | 10/10 = 100.0% | 10/10 = 100.0% | 0.003794 | 0 |  |
+| ollama | llama3.2 | not run | not run | not run | not run | not run: Ollama is not accepting connections at localhost:11434 |
+| nvidia | router nvidia/nemotron-3.5-bolt-e4b; phrase nvidia/nemotron-3.5-lightning-30b-a3b | 10/10 = 100.0% | 10/10 = 100.0% | 18.382405 | 0 |  |
+
+The router id is `nvidia/nemotron-3.5-bolt-e4b`. The phrase id is `nvidia/nemotron-3.5-lightning-30b-a3b`. Both came from the environment. They are not hardcoded in Python. No HTTP 429 occurred on the NVIDIA run.
+
+`.env` is gitignored and was not committed. `.env.example` has an empty `NVIDIA_API_KEY`.
+
+Ports 8501 and 8502 were not listening at the end. No Streamlit process was left running.
+
 ## Do not start
 
-Stage 3 waits. Do not merge or push. License stays a stage 4 choice. NVIDIA model ids stay a stage 3 input from the environment.
+Stage 4 waits. Do not merge or push. License stays a stage 4 choice. Do not build RAG or `playbook_search`.

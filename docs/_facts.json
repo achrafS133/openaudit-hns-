@@ -1,5 +1,5 @@
 {
-  "stage": 2,
+  "stage": 3,
   "source": "Stage 0 numbers were copied from files. Stage 1 refit src.model and checked it against submission.csv and cv_metrics.csv. The hist_gradient_boosting gap is the export minus the file, at 4 decimals.",
   "problem": {
     "challenge": "Dislog / DMD, Mission Control, detecting energy drifts",
@@ -27,8 +27,8 @@
   },
   "git": {
     "remote": "https://github.com/achrafS133/openaudit-hns-.git",
-    "branch": "feat/insights",
-    "tracks": "no upstream; not pushed; created from 4323f05, the tip of fix/consistency",
+    "branch": "feat/nvidia-provider",
+    "tracks": "no upstream; not pushed; created from 49791c7, the tip of feat/insights",
     "commits": [
       {
         "hash": "748b9d7",
@@ -67,6 +67,56 @@
       {
         "hash": "856422a",
         "subject": "chore: pin the installed package versions"
+      },
+      {
+        "hash": "4323f05",
+        "date": "2026-11-30",
+        "subject": "docs: record stage 1 consistency results"
+      },
+      {
+        "hash": "af5030f",
+        "date": "2026-11-30",
+        "subject": "feat: add NDCG at the notebook rank cutoffs"
+      },
+      {
+        "hash": "1abfa9f",
+        "date": "2026-11-30",
+        "subject": "feat: measure audit capacity on pooled out-of-fold scores"
+      },
+      {
+        "hash": "a7e7dbe",
+        "date": "2026-11-30",
+        "subject": "feat: explain top shifts and the line share of audits"
+      },
+      {
+        "hash": "a636bc6",
+        "date": "2026-11-30",
+        "subject": "docs: draft process checks for the three signals"
+      },
+      {
+        "hash": "493b1fd",
+        "date": "2026-11-30",
+        "subject": "test: cover NDCG, capacity, contributions, and line share"
+      },
+      {
+        "hash": "49791c7",
+        "date": "2026-11-30",
+        "subject": "docs: record stage 2 insight metrics"
+      },
+      {
+        "hash": "fc33205",
+        "date": "2026-11-30",
+        "subject": "feat: add an optional NVIDIA chat provider"
+      },
+      {
+        "hash": "b41ef2d",
+        "date": "2026-11-30",
+        "subject": "feat: score the fixed questions for one provider"
+      },
+      {
+        "hash": "2d424c2",
+        "date": "2026-11-30",
+        "subject": "docs: describe the language provider chain"
       }
     ],
     "uncommitted": []
@@ -406,5 +456,44 @@
     "submission_sha256_after_stage_2": "656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842",
     "cv_metrics_csv_sha256_unchanged": "f6e1f9ca67d29f73a0fab89527ba1c89e975726220a723fae5ce307444bfd7f3",
     "oof_predictions_rewritten": false
+  },
+  "stage_3": {
+    "branch": "feat/nvidia-provider",
+    "created_from": "49791c7",
+    "pushed": false,
+    "merged": false,
+    "default_provider": "ollama when LLM_PROVIDER is unset",
+    "selection": "LLM_PROVIDER=ollama|nvidia|none",
+    "fallback": "nvidia, then ollama, then rules mode (NullProvider)",
+    "client": "requests POST {NVIDIA_BASE_URL}/chat/completions. openai package not added.",
+    "routing": "temperature 0, one system message, stream false",
+    "models_are_hardcoded": false,
+    "router_model": "nvidia/nemotron-3.5-bolt-e4b",
+    "phrase_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "nvidia_timeout_seconds_for_the_run": 120,
+    "nvidia_timeout_code_default_seconds": 60,
+    "submission_sha256_before_and_after": "656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842",
+    "pytest": "68 collected, 68 passed. Command: python -m pytest -q. Interpreter: .venv. Tests mock requests and do not open a socket.",
+    "eval_report": "reports/agent_eval_providers.md",
+    "eval_fallback": "off, so each row is that provider only",
+    "eval": {
+      "none": {
+        "model": "rules",
+        "grounded_answer_rate": "10/10 = 100.0%",
+        "routing_accuracy": "10/10 = 100.0%",
+        "median_latency_s": "0.003794",
+        "http_429_count": 0
+      },
+      "ollama": "not run: Ollama is not accepting connections at localhost:11434",
+      "nvidia": {
+        "model": "router nvidia/nemotron-3.5-bolt-e4b; phrase nvidia/nemotron-3.5-lightning-30b-a3b",
+        "grounded_answer_rate": "10/10 = 100.0%",
+        "routing_accuracy": "10/10 = 100.0%",
+        "median_latency_s": "18.382405",
+        "http_429_count": 0
+      }
+    },
+    "env_file": ".env is gitignored and was not committed. .env.example has an empty NVIDIA_API_KEY.",
+    "ports_8501_and_8502": "not listening at the end of stage 3. No Streamlit process was left running."
   }
 }
