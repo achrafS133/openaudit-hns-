@@ -68,6 +68,16 @@ Branch `chore/pfe-perspective` from `main` at `acfb02a`. Documents prior work by
 
 User-facing docs use neutral prior-work wording. Bridge artifacts: `docs/REALTIME_ARCHITECTURE_BRIDGE.md`, `docs/diagrams/realtime-openaudit-bridge.mmd`. `docs/_facts.json` key `prior_work_reference`. README EN/FR subsection **Reference architecture (prior work — real-time campus platform)**. Merged to `main` and pushed per author OK. `submission.csv` sha256 unchanged.
 
+## README SpaceX-style redesign + schema (`main`, 2026-11-30)
+
+Documentation/graphics only on `main`. No code, data, or `submission.csv` touched.
+
+- **Design principles applied** (high-level sources: SpaceX.com visual language studied via Firecrawl — page is JS-rendered so no proprietary text/image was copied; structural patterns from the curated [matiassingers/awesome-readme](https://github.com/matiassingers/awesome-readme) list surfaced by Firecrawl search): near-black/white/gray high-contrast palette carried from the hero into the body; uppercase monospace eyebrow labels above major section headings for section rhythm; one-line value proposition in the first screen; key-results table (precision@10 0.98 vs dummy 0.4667, lift@10 2.1639, recall@10 0.2164) moved above the fold; sentence economy (merged intro/attribution/CI lines, tables over prose).
+- **Files changed**: `README.md`, `README.fr.md` (equivalent bilingual redesign, hero banner `banner.svg?v=2` kept, all ground-truth numbers preserved, all section anchors preserved); new `docs/img/architecture_dark.svg` (minimal dark architecture figure matching the banner: near-black `#0a0a0b`, white text, gray edges; flow train/eval → TimeSeriesSplit → calibrated logistic → submission.csv → app 8501 / agent 8502 / run_cli.py → human; LLM routes and phrases, Python tools compute) embedded in the Architecture section; `docs/img/README.md` documents the new asset; this file.
+- **Schema approach**: hand-authored dark SVG as the primary README figure; Mermaid `docs/diagrams/architecture.mmd` kept as source of truth (unchanged, still linked), and the navy/amber Eraser PNG kept as a linked reference. SVG validated as well-formed XML.
+- **Line counts**: `README.md` 412 → 435; `README.fr.md` 412 → 433. Both under the ~450 cap.
+- **Verification**: `python -m pytest -q` → 68 passed in 9.13s. Relative markdown link/image check across 18 markdown files → all resolve. `submission.csv` sha256 `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842` unchanged before and after.
+
 ## Open questions
 
 8. Soubai email not in repo (`CITATION.cff`, `CONTRIBUTING.md`, `README.md`, `README.fr.md`, `LICENSE` checked). GitHub only in the hero; do not invent an email for citation or badges.
