@@ -380,7 +380,7 @@ La forme d'écriture de cette page suit [SECOND_BRAIN](https://github.com/achraf
 | Compilation Mermaid avec `mmdc` | Étape locale optionnelle |
 | Export cloud Eraser | Bloqué : limite de fichiers. DSL + SVG commités |
 | Ingestion temps réel, portes de règles, HITL sur signaux live (complément du batch) | Prévu. Perspective seulement. Absent du dépôt. |
-| Dossier de pitch | Prévu. Étape 6 |
+| Dossier de pitch | Livré sous `docs/pitch/`. Étape 6 |
 | QA finale, tag | Prévu. Étape 7. Non commencé |
 
 ## Auteurs et rôles

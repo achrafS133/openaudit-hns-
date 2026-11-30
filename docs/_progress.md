@@ -10,7 +10,7 @@ Repo: `achrafS133/openaudit-hns-`. Stage 4 is on `docs/readme-revamp` and is not
 - [x] Stage 3 — NVIDIA provider. Branch `feat/nvidia-provider`. 2026-11-30. Not pushed, not merged.
 - [x] Stage 4 — README, diagrams, bilingual docs, governance. Branch `docs/readme-revamp`. License MIT. 2026-11-30. Not pushed, not merged.
 - [x] Stage 5 — Identity, cards, CI. Branch `chore/identity-ci`. 2026-11-30.
-- [ ] Stage 6 — Pitch pack. Branch `docs/pitch`.
+- [x] Stage 6 — Pitch pack. Branch `docs/pitch`. 2026-11-30.
 - [ ] Stage 7 — Final QA. Branch `chore/final-qa`. Do not push or tag.
 
 ## Stage 0 result
@@ -296,6 +296,15 @@ Documentation only. Branch `docs/readme-trim` from current `main` tip. Not merge
 - **Audit phrasing:** Removed `not verified`, byte-identity, export-image, and PDF references from READMEs and PERSPECTIVE; retained in `docs/_progress.md` and `docs/_facts.json` `prior_work_reference`.
 - **README trim:** Inline Mermaid blocks replaced with links to `docs/diagrams/*.mmd` and `docs/ARCHITECTURE.md`; condensed dashboard screenshots, testing table, project structure, tech stack.
 - **Checks:** `pytest -q` → **68 passed** (9.06s, `.venv`); markdown relative links OK for files (directory link `docs/diagrams/` in READMEs only); `submission.csv` sha256 **`656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`** unchanged.
+- **Merge:** `docs/readme-trim` fast-forward into `main` at `9d3727e`; **pushed** to `origin/main` (user **GO**).
+
+## Stage 6 — Pitch pack (`docs/pitch`, 2026-11-30)
+
+Branch `docs/pitch` from `main` at `9d3727e`. Documentation only.
+
+- Added `docs/pitch/`: `README.md`, `pitch_2min.md`, `demo_script.md`, `slides_outline.md`, `jury_qa.md`. Numbers and ports from `docs/_facts.json` / Makefile (`8501`, `8502`).
+- `submission.csv` sha256 unchanged. pytest recorded on merge branch (68 passed).
+- Not merged to `main` until user **GO**. Push branch optional.
 
 ## Do not start
 

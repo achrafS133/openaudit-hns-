@@ -382,7 +382,7 @@ The writing shape of this page follows [SECOND_BRAIN](https://github.com/achrafS
 | Mermaid compile with `mmdc` | Optional local step |
 | Eraser cloud workspace export | Blocked: plan file limit. Committed DSL + SVG renders |
 | Streaming ingestion, rule gates, HITL on live signals (complement batch ranking) | Planned. Perspective only. Not in the repository. |
-| Pitch pack | Planned. Stage 6 |
+| Pitch pack | Shipped under `docs/pitch/`. Stage 6 |
 | Final QA, tag | Planned. Stage 7. Not started |
 
 ## Authors and roles
