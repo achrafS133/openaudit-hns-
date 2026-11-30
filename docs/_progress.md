@@ -386,6 +386,14 @@ Documentation only. No code, data, or `submission.csv` change.
 - **`submission.csv` sha256 unchanged**, before and after: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`.
 - **GitHub Release:** **not created.** The `gh` CLI is **not installed / not on PATH** in this Windows session (`gh` unrecognized; no `gh.exe` under `C:\Program Files\GitHub CLI`). No GitHub Release object was created. The existing tag `v1.0.0` is left as-is at `8e2ad8b` (annotated tag object `63f34eb` on `origin`). To create the release later: `gh release create v1.0.0 --repo achrafS133/openaudit-hns- --title "OpenAudit-HNS v1.0.0" --notes-file <notes>` (reuse existing tag, do not create a new one).
 
+## Release notes v1.0.0 (`main`, 2026-11-30)
+
+Documentation only. No code, data, or `submission.csv` change.
+
+- **`docs/RELEASE_NOTES_v1.0.0.md`** added (ground-truth release body for tag `v1.0.0` at commit `8e2ad8b`).
+- **Checks:** `.venv\Scripts\python.exe -m pytest -q` → **68 passed**. `validate_submission.py` → exit **0**. `submission.csv` sha256 unchanged: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`. Pytest-regenerated `reports/audit_dashboard_2026-11-05.html` reverted.
+- **GitHub Release:** still **manual** — `gh` CLI not on PATH in this session; no release object created. Use: `gh release create v1.0.0 --repo achrafS133/openaudit-hns- --title "OpenAudit-HNS v1.0.0" --notes-file docs/RELEASE_NOTES_v1.0.0.md` (reuse existing tag only).
+
 ## Do not start
 
 No new stage. Do not build RAG or `playbook_search`. Do not add a CI badge without a verified GitHub run. Do not tag or merge to `main` without the user's explicit GO.
