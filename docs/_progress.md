@@ -295,7 +295,7 @@ Documentation only. Branch `docs/readme-trim` from current `main` tip. Not merge
 - **Confidentiality:** Report-derived bridge removed from the public tree. `docs/REALTIME_ARCHITECTURE_BRIDGE.md` and `docs/diagrams/realtime-openaudit-bridge.mmd` moved to **`docs/_private/`** (listed in `.gitignore`; files kept on disk, not deleted). Public docs use one generic sentence on a separate smart-campus prior work by ER-RAHOUTI Achraf — no stack table, no `main.pdf`, no chapter titles in README or PERSPECTIVE.
 - **Audit phrasing:** Removed `not verified`, byte-identity, export-image, and PDF references from READMEs and PERSPECTIVE; retained in `docs/_progress.md` and `docs/_facts.json` `prior_work_reference`.
 - **README trim:** Inline Mermaid blocks replaced with links to `docs/diagrams/*.mmd` and `docs/ARCHITECTURE.md`; condensed dashboard screenshots, testing table, project structure, tech stack.
-- **Checks:** `pytest -q`, relative markdown link check, `submission.csv` sha256.
+- **Checks:** `pytest -q` → **68 passed** (9.06s, `.venv`); markdown relative links OK for files (directory link `docs/diagrams/` in READMEs only); `submission.csv` sha256 **`656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`** unchanged.
 
 ## Do not start
 
