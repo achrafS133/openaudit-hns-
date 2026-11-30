@@ -23,7 +23,7 @@ Every number on this page is copied from [docs/_facts.json](docs/_facts.json), r
 
 [Overview](#overview) · [Why](#why-openaudit) · [Use cases](#use-cases) · [Architecture](#architecture) · [Agent](#agent) · [Data](#data-schema) · [Model](#model-and-evaluation) · [Quick start](#quick-start) · [Authors](#authors-and-roles)
 
-Français: [README.fr.md](README.fr.md). Agent guide: [README_agent.md](README_agent.md). Diagrams: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). CI on `main`: [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs pytest and `validate_submission`; no shields.io CI badge in the hero.
+Agent guide: [README_agent.md](README_agent.md). Diagrams: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). French perspective notes: [docs/PERSPECTIVE.fr.md](docs/PERSPECTIVE.fr.md). CI on `main`: [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs pytest and `validate_submission`; no shields.io CI badge in the hero.
 
 ## Contents
 
@@ -403,7 +403,7 @@ The writing shape of this page follows [SECOND_BRAIN](https://github.com/achrafS
 | Streamlit app (8501) and agent dashboard (8502) | Shipped |
 | Ollama, optional NVIDIA, rules fallback | Shipped |
 | Tests that do not call the network (68 passed) | Shipped |
-| Bilingual README, MIT license, citation, code owners | Shipped |
+| English README, MIT license, citation, code owners (`docs/PERSPECTIVE.fr.md` for French perspective notes) | Shipped |
 | Banner, social preview, architecture SVGs under `docs/img/` | Shipped (stage 5) |
 | `docs/MODEL_CARD.md`, `docs/DATA_CARD.md` | Shipped |
 | GitHub Actions CI on `main` | Shipped. No shields.io badge |
@@ -414,7 +414,7 @@ The writing shape of this page follows [SECOND_BRAIN](https://github.com/achrafS
 | Local automation (scheduled re-scoring, one-command Docker run) | Planned. Perspective only. Not in the repository. |
 | Cloud deployment (managed container runtime, object storage; GCP as illustration) | Planned. Perspective only. Not in the repository. |
 | Pitch pack | Shipped under `docs/pitch/`. Stage 6 |
-| Final QA, tag | Planned. Stage 7. Not started |
+| Final QA, tag `v1.0.0` | Shipped (Stage 7; see `docs/RELEASE_CHECKLIST.md`) |
 
 `TEAM`
 

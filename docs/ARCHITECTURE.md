@@ -1,6 +1,6 @@
 # Architecture
 
-Mermaid files in [docs/diagrams/](diagrams/) are the source of truth. The same diagrams are embedded in [README.md](../README.md#architecture) and [README.fr.md](../README.fr.md#architecture).
+Mermaid files in [docs/diagrams/](diagrams/) are the source of truth. The same diagrams are embedded in [README.md](../README.md#architecture).
 
 Palette: navy `#1f4e79`, amber `#c47b2b`, white text, labeled arrows. Flowcharts use `classDef`. The sequence, the entity diagram, and the provider flowchart also set Mermaid theme variables to those colors.
 

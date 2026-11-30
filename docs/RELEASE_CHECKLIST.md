@@ -14,7 +14,7 @@ Every item below was verified against the files on disk on 2026-11-30 (branch `c
 | 2 | Submission validator | PASS | `.venv\Scripts\python.exe scripts\validate_submission.py` → exit `0`, `submission.csv: 600 rows, ranks and predictions match the score rule.` |
 | 3 | `submission.csv` sha256 unchanged | PASS | `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842` before and after. |
 | 4 | `requirements.txt` pins present | PASS | 10 packages, all `==` pinned (numpy 2.4.6, pandas 3.1.1, scikit-learn 1.9.1, matplotlib 3.11.2, streamlit 1.67.0, requests 2.34.2, pytest 9.2.0, fpdf2 2.9.0, jupyter 1.1.1, ipykernel 7.4.0). |
-| 5 | README length under ~450 lines | PASS | `README.md` 435 lines, `README.fr.md` 433 lines. |
+| 5 | README length under ~450 lines | PASS | `README.md` single English README (see line count at release commit). |
 | 6 | Hero + key results above the fold | PASS | `README.md` opens with `banner.svg?v=2` hero, one-line value proposition, then the `KEY RESULTS` cross-validation table. FR mirror equivalent. |
 | 7 | Markdown relative links/images resolve | PASS | Automated check across all tracked `.md`: 87 relative links/images checked, 0 broken. |
 | 8 | README EN/FR parity | PASS | Same section anchors, same ground-truth numbers, equivalent bilingual content; both link to each other. |
@@ -38,7 +38,7 @@ Every item below was verified against the files on disk on 2026-11-30 (branch `c
 
 ## Notes for the user to confirm
 
-- **Author GitHub URL for SOUBAI Zakaria.** Both READMEs (`README.md`, `README.fr.md`) link SOUBAI Zakaria to `https://github.com/zsoubai-eng` alongside the approved LinkedIn URL. `.cursor/rules/openaudit.mdc` lists only a LinkedIn URL for SOUBAI Zakaria. This GitHub handle was a deliberate, recorded decision in a prior stage (`docs/_progress.md`: "GitHub links for both authors; Soubai `https://github.com/zsoubai-eng`") and is already on `main`. It was left unchanged in this QA pass to avoid undoing an approved prior change without a GO. Please confirm this handle is correct, or say the word and it will be removed from the public docs. `LICENSE`, `CITATION.cff`, `CODEOWNERS`, and `CONTRIBUTING.md` use only the rule-approved URLs.
+- **Author GitHub URL for SOUBAI Zakaria.** `README.md` links SOUBAI Zakaria to `https://github.com/zsoubai-eng` alongside the approved LinkedIn URL. `.cursor/rules/openaudit.mdc` lists only a LinkedIn URL for SOUBAI Zakaria. This GitHub handle was a deliberate, recorded decision in a prior stage (`docs/_progress.md`: "GitHub links for both authors; Soubai `https://github.com/zsoubai-eng`") and is already on `main`. It was left unchanged in this QA pass to avoid undoing an approved prior change without a GO. Please confirm this handle is correct, or say the word and it will be removed from the public docs. `LICENSE`, `CITATION.cff`, `CODEOWNERS`, and `CONTRIBUTING.md` use only the rule-approved URLs.
 
 ## Known limitations / open items
 

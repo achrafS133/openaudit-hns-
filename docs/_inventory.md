@@ -64,4 +64,4 @@ Agent outputs already present: `reports/audit_dashboard_2026-11-05.html`, `repor
 
 ## Stage 4
 
-`README.fr.md`, `LICENSE` (MIT), `CITATION.cff`, and `CONTRIBUTING.md` are added on `docs/readme-revamp`. The NVIDIA provider is in `agent/providers.py`. CI is still stage 5 and is not in the repository. The machine-local path was removed from `README.md`.
+English `README.md` (root), `LICENSE` (MIT), `CITATION.cff`, and `CONTRIBUTING.md` are on `main`. Optional French: `docs/PERSPECTIVE.fr.md` (not a root README). The NVIDIA provider is in `agent/providers.py`. CI is still stage 5 and is not in the repository. The machine-local path was removed from `README.md`.
