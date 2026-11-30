@@ -1,6 +1,7 @@
 // OpenAudit — Mission Control architecture (Eraser cloud-architecture DSL).
 // Rendered in Eraser: https://app.eraser.io/workspace/h2NknFh4Wf4ofFw8TxvK?diagram=wjj3pfYit66H_RJy8x8P
 // Palette: primary #1f4e79, accent #c47b2b. PNG: docs/img/openaudit_architecture.png
+// Tool logos: python, pandas, scikit-learn, streamlit, ollama, nvidia (optional), CSV/HITL icons.
 // Mermaid source: docs/diagrams/architecture.mmd
 
 title OpenAudit — Mission Control (drift radar)
@@ -8,34 +9,35 @@ title OpenAudit — Mission Control (drift radar)
 direction right
 
 Mission Control [color: #1f4e79] {
-  Train CSV [icon: file-text, label: "energy_shifts_train.csv"]
-  Eval CSV [icon: file-text, label: "energy_shifts_evaluation.csv (no target)"]
+  Train CSV [icon: file-spreadsheet, label: "energy_shifts_train.csv"]
+  Eval CSV [icon: file-spreadsheet, label: "energy_shifts_evaluation.csv (no target)"]
 }
 
 Model pipeline [color: #c47b2b] {
   TimeSeriesSplit [icon: calendar, label: "5 folds · by day"]
-  Calibrated model [icon: cpu, label: "Logistic regression + calibration"]
-  Ranking [icon: sort-desc, label: "Descending score · prediction @ 0.5"]
+  Calibrated model [icon: scikit-learn, label: "Logistic regression + calibration"]
+  Ranking [icon: pandas, label: "Descending score · prediction @ 0.5"]
 }
 
 Artifact [color: #1f4e79] {
-  Submission [icon: database, label: "submission.csv (apps read-only)"]
+  Submission [icon: file-spreadsheet, label: "submission.csv (apps read-only)"]
 }
 
 User surfaces [color: #c47b2b] {
-  Streamlit app [icon: layout, label: ":8501 audit list"]
-  Agent dashboard [icon: message-circle, label: ":8502 Q&A"]
-  CLI [icon: terminal, label: "run_cli.py"]
+  Streamlit app [icon: streamlit, label: ":8501 audit list"]
+  Agent dashboard [icon: streamlit, label: ":8502 Q&A"]
+  CLI [icon: python, label: "run_cli.py"]
 }
 
 Agent [color: #1f4e79] {
-  LLM router [icon: cloud, label: "Ollama / NVIDIA (optional)"]
-  Tool runtime [icon: wrench, label: "Deterministic Python tools"]
+  LLM router [icon: ollama, label: "Ollama (default)"]
+  NVIDIA NIM [icon: nvidia, label: "optional Bolt / Lightning"]
+  Tool runtime [icon: python, label: "Deterministic Python tools"]
 }
 
 Privacy note [color: #e8eef4, icon: shield, label: "LLM routes & phrases only — no raw CSV to cloud"]
 
-Human validation [color: #c47b2b, icon: user-check, label: "Auditor confirms or dismisses (no auto shutdown)"]
+Human validation [color: #c47b2b, icon: clipboard-check, label: "Auditor confirms or dismisses (HITL)"]
 
 Train CSV > TimeSeriesSplit: fit & CV only
 TimeSeriesSplit > Calibrated model: retain if mean PR-AUC within band
@@ -49,6 +51,7 @@ Train CSV > CLI: train-only split
 Eval CSV > CLI: top scores (no metric)
 Agent dashboard > LLM router: natural language
 LLM router > Tool runtime: tool + args
+NVIDIA NIM > LLM router: fallback chain
 Tool runtime > LLM router: JSON from submission + features
 Tool runtime > Submission: read ranks & scores
 Streamlit app > Human validation: ranked priorities

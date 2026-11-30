@@ -268,6 +268,14 @@ Eraser (`user-eraser` MCP): **success**. Archived three unrelated campus workspa
 
 `submission.csv` sha256: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`. Unchanged.
 
+## Stage 5c — Eraser tool logos (2026-11-30)
+
+Branch `main` at `b141c4c`.
+
+Eraser (`user-eraser` MCP): `update_diagram` refused — **plan AI credit limit**. Applied logos via `manually_update_diagram` (DSL `icon` names from docs.eraser.io/icons: `python`, `pandas`, `scikit-learn`, `streamlit`, `ollama`, `nvidia`, `file-spreadsheet`, `clipboard-check`). No Kafka, Neo4j, or LangGraph. Workspaces unchanged: [Architecture](https://app.eraser.io/workspace/h2NknFh4Wf4ofFw8TxvK?diagram=wjj3pfYit66H_RJy8x8P), [Agent sequence](https://app.eraser.io/workspace/DKdlhXlOXkj3hHQAjADt?diagram=DLA0ejHMTj1pCc1wW7u3). Exported PNG: `docs/img/openaudit_architecture.png` (568014 bytes), `docs/img/openaudit_agent_sequence.png` (299260 bytes). Synced `docs/diagrams/openaudit_*.eraser`; README captions note stack logos.
+
+`submission.csv` sha256: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`. Unchanged.
+
 ## Do not start
 
 Stage 6 waits. Do not build RAG or `playbook_search`. Do not add a CI badge without a verified GitHub run.

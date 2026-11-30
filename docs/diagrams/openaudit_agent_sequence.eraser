@@ -1,15 +1,16 @@
 // OpenAudit — agent Q&A sequence (Eraser sequence DSL).
 // Rendered in Eraser: https://app.eraser.io/workspace/DKdlhXlOXkj3hHQAjADt?diagram=DLA0ejHMTj1pCc1wW7u3
 // Palette: actors #1f4e79, signals #c47b2b. PNG: docs/img/openaudit_agent_sequence.png
+// Tool logos: streamlit, ollama, python; compact deterministic-tool legend in notes.
 // Mermaid source: docs/diagrams/agent-sequence.mmd
 
 title OpenAudit — Agent sequence (grounded answers)
 
 Auditor [color: #c47b2b, icon: user]
-Dashboard [color: #1f4e79, icon: layout]
+Dashboard [color: #1f4e79, icon: streamlit]
 answer() [color: #1f4e79, icon: bot]
-LLM chain [color: #1f4e79, icon: cloud, label: "Ollama → NVIDIA → rules"]
-Python tool [color: #1f4e79, icon: wrench]
+LLM chain [color: #1f4e79, icon: ollama, label: "Ollama → NVIDIA → rules"]
+Python tool [color: #1f4e79, icon: python]
 
 Auditor > Dashboard: question
 Dashboard > answer(): answer_question(...)
@@ -23,4 +24,6 @@ answer() > answer(): drop numbers not in JSON
 answer() > Dashboard: text + provider notice
 Dashboard > Auditor: table / optional PDF
 
-note right of LLM chain: Provider fails → next in chain or keyword rules router. Evaluation CSV never sent to cloud.
+note right of LLM chain: Ollama default; NVIDIA NIM optional (Bolt route, Lightning phrase). Provider fails → keyword rules router. Evaluation CSV never sent to cloud.
+
+note over Python tool: Deterministic tools: top_k · explain_row · segment_summary · compare_segments · compare_days · daily_audit_plan · audit_dashboard · audit_devis_pdf

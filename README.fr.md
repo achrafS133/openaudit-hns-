@@ -105,9 +105,9 @@ Les contrôles qu'une personne lancerait sur les trois signaux sont rédigés da
 
 ## Architecture
 
-Palette : `#1f4e79` et `#c47b2b`. Rendus Eraser (PNG) et DSL dans `docs/img/` et `docs/diagrams/openaudit_*.eraser`. Le Mermaid de [docs/diagrams/](docs/diagrams/) reste la source éditable.
+Palette : `#1f4e79` et `#c47b2b`. Rendus Eraser (PNG) et DSL dans `docs/img/` et `docs/diagrams/openaudit_*.eraser` ; pictogrammes d’outils pour clarifier la stack OpenAudit. Le Mermaid de [docs/diagrams/](docs/diagrams/) reste la source éditable.
 
-![Classement batch, submission, surfaces, agent et validation humaine](docs/img/openaudit_architecture.png)
+![Classement batch, submission, surfaces, agent et validation humaine (pictogrammes stack)](docs/img/openaudit_architecture.png)
 
 Sources : [docs/diagrams/architecture.mmd](docs/diagrams/architecture.mmd) · Eraser : [espace](https://app.eraser.io/workspace/h2NknFh4Wf4ofFw8TxvK?diagram=wjj3pfYit66H_RJy8x8P) · [docs/diagrams/openaudit_architecture.eraser](docs/diagrams/openaudit_architecture.eraser)
 
@@ -183,7 +183,7 @@ Fournisseurs (`agent/providers.py`) :
 
 Le routage et la phrase partent à température 0, avec un seul message système, sans flux. Dans un fournisseur, le routage est tenté, puis le routeur par mots-clés prend le relais. Le mode règles utilise des phrases modèles. La réponse nomme le fournisseur qui a réellement parlé, par exemple `[provider: ollama]` ou `[provider: rules]`.
 
-![Séquence question → réponse de l'agent](docs/img/openaudit_agent_sequence.png)
+![Séquence question → réponse de l'agent (pictogrammes stack)](docs/img/openaudit_agent_sequence.png)
 
 Mermaid : [docs/diagrams/agent-sequence.mmd](docs/diagrams/agent-sequence.mmd) · Eraser : [espace](https://app.eraser.io/workspace/DKdlhXlOXkj3hHQAjADt?diagram=DLA0ejHMTj1pCc1wW7u3) · [docs/diagrams/openaudit_agent_sequence.eraser](docs/diagrams/openaudit_agent_sequence.eraser)
 
