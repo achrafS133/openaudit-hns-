@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use OpenAudit-HNS, cite it as below."
+title: "OpenAudit-HNS"
+abstract: "Calibrated scoring and a rank-based audit list for synthetic energy-drift shifts, with an explainable agent and a human decision."
+authors:
+  - family-names: "ER-RAHOUTI"
+    given-names: "Achraf"
+    website: "https://www.linkedin.com/in/achraf-errahouti/"
+    alias: "achrafS133"
+  - family-names: "SOUBAI"
+    given-names: "Zakaria"
+    website: "https://www.linkedin.com/in/soubai-zakaria/"
+license: MIT
+repository-code: "https://github.com/achrafS133/openaudit-hns-"
+type: software
