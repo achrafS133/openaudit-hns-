@@ -419,7 +419,7 @@ Owner override: one public entry `README.md` (English). Removed root `README.fr.
 
 ## README perspective figures embedded (`main`, 2026-11-30)
 
-Docs only. **Perspective (not shipped)** in `README.md` now renders visible figures (like Architecture/Agent): `docs/img/realtime_perspective_dark.svg` (primary) and `docs/img/realtime_perspective_eraser.png` (Eraser workspace `NZV89msO10kMmA21q9g1`, DSL `docs/diagrams/realtime_perspective.eraser`). Before: inline text links only to those paths. *Local automation* and *cloud deployment* remain narrative-only — no `local`/`cloud` perspective image files in repo (`docs/PERSPECTIVE.md` already has Eraser embed for real-time only; unchanged). `README.md` **451** lines (~450 cap). `.venv\Scripts\python.exe -m pytest -q` → **68 passed**. `submission.csv` sha256 unchanged `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`. Not pushed.
+Docs only. **Perspective (not shipped)** in `README.md` now renders visible figures (like Architecture/Agent): `docs/img/realtime_perspective_dark.svg` (primary) and `docs/img/realtime_perspective_eraser.png` (Eraser workspace `NZV89msO10kMmA21q9g1`, DSL `docs/diagrams/realtime_perspective.eraser`). Before: inline text links only to those paths. *Local automation* and *cloud deployment* remain narrative-only — no `local`/`cloud` perspective image files in repo (`docs/PERSPECTIVE.md` already has Eraser embed for real-time only; unchanged). `README.md` **451** lines (~450 cap). `.venv\Scripts\python.exe -m pytest -q` → **68 passed**. `submission.csv` sha256 unchanged `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`. **Pushed to `origin/main`** (`bfcb1ee`) per user GO 2026-11-30.
 
 ## Do not start
 
