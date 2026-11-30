@@ -374,6 +374,18 @@ User gave explicit **GO** to merge and tag a release.
 - SOUBAI Zakaria GitHub `https://github.com/zsoubai-eng` kept in both READMEs (user-approved); not removed.
 - This progress note is committed on `main` **after** the tag; the tag `v1.0.0` points to the QA commit `8e2ad8b`, not to the commit carrying this note.
 
+## Future perspectives + GitHub Release attempt (`main`, 2026-11-30)
+
+Documentation only. No code, data, or `submission.csv` change.
+
+- **Future perspectives (not shipped):** expanded `docs/PERSPECTIVE.md` (EN) and `docs/PERSPECTIVE.fr.md` (FR) with two new subsections each — **Local automation (not shipped)** (scheduled re-scoring via Makefile/cron/Task Scheduler running scoring + `validate_submission`; one-command Docker run of app 8501 / agent 8502; still human-in-the-loop; LLM only routes/phrases) and **Cloud deployment (not shipped, illustrative)** (same batch pipeline + Streamlit on a generic managed container runtime, CSVs and `submission.csv` in object storage, scheduled re-scoring; GCP Cloud Run / Cloud Storage named only as generic illustrations, **not** a report-derived architecture; synthetic data, simulated target, no plant integration, no automatic line shutdown, person decides). Bilingual parity EN/FR.
+- **README:** kept the short "Perspective (not shipped)" stub, added a few-line "Future perspectives (not shipped)" summary (local + cloud) linking `docs/PERSPECTIVE.md`. Roadmap tables (EN/FR) gained two truthful rows: *Local automation* and *Cloud deployment* — both **Planned. Perspective only. Not in the repository.**
+- **Confidentiality:** no private smart-campus PFE report stack reproduced; cloud framed generically. Existing one-sentence prior-work note in `docs/PERSPECTIVE.md` unchanged; no new technical specifics from the report.
+- **Line counts:** `README.md` 435 → **439**; `README.fr.md` 433 → **437**. Both under the ~450 cap.
+- **Checks:** `.venv\Scripts\python.exe -m pytest -q` → **68 passed** (14.50s). Markdown relative-link check → all resolve (only the intentional `docs/img/banner.svg?v=2` cache-bust query flagged; file exists). A pytest-regenerated `reports/audit_dashboard_2026-11-05.html` was reverted to keep the tree clean.
+- **`submission.csv` sha256 unchanged**, before and after: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`.
+- **GitHub Release:** **not created.** The `gh` CLI is **not installed / not on PATH** in this Windows session (`gh` unrecognized; no `gh.exe` under `C:\Program Files\GitHub CLI`). No GitHub Release object was created. The existing tag `v1.0.0` is left as-is at `8e2ad8b` (annotated tag object `63f34eb` on `origin`). To create the release later: `gh release create v1.0.0 --repo achrafS133/openaudit-hns- --title "OpenAudit-HNS v1.0.0" --notes-file <notes>` (reuse existing tag, do not create a new one).
+
 ## Do not start
 
 No new stage. Do not build RAG or `playbook_search`. Do not add a CI badge without a verified GitHub run. Do not tag or merge to `main` without the user's explicit GO.
