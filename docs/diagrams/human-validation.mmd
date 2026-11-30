@@ -1,0 +1,14 @@
+stateDiagram-v2
+    classDef navy fill:#1f4e79,color:#ffffff,stroke:#163a5c
+    classDef amber fill:#c47b2b,color:#ffffff,stroke:#8d5a1e
+
+    [*] --> Scored
+    Scored --> Flagged: score at least 0.5, or the user asks for an audit
+    Flagged --> UnderReview: a person opens the shift
+    UnderReview --> Confirmed: the person confirms the drift
+    UnderReview --> Dismissed: the person dismisses the flag
+    Confirmed --> [*]
+    Dismissed --> [*]
+
+    class Scored,Flagged navy
+    class UnderReview,Confirmed,Dismissed amber

@@ -1,0 +1,23 @@
+%%{init: {'theme': 'base', 'themeVariables': {'actorBkg': '#1f4e79', 'actorTextColor': '#ffffff', 'actorBorder': '#1f4e79', 'signalColor': '#c47b2b', 'signalTextColor': '#1f4e79'}}}%%
+sequenceDiagram
+    autonumber
+    actor Auditor
+    participant Dash as Dashboard
+    participant Agent as answer
+    participant Provider as LLM provider
+    participant Tool as Python tool
+
+    Auditor->>Dash: question
+    Dash->>Agent: answer question
+    Agent->>Provider: route at temperature 0
+    alt provider unavailable
+        Agent->>Agent: next provider, or keyword router
+    end
+    Provider-->>Agent: tool name and arguments
+    Agent->>Tool: execute
+    Tool-->>Agent: JSON computed in Python
+    Agent->>Provider: phrase from that JSON
+    Provider-->>Agent: sentence
+    Agent->>Agent: drop numbers absent from the JSON
+    Agent-->>Dash: sentence and provider notice
+    Dash-->>Auditor: text, table, optional PDF

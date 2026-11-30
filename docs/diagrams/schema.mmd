@@ -1,0 +1,36 @@
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#1f4e79', 'primaryTextColor': '#ffffff', 'primaryBorderColor': '#1f4e79', 'lineColor': '#c47b2b'}}}%%
+erDiagram
+    TRAIN {
+        string sample_id
+        string observation_date
+        string segment
+        float consumption_gap_pct
+        float idle_time_pct
+        float load_variability_pct
+        string target
+        string split
+    }
+    EVALUATION {
+        string sample_id
+        string observation_date
+        string segment
+        float consumption_gap_pct
+        float idle_time_pct
+        float load_variability_pct
+        string split
+    }
+    SUBMISSION {
+        string sample_id
+        float score
+        int rank
+        string prediction
+    }
+    OOF_PREDICTIONS {
+        int fold
+        string sample_id
+        string segment
+        float score
+        int y
+    }
+    TRAIN ||--o{ OOF_PREDICTIONS : "day-blocked folds"
+    EVALUATION ||--|| SUBMISSION : "same sample_id"

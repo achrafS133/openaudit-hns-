@@ -1,0 +1,28 @@
+%%{init: {'theme': 'base', 'themeVariables': {'lineColor': '#c47b2b'}}}%%
+flowchart TD
+    classDef navy fill:#1f4e79,color:#ffffff,stroke:#163a5c
+    classDef amber fill:#c47b2b,color:#ffffff,stroke:#8d5a1e
+
+    question["Question"]
+    selected{"LLM_PROVIDER"}
+    nvidia["NvidiaProvider"]
+    ollama["OllamaProvider"]
+    rules["NullProvider, rules mode"]
+    tool["Python tool"]
+    phrase["Phrase from the tool JSON"]
+    guard["Drop numbers absent from the JSON"]
+
+    question --> selected
+    selected -->|"nvidia"| nvidia
+    selected -->|"ollama, or unset"| ollama
+    selected -->|"none"| rules
+    nvidia -->|"unavailable"| ollama
+    ollama -->|"unavailable"| rules
+    nvidia -->|"temperature 0"| tool
+    ollama -->|"temperature 0"| tool
+    rules -->|"keyword router"| tool
+    tool -->|"JSON"| phrase
+    phrase --> guard
+
+    class question,selected,rules,tool,guard navy
+    class nvidia,ollama,phrase amber

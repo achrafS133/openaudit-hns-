@@ -1,0 +1,51 @@
+flowchart TD
+    classDef navy fill:#1f4e79,color:#ffffff,stroke:#163a5c
+    classDef amber fill:#c47b2b,color:#ffffff,stroke:#8d5a1e
+
+    subgraph sources [Official files]
+        trainCsv["energy_shifts_train.csv"]
+        evalCsv["energy_shifts_evaluation.csv"]
+    end
+
+    subgraph scoring [Scoring]
+        folds["TimeSeriesSplit, 5 folds, by day"]
+        retained["Calibrated logistic regression"]
+        rankStep["Rank by descending score"]
+    end
+
+    subgraph deliverable [Deliverable]
+        submission["submission.csv"]
+    end
+
+    subgraph surfaces [Surfaces]
+        app["Streamlit app, port 8501"]
+        dash["Agent dashboard, port 8502"]
+        cli["run_cli.py"]
+    end
+
+    subgraph agentBox [Agent]
+        llm["LLM routes and phrases"]
+        tools["Python tools compute numbers"]
+    end
+
+    human["Human auditor"]
+
+    trainCsv -->|"fit and cross-validation only"| folds
+    folds -->|"keep if mean PR-AUC is within 0.01"| retained
+    evalCsv -->|"score only, no metric"| retained
+    retained -->|"probability of yes"| rankStep
+    rankStep -->|"sample_id, score, rank, prediction"| submission
+    submission -->|"read, do not rewrite"| app
+    submission -->|"read, do not rewrite"| dash
+    trainCsv -->|"train-only day split"| cli
+    evalCsv -->|"top 10 scores, no metric"| cli
+    dash -->|"question"| llm
+    llm -->|"tool name"| tools
+    tools -->|"JSON"| llm
+    tools -->|"read scores"| submission
+    app -->|"ranked list"| human
+    dash -->|"explanation"| human
+    human -->|"human decides"| app
+
+    class trainCsv,evalCsv,submission,tools,folds navy
+    class retained,rankStep,app,dash,cli,llm,human amber

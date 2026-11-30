@@ -1,0 +1,31 @@
+flowchart TD
+    classDef navy fill:#1f4e79,color:#ffffff,stroke:#163a5c
+    classDef amber fill:#c47b2b,color:#ffffff,stroke:#8d5a1e
+
+    days["Train rows ordered by day"]
+    split["TimeSeriesSplit, n_splits 5"]
+    dummy["DummyClassifier, strategy prior"]
+    logistic["Calibrated logistic, sigmoid, 3 inner folds"]
+    boosting["HistGradientBoosting, max_depth 3"]
+    compare["Mean PR-AUC across the 5 folds"]
+    keep["Retain logistique_calibree"]
+    full["Fit on the full train file"]
+    scored["Score the evaluation file"]
+    yesNode["prediction yes"]
+    noNode["prediction no"]
+
+    days -->|"a day is not split"| split
+    split --> dummy
+    split --> logistic
+    split --> boosting
+    dummy --> compare
+    logistic --> compare
+    boosting --> compare
+    compare -->|"within 0.01 of the best PR-AUC"| keep
+    keep -->|"all training rows"| full
+    full -->|"no metric on evaluation"| scored
+    scored -->|"score greater than or equal to 0.5"| yesNode
+    scored -->|"score below 0.5"| noNode
+
+    class days,split,dummy,boosting,compare,scored navy
+    class logistic,keep,full,yesNode,noNode amber
