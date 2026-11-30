@@ -394,6 +394,17 @@ Documentation only. No code, data, or `submission.csv` change.
 - **Checks:** `.venv\Scripts\python.exe -m pytest -q` → **68 passed**. `validate_submission.py` → exit **0**. `submission.csv` sha256 unchanged: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`. Pytest-regenerated `reports/audit_dashboard_2026-11-05.html` reverted.
 - **GitHub Release:** still **manual** — `gh` CLI not on PATH in this session; no release object created. Use: `gh release create v1.0.0 --repo achrafS133/openaudit-hns- --title "OpenAudit-HNS v1.0.0" --notes-file docs/RELEASE_NOTES_v1.0.0.md` (reuse existing tag only).
 
+## Real-time perspective diagram (`main`, 2026-11-30)
+
+Documentation / graphics only. No code, data, or `submission.csv` change.
+
+- **Generic real-time perspective diagram added.** Depicts the shipped **batch** flow extended conceptually to event-driven data using only **generic, vendor-neutral** components: *event source / shift stream* → *stream ingestion (generic message queue)* → *stream processor* building the same feature row (`consumption_gap_pct`, `idle_time_pct`, `load_variability_pct`, `segment`) → the **same calibrated scoring + ranking contract** OpenAudit ships (`src/model.py`) → refreshed `submission.csv`-style ranking → deterministic agent tools + LLM-routes/phrases-only → surfaces (Streamlit 8501 / agent 8502 / generic dashboard) → **HITL** (person confirms/dismisses, **no automatic line shutdown**); optional generic cloud runtime (managed container service + object storage, GCP as illustration).
+- **Eraser status: fallback used.** `user-eraser` MCP `create_file` returned the plan **file limit** again, so no new Eraser cloud diagram/PNG was created. Fallback shipped and version-controlled: Eraser DSL `docs/diagrams/realtime_perspective.eraser`, Mermaid source `docs/diagrams/realtime-perspective.mmd`, and a hand-authored dark SVG `docs/img/realtime_perspective_dark.svg` (near-black `#0a0a0b`, white text, gray edges — matching the banner aesthetic). `docs/img/README.md` index updated.
+- **Embed:** new **Real-time data (perspective, not shipped)** subsection in `docs/PERSPECTIVE.md` (EN) and `docs/PERSPECTIVE.fr.md` (FR), bilingual parity, linking the SVG + Mermaid + Eraser DSL. One-line pointer added to the Perspective stub in `README.md` and `README.fr.md`.
+- **Confidentiality preserved.** No confidential smart-campus report architecture, figures, stack, or topology reproduced. The report's specific components (Kafka, EMQX, MinIO, MLflow, LightGBM, Medallion, LangGraph, Pub/Sub, Command Center) are **not named as the plan**; only generic vendor-neutral names are used. GCP named only as an everyday illustration, consistent with the existing *Cloud deployment* section.
+- **Line counts:** `README.md` 439 → **441**; `README.fr.md` 437 → **439**. Both under the ~450 cap.
+- **Checks:** `.venv\Scripts\python.exe -m pytest -q` → **68 passed**. Markdown relative-link check → all new links resolve. Pytest-regenerated `reports/*.html` reverted. **`submission.csv` sha256 unchanged**: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`.
+
 ## Do not start
 
 No new stage. Do not build RAG or `playbook_search`. Do not add a CI badge without a verified GitHub run. Do not tag or merge to `main` without the user's explicit GO.

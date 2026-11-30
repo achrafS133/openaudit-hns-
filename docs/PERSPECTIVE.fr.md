@@ -34,6 +34,23 @@ Ce qui ne changerait **pas** :
 - Il n'y a **aucun arrêt de ligne automatique**. Le système classe et explique ; une **personne décide** quoi auditer, arrêter, corriger ou écarter.
 - Le modèle de langue n'achemine et ne reformule toujours que ; les outils Python déterministes calculent toujours chaque nombre ; **SOUBAI Zakaria** valide toujours le vocabulaire d'audit.
 
+## Données temps réel (perspective, non livré)
+
+Également une **perspective seulement**, et **non livré** — rien ici n'est implémenté aujourd'hui. C'est le chemin **batch** actuel étendu conceptuellement aux données événementielles, avec uniquement des briques **génériques et neutres**. Aucun produit, aucune pile ni aucune topologie spécifique n'est sous-entendu.
+
+Le flux générique, dessiné dans [`docs/img/realtime_perspective_dark.svg`](img/realtime_perspective_dark.svg) (source Mermaid [`docs/diagrams/realtime-perspective.mmd`](diagrams/realtime-perspective.mmd) ; DSL Eraser [`docs/diagrams/realtime_perspective.eraser`](diagrams/realtime_perspective.eraser)) :
+
+- **De nouveaux signaux de shift arrivent dans le temps** via une *source d'événements / flux de shifts* générique.
+- Une *ingestion de flux / file de messages* générique met ces événements en tampon.
+- Un *processeur de flux* générique construit le **même schéma de ligne de features** que le modèle batch utilise déjà : `consumption_gap_pct`, `idle_time_pct`, `load_variability_pct`, `segment`.
+- Le **même contrat de score + classement calibré** qu'OpenAudit livre déjà (`src/model.py`) score chaque nouvelle fenêtre vers un classement rafraîchi au format `submission.csv` (`sample_id`, `score`, `rank`, `prediction`).
+- Un *service de modèle/score* générique plus les **outils d'explication déterministes** (les outils de l'agent) restituent le résultat ; comme partout ailleurs, le **modèle de langue ne fait qu'acheminer et reformuler**, et Python calcule chaque nombre.
+- Les résultats s'affichent dans l'**application Streamlit existante (8501)** / l'**agent (8502)** ou tout tableau de bord générique.
+- L'**humain reste dans la boucle** : une personne confirme ou écarte chaque fenêtre signalée. Il n'y a **aucun arrêt de ligne automatique** — une personne décide.
+- Optionnellement, le même pipeline pourrait tourner sur un **runtime cloud** générique (un service de conteneurs managé plus un stockage objet ; GCP cité uniquement comme illustration courante, cohérent avec la section *Déploiement cloud* ci-dessus).
+
+Comme dans le reste de ce document, les données sont **synthétiques**, la cible est **simulée**, il n'y a **aucune intégration usine réelle**, et **rien de tout cela n'est implémenté aujourd'hui**.
+
 ## Travail antérieur smart campus distinct (hors de ce dépôt)
 
 [ER-RAHOUTI Achraf](https://www.linkedin.com/in/achraf-errahouti/) a travaillé sur un projet **smart campus énergie** distinct, dans un cadre académique antérieur. Il **ne fait pas partie** de [openaudit-hns-](https://github.com/achrafS133/openaudit-hns-) et **n'est pas livré** ici. Cette documentation publique ne reproduit pas les détails d'architecture, figures ou texte de rapport de ce projet.

@@ -373,6 +373,8 @@ L'**ingestion temps réel**, les **portes de règles** et le **HITL sur signaux 
 
 **Perspectives futures (non livré) :** *automatisation locale* — un travail planifié (Makefile/cron/Planificateur de tâches) qui relance le scoring + `validate_submission`, et un lancement Docker de l'app/agent en une commande ; *déploiement cloud* — le même pipeline batch et les mêmes surfaces Streamlit sur un runtime de conteneurs managé générique, avec les CSV et `submission.csv` en stockage objet (GCP Cloud Run / Cloud Storage cités seulement en illustration). Données synthétiques, cible simulée, aucune intégration usine, aucun arrêt de ligne automatique — une personne décide ; le modèle de langue n'achemine/reformule que, les outils Python calculent. Récit complet : [docs/PERSPECTIVE.fr.md](docs/PERSPECTIVE.fr.md) ([en](docs/PERSPECTIVE.md)).
 
+Une extension *données temps réel* générique et neutre de ce flux batch (source d'événements → processeur de flux → le même contrat de score/classement → HITL) est esquissée en diagramme ([`docs/img/realtime_perspective_dark.svg`](docs/img/realtime_perspective_dark.svg)) et décrite sous *Données temps réel (perspective, non livré)* dans [docs/PERSPECTIVE.fr.md](docs/PERSPECTIVE.fr.md#données-temps-réel-perspective-non-livré) — perspective seulement, non livré.
+
 ## Inspirations de conception
 
 Seules les techniques réellement implémentées :
