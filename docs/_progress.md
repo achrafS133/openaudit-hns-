@@ -307,6 +307,16 @@ Branch `docs/pitch` from `main` at `9d3727e`. Documentation only.
 - `pytest -q`: **68 passed** (12.60s). `submission.csv` sha256 unchanged.
 - Branch **pushed** to `origin/docs/pitch` (tip `76cf746`). Not merged to `main` until user **GO**.
 
+## Banner redesign — dark minimal (`docs/pitch`, 2026-11-30)
+
+Documentation and SVG only. Replaced cluttered navy/amber hero (`#1f4e79` / `#c47b2b`, pipeline card, HITL overlap, author names on canvas) with near-black `#0a0a0b`, white type, gray subtitle only: **OpenAudit-HNS** + **Mission Control**. No orange accent.
+
+- **Updated:** `docs/img/banner.svg` (36 → 8 SVG lines), `docs/img/social_preview.svg` (17 → 7), `docs/img/README.md`, `README.md` / `README.fr.md` hero alt text and HTML comments (tech-temple removed from hero guidance).
+- **Kept, deprecated:** `docs/img/banner_tech_temple.svg`, `docs/img/social_preview_tech_temple.svg` (not linked from README hero).
+- **README hero block:** still 5 lines (title, blank, image, blank, comment) in EN/FR.
+- `submission.csv` sha256: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`. Unchanged.
+- pytest not run (graphics/docs). Not pushed unless user **GO**.
+
 ## Do not start
 
 Stage 6 waits. Do not build RAG or `playbook_search`. Do not add a CI badge without a verified GitHub run.

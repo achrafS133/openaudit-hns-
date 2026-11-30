@@ -1,8 +1,8 @@
 # OpenAudit-HNS
 
-![OpenAudit: Drift Radar](docs/img/banner.svg)
+![OpenAudit-HNS — Mission Control](docs/img/banner.svg)
 
-<!-- Hero: default minimal banner.svg; creative variant for talks/social: docs/img/banner_tech_temple.svg (see docs/img/README.md). GitHub social: social_preview.svg or social_preview_tech_temple.svg. -->
+<!-- Hero: docs/img/banner.svg (dark minimal). Social: docs/img/social_preview.svg. See docs/img/README.md. -->
 
 **Calibrated scoring · Rank-based audit · Explainable agent · Human-in-the-loop**
 

@@ -1,8 +1,8 @@
 # OpenAudit-HNS
 
-![OpenAudit : Drift Radar](docs/img/banner.svg)
+![OpenAudit-HNS — Mission Control](docs/img/banner.svg)
 
-<!-- Bannière par défaut banner.svg ; variante créative banner_tech_temple.svg — voir docs/img/README.md. Aperçu social : social_preview.svg ou social_preview_tech_temple.svg. -->
+<!-- Bannière : docs/img/banner.svg (sombre, minimal). Aperçu social : docs/img/social_preview.svg. Voir docs/img/README.md. -->
 
 **Score calibré · Audit par rang · Agent explicable · Humain dans la boucle**
 

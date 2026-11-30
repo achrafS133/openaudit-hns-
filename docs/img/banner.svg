@@ -1,36 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="OpenAudit Drift Radar banner">
-  <defs>
-  <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-    <stop offset="0%" stop-color="#163a5c"/>
-    <stop offset="55%" stop-color="#1f4e79"/>
-    <stop offset="100%" stop-color="#1f4e79"/>
-  </linearGradient>
-  <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
-    <stop offset="0%" stop-color="#c47b2b"/>
-    <stop offset="100%" stop-color="#e39a4d"/>
-  </linearGradient>
-  </defs>
-  <rect width="1280" height="640" fill="url(#bg)"/>
-  <rect x="0" y="0" width="1280" height="8" fill="url(#accent)"/>
-  <rect x="80" y="120" width="6" height="280" fill="#c47b2b" opacity="0.9"/>
-  <text x="110" y="200" fill="#ffffff" font-family="Segoe UI, system-ui, sans-serif" font-size="72" font-weight="700">OpenAudit</text>
-  <text x="110" y="268" fill="#e8b88a" font-family="Segoe UI, system-ui, sans-serif" font-size="52" font-weight="600">Drift Radar</text>
-  <text x="110" y="340" fill="#c8d8e8" font-family="Segoe UI, system-ui, sans-serif" font-size="26" font-weight="400">Calibrated scoring · Rank-based audit · Explainable agent · Human-in-the-loop</text>
-  <text x="110" y="400" fill="#a8c0d8" font-family="Segoe UI, system-ui, sans-serif" font-size="22">Dislog / DMD — Mission Control · Detecting energy drifts</text>
-  <g transform="translate(820,140)">
-    <rect x="0" y="0" width="380" height="360" rx="12" fill="#ffffff" opacity="0.08" stroke="#c47b2b" stroke-width="2"/>
-    <text x="24" y="48" fill="#ffffff" font-family="Consolas, monospace" font-size="18" font-weight="600">Batch pipeline</text>
-    <text x="24" y="88" fill="#d0e0f0" font-family="Consolas, monospace" font-size="16">train.csv → CV → score</text>
-    <text x="24" y="118" fill="#d0e0f0" font-family="Consolas, monospace" font-size="16">→ submission.csv</text>
-    <text x="24" y="168" fill="#e8b88a" font-family="Consolas, monospace" font-size="16">app :8501 · agent :8502</text>
-    <text x="24" y="208" fill="#d0e0f0" font-family="Consolas, monospace" font-size="16">LLM routes · Python computes</text>
-    <text x="24" y="248" fill="#d0e0f0" font-family="Consolas, monospace" font-size="16">Auditor confirms / dismisses</text>
-    <circle cx="320" cy="300" r="36" fill="#c47b2b" opacity="0.85"/>
-    <text x="294" y="308" fill="#fff" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">HITL</text>
-  </g>
-  <text x="110" y="560" fill="#ffffff" font-family="Segoe UI, system-ui, sans-serif" font-size="20" font-weight="500">ER-RAHOUTI Achraf</text>
-  <text x="420" y="560" fill="#c8d8e8" font-family="Segoe UI, system-ui, sans-serif" font-size="20">·</text>
-  <text x="440" y="560" fill="#ffffff" font-family="Segoe UI, system-ui, sans-serif" font-size="20" font-weight="500">SOUBAI Zakaria</text>
-  <rect x="80" y="588" width="1120" height="2" fill="#c47b2b" opacity="0.5"/>
-  <text x="110" y="620" fill="#8898a8" font-family="Segoe UI, system-ui, sans-serif" font-size="16">Palette #1f4e79 #c47b2b · Synthetic data · Simulated target</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="OpenAudit-HNS Mission Control">
+  <rect width="1280" height="640" fill="#0a0a0b"/>
+  <line x1="0" y1="1" x2="1280" y2="1" stroke="#ffffff" stroke-width="1" opacity="0.12"/>
+  <line x1="96" y1="248" x2="96" y2="392" stroke="#525252" stroke-width="1"/>
+  <text x="120" y="300" fill="#ffffff" font-family="Segoe UI, system-ui, -apple-system, sans-serif" font-size="64" font-weight="600" letter-spacing="-0.02em">OpenAudit-HNS</text>
+  <text x="120" y="368" fill="#a3a3a3" font-family="Segoe UI, system-ui, -apple-system, sans-serif" font-size="28" font-weight="400" letter-spacing="0.04em">Mission Control</text>
 </svg>

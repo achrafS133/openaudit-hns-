@@ -1,22 +1,22 @@
 # OpenAudit banner assets
 
-Two visual identities share the same brand palette (`#1f4e79` navy, `#c47b2b` amber) and truthful copy. Neither variant invents metrics or users.
+Default artwork is **dark mode**: near-black canvas, white typography, gray accents only. Copy on the hero stays minimal (product name + one short line). Ports, pipelines, author names, and hex palettes belong in README body text—not on SVG heroes.
 
 ## When to use which
 
 | Asset | Style | Best for |
 |-------|--------|----------|
-| [`banner.svg`](banner.svg) | **Minimal** — flat gradient, pipeline box, HITL badge | Default README hero, juror-first clarity, print-friendly |
-| [`banner_tech_temple.svg`](banner_tech_temple.svg) | **Tech temple** — columns, arch, Agent Master routing core, tool orbit glyphs | Talks, posters, “command oracle” storytelling, creative social posts |
-| [`social_preview.svg`](social_preview.svg) | Minimal centered title card | GitHub/Open Graph default (simple, readable at small size) |
-| [`social_preview_tech_temple.svg`](social_preview_tech_temple.svg) | Temple + centered title | Optional OG/social when you want a bolder preview |
+| [`banner.svg`](banner.svg) | **Default** — minimal dark hero | README hero, juror PDFs, print |
+| [`social_preview.svg`](social_preview.svg) | **Default** — centered dark card | GitHub / Open Graph preview |
+| [`banner_tech_temple.svg`](banner_tech_temple.svg) | **Deprecated** — ornate tech-temple (archived in repo) | Do not use in README hero; kept for history only |
+| [`social_preview_tech_temple.svg`](social_preview_tech_temple.svg) | **Deprecated** — temple social variant | Do not use for OG tags |
 
 ## Rules
 
-- Keep **both author names** on any public banner: ER-RAHOUTI Achraf, SOUBAI Zakaria.
-- Copy must stay grounded: calibrated scoring, rank-based audit, explainable agent, human-in-the-loop; synthetic data; ports **8501** (app) and **8502** (agent); **LLM routes · Python computes**.
+- Hero SVGs: **OpenAudit-HNS** plus at most one short subtitle (e.g. **Mission Control**). No overlapping panels, pipeline boxes, or metric claims on the image.
+- Author credits stay in README prose ([ER-RAHOUTI Achraf](https://www.linkedin.com/in/achraf-errahouti/), [SOUBAI Zakaria](https://www.linkedin.com/in/soubai-zakaria/)).
 - Do not add fake scores, rankings, or user counts to artwork.
-- Prefer **minimal** banners for repository README and jury PDFs; use **tech temple** when the audience expects a memorable visual hook.
+- Grounded product context (Dislog / DMD energy drifts, calibrated scoring, HITL) stays in markdown—not banner clutter.
 
 ## Dimensions
 
