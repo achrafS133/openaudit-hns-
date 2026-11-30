@@ -1,0 +1,290 @@
+{
+  "stage": 0,
+  "source": "Read from the repository on 2026-11-30. Numbers are copied from files, not recomputed by refitting.",
+  "problem": {
+    "challenge": "Dislog / DMD, Mission Control, detecting energy drifts",
+    "statement": "A process owner cannot audit every shift. The retained model estimates a simulated target (yes = overconsumption on the next shift) and ranks shifts from highest score to lowest. A human decides. The score does not stop a line.",
+    "data_nature": "Both CSVs are synthetic. The target is simulated. Metrics do not measure a real plant.",
+    "deliverable": "submission.csv with sample_id, score, rank, prediction"
+  },
+  "authors": {
+    "source": "User-provided master prompt. Names are not yet written in README.md or README_agent.md (those files say only 'Binôme').",
+    "people": [
+      {
+        "name": "ER-RAHOUTI Achraf",
+        "role": "AI / Data Engineer",
+        "linkedin": "https://www.linkedin.com/in/achraf-errahouti/",
+        "github": "https://github.com/achrafS133",
+        "owns": "data pipeline, scoring model, LLM agent, Streamlit app, tests"
+      },
+      {
+        "name": "SOUBAI Zakaria",
+        "role": "Process Engineer | Industrial Engineering",
+        "linkedin": "https://www.linkedin.com/in/soubai-zakaria/",
+        "owns": "process/domain framing, definition of energy drifts and audit priorities, operational use cases, validation of audit logic and the human-in-the-loop workflow"
+      }
+    ]
+  },
+  "git": {
+    "remote": "https://github.com/achrafS133/openaudit-hns-.git",
+    "branch": "main",
+    "tracks": "origin/main",
+    "commits": [
+      {
+        "hash": "748b9d7",
+        "date": "2026-11-28",
+        "subject": "feat: Mission 04 energy-loss solution and OpenAudit agent"
+      }
+    ],
+    "uncommitted": [
+      "data/energy_shifts_evaluation.csv",
+      "run_cli.py"
+    ]
+  },
+  "dataset": {
+    "train": {
+      "file": "data/energy_shifts_train.csv",
+      "rows": 1800,
+      "columns": [
+        "sample_id",
+        "observation_date",
+        "segment",
+        "consumption_gap_pct",
+        "idle_time_pct",
+        "load_variability_pct",
+        "target",
+        "split"
+      ],
+      "target_definition": "yes = simulated overconsumption on the next shift; no = otherwise. Notebook text. Not a measured plant label.",
+      "target_counts": {"yes": 811, "no": 989},
+      "yes_share": 0.45055555555555554,
+      "yes_share_one_decimal": "45.1%",
+      "dates": {"min": "2026-09-01", "max": "2026-10-30", "n_days": 60},
+      "split_values": {"train": 1800},
+      "segments": {"ligne_A": 609, "ligne_B": 598, "ligne_C": 593},
+      "missing_cells": 0,
+      "sample_id_unique": true
+    },
+    "evaluation": {
+      "file": "data/energy_shifts_evaluation.csv",
+      "rows": 600,
+      "columns": [
+        "sample_id",
+        "observation_date",
+        "segment",
+        "consumption_gap_pct",
+        "idle_time_pct",
+        "load_variability_pct",
+        "split"
+      ],
+      "has_target_column": false,
+      "dates": {"min": "2026-10-31", "max": "2026-11-19", "n_days": 20},
+      "split_values": {"evaluation": 600},
+      "segments": {"ligne_A": 204, "ligne_B": 206, "ligne_C": 190},
+      "sample_id_unique": true,
+      "id_overlap_with_train": 0,
+      "committed_at_HEAD": "energy-loss-1802 consumption_gap_pct is the numeric string 27.8",
+      "working_tree": "uncommitted edit: energy-loss-1802 consumption_gap_pct is the string 'ok ' (trailing space). That is the only non-numeric cell. It is not in HEAD."
+    }
+  },
+  "submission": {
+    "file": "submission.csv",
+    "sha256": "656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842",
+    "bytes": 26849,
+    "git_status": "unmodified versus HEAD",
+    "rows": 600,
+    "columns": ["sample_id", "score", "rank", "prediction"],
+    "sample_id_unique": true,
+    "sample_ids_equal_evaluation": true,
+    "score_min_raw": "0.0018412489934901044",
+    "score_max_raw": "0.9964011418664943",
+    "score_min_sample_id": "energy-loss-2382",
+    "score_max_sample_id": "energy-loss-2247",
+    "score_in_unit_interval": true,
+    "nan_rows": 0,
+    "prediction_counts": {"yes": 283, "no": 317},
+    "yes_iff_score_gte_0_5": true,
+    "rank_is_1_through_600_in_file_order": true,
+    "rank_matches_score_desc_then_sample_id_asc": true,
+    "threshold_rule": "prediction is yes if and only if score >= 0.5. Written in solution.ipynb. No threshold search."
+  },
+  "models": {
+    "compared_in_notebook": ["dummy", "logistique_calibree", "hist_gradient_boosting"],
+    "retained": "logistique_calibree",
+    "selection_rule": "Keep calibrated logistic if its mean PR-AUC is within 0.01 of the best model (PR_AUC_TOLERANCE = 0.01). Notebook output: retained logistique_calibree, gap to best 0.000.",
+    "cv": {
+      "scheme": "TimeSeriesSplit on calendar days, n_splits = 5. A day is not split across train and test. Each test window is strictly after its train window.",
+      "random_state": 42,
+      "calibration": "CalibratedClassifierCV, method sigmoid, cv 3, ensemble false, fit only inside each past window",
+      "evaluation_file_used_for_fit_or_metrics": false
+    },
+    "estimators": {
+      "dummy": "DummyClassifier strategy=prior, random_state=42, same preprocessor",
+      "logistique_calibree": "StandardScaler numeric + OneHotEncoder(handle_unknown=ignore) on segment, LogisticRegression(max_iter=1000, random_state=42), then sigmoid calibration with 3 inner folds",
+      "hist_gradient_boosting": "HistGradientBoostingClassifier max_depth=3, learning_rate=0.08, max_iter=150, l2_regularization=1.0, random_state=42"
+    },
+    "features_retained": [
+      "consumption_gap_pct",
+      "idle_time_pct",
+      "load_variability_pct",
+      "segment"
+    ],
+    "interaction": {
+      "name": "gap_x_idle",
+      "definition": "consumption_gap_pct * idle_time_pct",
+      "keep_if": "mean PR-AUC gain >= 0.01 (INTERACTION_MIN_GAIN)",
+      "displayed_gain_round_3": -0.0,
+      "decision": "dropped",
+      "notebook_text": "Feature écartée : le gain de PR-AUC est sous le seuil fixé, le modèle reste plus simple."
+    },
+    "deliberately_not_done_in_notebook": [
+      "no SMOTE",
+      "no class_weight",
+      "no threshold search",
+      "evaluation file not used for model choice or metrics",
+      "interaction feature tested and dropped"
+    ],
+    "legacy_app_model": "src/pipeline.py LogisticRegression(max_iter=500, class_weight=balanced, random_state=42), numeric passthrough, no calibration. Scores are probability times 100. This is not the retained notebook model."
+  },
+  "cv_metrics": {
+    "file": "cv_metrics.csv",
+    "header": "two data rows: metric names repeated in pairs, then mean/std, then a 'model' label row",
+    "values_are": "mean and std across the 5 day-blocked folds, as stored. Not refit in stage 0.",
+    "models": {
+      "dummy": {
+        "roc_auc": {"mean": 0.5, "std": 0.0},
+        "pr_auc": {"mean": 0.4533, "std": 0.0172},
+        "brier": {"mean": 0.248, "std": 0.0018},
+        "precision@5": {"mean": 0.44, "std": 0.0365},
+        "recall@5": {"mean": 0.0486, "std": 0.0039},
+        "lift@5": {"mean": 0.971, "std": 0.0785},
+        "precision@10": {"mean": 0.4667, "std": 0.0471},
+        "recall@10": {"mean": 0.1031, "std": 0.0119},
+        "lift@10": {"mean": 1.0313, "std": 0.1195},
+        "precision@20": {"mean": 0.4467, "std": 0.0477},
+        "recall@20": {"mean": 0.1973, "std": 0.0219},
+        "lift@20": {"mean": 0.9865, "std": 0.1096}
+      },
+      "logistique_calibree": {
+        "roc_auc": {"mean": 0.884, "std": 0.0105},
+        "pr_auc": {"mean": 0.8683, "std": 0.0104},
+        "brier": {"mean": 0.1393, "std": 0.0069},
+        "precision@5": {"mean": 1.0, "std": 0.0},
+        "recall@5": {"mean": 0.1104, "std": 0.0042},
+        "lift@5": {"mean": 2.2084, "std": 0.0841},
+        "precision@10": {"mean": 0.98, "std": 0.0298},
+        "recall@10": {"mean": 0.2164, "std": 0.0097},
+        "lift@10": {"mean": 2.1639, "std": 0.0965},
+        "precision@20": {"mean": 0.93, "std": 0.0247},
+        "recall@20": {"mean": 0.4106, "std": 0.014},
+        "lift@20": {"mean": 2.053, "std": 0.0699}
+      },
+      "hist_gradient_boosting": {
+        "roc_auc": {"mean": 0.8687, "std": 0.0176},
+        "pr_auc": {"mean": 0.8444, "std": 0.0123},
+        "brier": {"mean": 0.1507, "std": 0.014},
+        "precision@5": {"mean": 0.9867, "std": 0.0298},
+        "recall@5": {"mean": 0.1089, "std": 0.0051},
+        "lift@5": {"mean": 2.1788, "std": 0.1022},
+        "precision@10": {"mean": 0.96, "std": 0.0435},
+        "recall@10": {"mean": 0.212, "std": 0.012},
+        "lift@10": {"mean": 2.1197, "std": 0.1202},
+        "precision@20": {"mean": 0.9, "std": 0.0204},
+        "recall@20": {"mean": 0.3975, "std": 0.0171},
+        "lift@20": {"mean": 1.9875, "std": 0.0855}
+      }
+    }
+  },
+  "agent": {
+    "role": "LLM routes and phrases. Python tools compute every number. Ungrounded numbers are discarded and replaced by a template.",
+    "tools": [
+      "top_k",
+      "explain_row",
+      "segment_summary",
+      "compare_segments",
+      "compare_days",
+      "daily_audit_plan",
+      "audit_dashboard",
+      "audit_devis_pdf"
+    ],
+    "score_source": "submission.csv merged with the evaluation file on sample_id. explain_row contributions use frozen coefficients in agent/logistic_params.json. Displayed score and rank are not recomputed.",
+    "rules_notice": "[mode règles: Ollama indisponible]",
+    "llm": {
+      "providers_implemented": ["ollama"],
+      "default_model": "llama3.2",
+      "default_host": "http://localhost:11434",
+      "env": ["OLLAMA_HOST", "OLLAMA_MODEL", "OLLAMA_TIMEOUT"],
+      "timeout_seconds_default": 60,
+      "routing_temperature": 0,
+      "nvidia": "not implemented"
+    },
+    "eval_script": "python -m agent.eval_agent",
+    "eval_question_count": 10,
+    "eval_last_run": "not run in stage 0"
+  },
+  "tests": {
+    "file": "tests/test_agent.py",
+    "function_count": 18,
+    "command": "python -m pytest -q",
+    "interpreter": "system CPython 3.11; no project virtualenv present",
+    "collected": 18,
+    "passed": 16,
+    "failed": 2,
+    "failed_names": [
+      "test_devis_quantities_are_grounded",
+      "test_official_submission_contract"
+    ],
+    "failure_error": "ValueError: Audit frame contains missing values after conversion.",
+    "failure_cause": "Working-tree cell energy-loss-1802 consumption_gap_pct is non-numeric, so prepare_frame coerces it to NaN. Not re-run against the HEAD file.",
+    "network": "tests mock Ollama via monkeypatch; pytest does not call Ollama"
+  },
+  "commands": {
+    "documented": [
+      "python -m venv .venv",
+      "pip install -r requirements.txt",
+      "python -m src.data_gen",
+      "streamlit run app.py",
+      "python run_cli.py",
+      "ollama serve",
+      "ollama pull llama3.2",
+      "python -m agent.explain",
+      "python -m agent.cli",
+      "streamlit run agent/dashboard.py",
+      "pytest -q",
+      "python -m agent.eval_agent"
+    ],
+    "executed_in_stage_0": ["python -m pytest -q"]
+  },
+  "ports": {
+    "stated_in_repo": {
+      "ollama": 11434
+    },
+    "streamlit": "not specified in the repo"
+  },
+  "requirements": {
+    "file": "requirements.txt",
+    "pins": "lower bounds only, versions not pinned",
+    "packages": [
+      "numpy>=1.26",
+      "pandas>=2.0",
+      "scikit-learn>=1.3",
+      "matplotlib>=3.8",
+      "streamlit>=1.28",
+      "requests>=2.31",
+      "pytest>=8.0",
+      "fpdf2>=2.7"
+    ],
+    "jupyter_listed": false
+  },
+  "not_in_repo": [
+    "README.fr.md",
+    "LICENSE",
+    "CITATION.cff",
+    "CONTRIBUTING.md",
+    ".github/CODEOWNERS",
+    "reports/cv_metrics_flat.csv",
+    "reports/oof_predictions.csv",
+    "docs/AUDIT_PLAYBOOK.md",
+    "NVIDIA provider"
+  ]
+}
