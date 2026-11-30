@@ -1,4 +1,9 @@
-"""Train baseline + ML model; evaluate on holdout evaluation split."""
+"""Deprecated.
+
+The scoring model used by the app, the CLI, and the agent is src.model
+(calibrated logistic regression from the notebook). This module keeps the old
+uncalibrated baseline. app.py and run_cli.py do not import it.
+"""
 
 from __future__ import annotations
 

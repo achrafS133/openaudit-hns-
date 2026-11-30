@@ -6,11 +6,7 @@ from pathlib import Path
 
 import pandas as pd
 
-NUMERIC = [
-    "consumption_gap_pct",
-    "idle_time_pct",
-    "load_variability_pct",
-]
+from src.model import NUMERIC, require_columns, require_numeric_features
 SEGMENTS = ("ligne_A", "ligne_B", "ligne_C")
 OFFICIAL_ROWS = 600
 
@@ -26,7 +22,7 @@ def project_root() -> Path:
     raise FileNotFoundError("submission.csv was not found from the agent package.")
 
 
-def prepare_frame(frame: pd.DataFrame, *, official: bool = False) -> pd.DataFrame:
+def prepare_frame(frame: pd.DataFrame, *, official: bool = False, source: str = "audit frame") -> pd.DataFrame:
     """Check ids, scores, and columns. Do not invent missing values."""
     required = [
         "sample_id",
@@ -37,19 +33,15 @@ def prepare_frame(frame: pd.DataFrame, *, official: bool = False) -> pd.DataFram
         "rank",
         "prediction",
     ]
-    missing = [column for column in required if column not in frame.columns]
-    if missing:
-        raise ValueError(f"Missing columns: {', '.join(missing)}")
+    require_columns(frame, required, source)
+    require_numeric_features(frame, source, columns=[*NUMERIC, "score", "rank"])
     out = frame.copy()
     out["sample_id"] = out["sample_id"].astype(str)
     out["observation_date"] = pd.to_datetime(out["observation_date"]).dt.strftime("%Y-%m-%d")
     out["segment"] = out["segment"].astype(str)
     out["prediction"] = out["prediction"].astype(str)
-    for column in (*NUMERIC, "score"):
-        out[column] = pd.to_numeric(out[column], errors="coerce")
-    out["rank"] = pd.to_numeric(out["rank"], errors="coerce")
-    if out[required].isna().any().any():
-        raise ValueError("Audit frame contains missing values after conversion.")
+    for column in (*NUMERIC, "score", "rank"):
+        out[column] = pd.to_numeric(out[column], errors="raise")
     if out["sample_id"].duplicated().any():
         raise ValueError("sample_id values are not unique.")
     if not out["score"].between(0, 1).all():
@@ -63,12 +55,15 @@ def prepare_frame(frame: pd.DataFrame, *, official: bool = False) -> pd.DataFram
 def load_audit_frame(root: Path | None = None) -> pd.DataFrame:
     """Merge submission.csv with the evaluation file. There is no target to read."""
     root = root or project_root()
+    eval_name = "data/energy_shifts_evaluation.csv"
     submission = pd.read_csv(root / "submission.csv")
     evaluation = pd.read_csv(root / "data" / "energy_shifts_evaluation.csv")
     if "target" in evaluation.columns:
-        raise ValueError("The evaluation file must not contain a target column.")
+        raise ValueError(f"The evaluation file must not contain a target column ({eval_name}).")
+    require_columns(evaluation, ["sample_id", "observation_date", "segment", *NUMERIC], eval_name)
+    require_numeric_features(evaluation, eval_name)
     merged = evaluation.merge(submission, on="sample_id", how="inner", validate="one_to_one")
-    return prepare_frame(merged, official=True)
+    return prepare_frame(merged, official=True, source=eval_name)
 
 
 def get_frame() -> pd.DataFrame:
