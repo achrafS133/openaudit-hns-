@@ -9,7 +9,7 @@ Repo: `achrafS133/openaudit-hns-`. Stage 4 is on `docs/readme-revamp` and is not
 - [x] Stage 2 — Insights and creative features. Branch `feat/insights`. 2026-11-30. Not pushed, not merged.
 - [x] Stage 3 — NVIDIA provider. Branch `feat/nvidia-provider`. 2026-11-30. Not pushed, not merged.
 - [x] Stage 4 — README, diagrams, bilingual docs, governance. Branch `docs/readme-revamp`. License MIT. 2026-11-30. Not pushed, not merged.
-- [ ] Stage 5 — Identity, cards, CI. Branch `chore/identity-ci`.
+- [x] Stage 5 — Identity, cards, CI. Branch `chore/identity-ci`. 2026-11-30.
 - [ ] Stage 6 — Pitch pack. Branch `docs/pitch`.
 - [ ] Stage 7 — Final QA. Branch `chore/final-qa`. Do not push or tag.
 
@@ -240,6 +240,26 @@ SOUBAI Zakaria still has to review:
 
 Not verified this stage: Mermaid compile, `make`, Linux and macOS commands, a fresh `pip install`, live Ollama, a new NVIDIA call, article figures, the unrounded interaction PR-AUC, and the screenshots above. The machine-local path was removed from `README.md`.
 
+## Stage 5 result
+
+Branch `chore/identity-ci`, from `origin/main`. Not merged or pushed until commits land and fast-forward merge completes.
+
+Eraser (`user-eraser` MCP): **failure** for cloud workspace export. `get_me` and `list_files` succeeded after `mcp_auth`. `create_file` and `create_diagram` refused with **plan file limit** (three existing campus files untouched). Committed local Eraser-style DSL: `docs/diagrams/openaudit_architecture.eraser`, `docs/diagrams/openaudit_agent_sequence.eraser`. Rendered **SVG** (not PNG): `docs/img/openaudit_architecture.svg`, `docs/img/openaudit_agent_sequence.svg` — `mmdc` / `npx` failed earlier (disk space on device during install).
+
+Identity art (hand-written SVG, 1280×640 palette `#1f4e79` `#c47b2b`, both author names): `docs/img/banner.svg`, `docs/img/social_preview.svg`.
+
+Cards: `docs/MODEL_CARD.md`, `docs/DATA_CARD.md` from `docs/_facts.json` and `cv_metrics.csv` only.
+
+CI: `.github/workflows/ci.yml` — Python 3.11, `pip install -r requirements.txt`, `pytest -q`, `scripts/validate_submission.py`. **No shields.io badge** in README.
+
+Makefile: `make reproduce` → `scripts/export_cv.py` then `scripts/validate_submission.py` (does not rewrite `submission.csv`).
+
+`submission.csv` sha256 before and after: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`. Unchanged.
+
+Pytest inside `.venv`: **68 passed**, 0 failed. `validate_submission.py` exit 0. `export_cv.py` exit 1 on known `hist_gradient_boosting` rounding gaps vs `cv_metrics.csv` (same as stage 1). Reports rewritten locally by export run; not committed if only timestamp churn — verify git status before commit.
+
+Streamlit not started. Nothing left on 8501 or 8502.
+
 ## Do not start
 
-Stage 5 waits. Do not merge or push. Do not build RAG or `playbook_search`. Do not add a CI badge.
+Stage 6 waits. Do not build RAG or `playbook_search`. Do not add a CI badge without a verified GitHub run.

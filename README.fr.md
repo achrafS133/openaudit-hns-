@@ -1,5 +1,7 @@
 # OpenAudit-HNS
 
+![OpenAudit : Drift Radar](docs/img/banner.svg)
+
 **Score calibré · Audit par rang · Agent explicable · Humain dans la boucle**
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/) [![pandas 3.1.1](https://img.shields.io/badge/pandas-3.1.1-150458?style=flat-square&logo=pandas&logoColor=white)](https://pandas.pydata.org/) [![scikit-learn 1.9.1](https://img.shields.io/badge/scikit--learn-1.9.1-F7931E?style=flat-square&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/) [![Streamlit 1.67.0](https://img.shields.io/badge/Streamlit-1.67.0-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](https://streamlit.io/) [![pytest 9.2.0](https://img.shields.io/badge/pytest-9.2.0-0A9EDC?style=flat-square&logo=pytest&logoColor=white)](https://docs.pytest.org/) [![Jupyter 1.1.1](https://img.shields.io/badge/Jupyter-1.1.1-F37626?style=flat-square&logo=jupyter&logoColor=white)](https://jupyter.org/) [![Licence MIT](https://img.shields.io/badge/licence-MIT-green?style=flat-square)](LICENSE) [![Ollama](https://img.shields.io/badge/LLM-Ollama-black?style=flat-square)](https://ollama.com/) [![NVIDIA NIM](https://img.shields.io/badge/LLM-NVIDIA%20NIM%20(optionnel)-76B900?style=flat-square&logo=nvidia&logoColor=white)](https://build.nvidia.com/)
@@ -14,7 +16,7 @@ Construit par [ER-RAHOUTI Achraf](https://www.linkedin.com/in/achraf-errahouti/)
 
 English: [README.md](README.md). Guide agent : [README_agent.md](README_agent.md). Diagrammes : [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-Pas de badge CI. Le workflow est l'étape 5 et n'est pas dans ce dépôt.
+L'intégration continue tourne sur `main` via [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (pytest et `validate_submission`). Pas de badge shields.io CI dans ce README tant qu'une exécution n'est pas vérifiée sur GitHub depuis votre compte.
 
 ## Sommaire
 
@@ -103,7 +105,11 @@ Les contrôles qu'une personne lancerait sur les trois signaux sont rédigés da
 
 ## Architecture
 
-Le Mermaid de [docs/diagrams/](docs/diagrams/) fait foi. `mmdc` n'est pas installé ici : la compilation est **not verified**. Eraser n'a pas produit de fichier : le compte a atteint sa limite de fichiers, donc aucune image Eraser n'est commitée. Palette : `#1f4e79` et `#c47b2b`. Les libellés des diagrammes restent ceux des fichiers `.mmd`.
+Palette : `#1f4e79` et `#c47b2b`. Rendus SVG et DSL Eraser dans `docs/img/` et `docs/diagrams/openaudit_*.eraser`. Le Mermaid de [docs/diagrams/](docs/diagrams/) reste la source éditable.
+
+![Classement batch, submission, surfaces, agent et validation humaine](docs/img/openaudit_architecture.svg)
+
+Sources : [docs/diagrams/architecture.mmd](docs/diagrams/architecture.mmd) · [docs/diagrams/openaudit_architecture.eraser](docs/diagrams/openaudit_architecture.eraser) (export cloud bloqué — limite de fichiers Eraser).
 
 ```mermaid
 flowchart TD
@@ -250,6 +256,8 @@ Notes d'exploitation : [README_agent.md](README_agent.md).
 
 ## Schéma des données
 
+Fiche complète : [docs/DATA_CARD.md](docs/DATA_CARD.md) (comptages et empreintes depuis [docs/_facts.json](docs/_facts.json)).
+
 Le sens des trois signaux est le brouillon de [docs/AUDIT_PLAYBOOK.md](docs/AUDIT_PLAYBOOK.md), à valider avec SOUBAI Zakaria. Ce ne sont pas des coefficients.
 
 | Colonne | Fichiers | Sens dans ce dépôt |
@@ -313,6 +321,8 @@ erDiagram
 sha256 de `submission.csv` : `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842` (26849 octets). `python scripts/validate_submission.py` vérifie les quatre colonnes, 600 lignes, des ids uniques égaux aux ids d'évaluation, un score fini dans `[0, 1]`, la règle 0,5, et l'ordre des rangs. Il ne modifie pas le fichier.
 
 ## Modèle et évaluation
+
+Fiche complète : [docs/MODEL_CARD.md](docs/MODEL_CARD.md) (métriques issues de `cv_metrics.csv` uniquement).
 
 La validation croisée est un `TimeSeriesSplit` sur les jours calendaires, 5 plis. Un jour reste d'un seul côté de la coupe. Chaque fenêtre de test est après sa fenêtre d'entraînement. La calibration est ajustée seulement dans la fenêtre passée. Le fichier d'évaluation ne sert ni à l'ajustement, ni au réglage, ni à une métrique.
 
@@ -665,12 +675,14 @@ La forme d'écriture de cette page suit [SECOND_BRAIN](https://github.com/achraf
 | Application Streamlit (8501) et tableau de bord agent (8502) | Livré |
 | Ollama, NVIDIA optionnel, repli règles | Livré |
 | Tests sans réseau (68 réussites) | Livré |
-| README bilingue, licence MIT, citation, code owners | Cette étape |
-| Captures sous `docs/img/` | Non capturées |
+| README bilingue, licence MIT, citation, code owners | Livré |
+| Bannière, aperçu social, SVG d'architecture sous `docs/img/` | Livré (étape 5) |
+| `docs/MODEL_CARD.md`, `docs/DATA_CARD.md` | Livré |
+| GitHub Actions CI sur `main` | Livré. Pas de badge shields.io |
+| Captures d'écran app/agent sous `docs/img/` | Non capturées |
 | Compilation Mermaid avec `mmdc` | not verified |
-| Rendu Eraser de l'architecture et de la séquence | Indisponible : limite de fichiers du plan. Mermaid seulement |
+| Export cloud Eraser | Bloqué : limite de fichiers. DSL + SVG commités |
 | Ingestion temps réel, portes de règles, HITL sur signaux live (complément du batch) | Prévu. Perspective seulement. Absent du dépôt. |
-| Cartes d'identité et CI | Prévu. Étape 5. Absent du dépôt. Pas de badge CI. |
 | Dossier de pitch | Prévu. Étape 6 |
 | QA finale, tag | Prévu. Étape 7. Non commencé |
 

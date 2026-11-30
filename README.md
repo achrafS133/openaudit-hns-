@@ -1,5 +1,7 @@
 # OpenAudit-HNS
 
+![OpenAudit: Drift Radar](docs/img/banner.svg)
+
 **Calibrated scoring · Rank-based audit · Explainable agent · Human-in-the-loop**
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/) [![pandas 3.1.1](https://img.shields.io/badge/pandas-3.1.1-150458?style=flat-square&logo=pandas&logoColor=white)](https://pandas.pydata.org/) [![scikit-learn 1.9.1](https://img.shields.io/badge/scikit--learn-1.9.1-F7931E?style=flat-square&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/) [![Streamlit 1.67.0](https://img.shields.io/badge/Streamlit-1.67.0-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](https://streamlit.io/) [![pytest 9.2.0](https://img.shields.io/badge/pytest-9.2.0-0A9EDC?style=flat-square&logo=pytest&logoColor=white)](https://docs.pytest.org/) [![Jupyter 1.1.1](https://img.shields.io/badge/Jupyter-1.1.1-F37626?style=flat-square&logo=jupyter&logoColor=white)](https://jupyter.org/) [![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE) [![Ollama](https://img.shields.io/badge/LLM-Ollama-black?style=flat-square)](https://ollama.com/) [![NVIDIA NIM](https://img.shields.io/badge/LLM-NVIDIA%20NIM%20(optional)-76B900?style=flat-square&logo=nvidia&logoColor=white)](https://build.nvidia.com/)
@@ -12,7 +14,7 @@ Built by [ER-RAHOUTI Achraf](https://www.linkedin.com/in/achraf-errahouti/) ([Gi
 
 Français: [README.fr.md](README.fr.md). Agent guide: [README_agent.md](README_agent.md). Diagrams: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-No CI badge. The workflow is stage 5 and is not in this repository.
+Continuous integration runs on `main` via [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (pytest and `validate_submission`). No shields.io CI badge in this README until a run is verified on GitHub from your account.
 
 ## Contents
 
@@ -101,7 +103,11 @@ The checks a person would run on the three signals are drafted in [docs/AUDIT_PL
 
 ## Architecture
 
-Mermaid in [docs/diagrams/](docs/diagrams/) is the source of truth. `mmdc` is not installed here, so a compile check is **not verified**. Eraser did not render a file: the account is at its file limit, so no Eraser image is committed. Palette: `#1f4e79` and `#c47b2b`.
+Palette: `#1f4e79` and `#c47b2b`. Static renders and Eraser DSL live under `docs/img/` and `docs/diagrams/openaudit_*.eraser`. Mermaid in [docs/diagrams/](docs/diagrams/) remains editable source.
+
+![Batch ranking, submission, surfaces, agent, and human validation](docs/img/openaudit_architecture.svg)
+
+Mermaid source: [docs/diagrams/architecture.mmd](docs/diagrams/architecture.mmd) · Eraser DSL (cloud export blocked — plan file limit): [docs/diagrams/openaudit_architecture.eraser](docs/diagrams/openaudit_architecture.eraser)
 
 ```mermaid
 flowchart TD
@@ -174,6 +180,10 @@ Providers (`agent/providers.py`):
 | `none` | Rules mode only (`NullProvider`) |
 
 Routing and phrasing use temperature 0, one system message, and no stream. Inside one provider, routing is attempted and then the keyword router takes over. Rules mode uses template sentences. The answer names the provider that actually spoke, for example `[provider: ollama]` or `[provider: rules]`.
+
+![Agent question-to-answer sequence](docs/img/openaudit_agent_sequence.svg)
+
+Mermaid source: [docs/diagrams/agent-sequence.mmd](docs/diagrams/agent-sequence.mmd) · Eraser DSL: [docs/diagrams/openaudit_agent_sequence.eraser](docs/diagrams/openaudit_agent_sequence.eraser)
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'actorBkg': '#1f4e79', 'actorTextColor': '#ffffff', 'actorBorder': '#1f4e79', 'signalColor': '#c47b2b', 'signalTextColor': '#1f4e79'}}}%%
@@ -248,6 +258,8 @@ Longer operator notes: [README_agent.md](README_agent.md).
 
 ## Data schema
 
+Full card: [docs/DATA_CARD.md](docs/DATA_CARD.md) (counts and hashes from [docs/_facts.json](docs/_facts.json)).
+
 Column meanings for the three signals are the draft in [docs/AUDIT_PLAYBOOK.md](docs/AUDIT_PLAYBOOK.md), for SOUBAI Zakaria to validate. They are not coefficients.
 
 | Column | Files | Meaning in this repository |
@@ -311,6 +323,8 @@ erDiagram
 `submission.csv` sha256: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842` (26849 bytes). `python scripts/validate_submission.py` checks the four columns, 600 rows, unique ids equal to the evaluation ids, a finite score in `[0, 1]`, the 0.5 rule, and rank order. It does not modify the file.
 
 ## Model and evaluation
+
+Full card: [docs/MODEL_CARD.md](docs/MODEL_CARD.md) (metrics from `cv_metrics.csv` only).
 
 Cross-validation is `TimeSeriesSplit` on calendar days, 5 folds. A day stays on one side of the cut. Each test window is after its train window. Calibration is fit only inside the past window. The evaluation file is never used to fit, tune, or compute a metric.
 
@@ -434,7 +448,10 @@ The Makefile pins the same ports (`APP_PORT=8501`, `AGENT_PORT=8502`) and points
 make app
 make agent
 make test
+make reproduce
 ```
+
+`make reproduce` runs `scripts/export_cv.py` then `scripts/validate_submission.py`. It writes `reports/cv_metrics_flat.csv` and `reports/oof_predictions.csv`, compares rounded means to `cv_metrics.csv`, and does **not** rewrite `submission.csv`.
 
 Linux and macOS, not run here:
 
@@ -518,9 +535,12 @@ Copy `.env.example` to `.env`. `.env` is gitignored. Leave `NVIDIA_API_KEY` empt
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe scripts\validate_submission.py
 ```
 
-68 passed, 0 failed. The tests mock `requests`. They do not open a socket to Ollama or NVIDIA.
+On `main`, GitHub Actions runs the same pytest and validator ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)). No CI badge in the hero row.
+
+68 passed, 0 failed (stage 4 baseline on Python 3.11.9). The tests mock `requests`. They do not open a socket to Ollama or NVIDIA.
 
 Extended red-team table. Expectations are the assertions in `tests/`.
 
@@ -676,12 +696,14 @@ The writing shape of this page follows [SECOND_BRAIN](https://github.com/achrafS
 | Streamlit app (8501) and agent dashboard (8502) | Shipped |
 | Ollama, optional NVIDIA, rules fallback | Shipped |
 | Tests that do not call the network (68 passed) | Shipped |
-| Bilingual README, MIT license, citation, code owners | This stage |
+| Bilingual README, MIT license, citation, code owners | Shipped |
+| Banner, social preview, architecture SVGs under `docs/img/` | Shipped (stage 5) |
+| `docs/MODEL_CARD.md`, `docs/DATA_CARD.md` | Shipped |
+| GitHub Actions CI on `main` | Shipped. No shields.io badge |
 | App and agent screenshots under `docs/img/` | Not captured |
 | Mermaid compile with `mmdc` | Not verified |
-| Eraser render of the architecture and the sequence | Unavailable: plan file limit. Mermaid only |
+| Eraser cloud workspace export | Blocked: plan file limit. Committed DSL + SVG renders |
 | Streaming ingestion, rule gates, HITL on live signals (complement batch ranking) | Planned. Perspective only. Not in the repository. |
-| Identity cards and CI | Planned. Stage 5. Not in the repository. No CI badge. |
 | Pitch pack | Planned. Stage 6 |
 | Final QA, tag | Planned. Stage 7. Not started |
 
