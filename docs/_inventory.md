@@ -1,4 +1,4 @@
-# Inventory (stage 1)
+# Inventory (stage 2)
 
 `src/model.py` is the scoring implementation for the app, the CLI, the agent export, and `scripts/export_cv.py`. Scores are probabilities of `yes` in `[0, 1]`. `prediction` is `yes` iff `score >= 0.5`.
 
@@ -33,8 +33,13 @@ The notebook model is calibrated logistic regression: median impute, `StandardSc
 
 | Path | Role |
 | --- | --- |
-| `app.py` | Shows `submission.csv` and `reports/cv_metrics_flat.csv`. The manual form fits `src.model` on train only. |
-| `src/model.py` | Notebook calibrated logistic regression. |
+| `app.py` | Shows `submission.csv`, contribution bars for the head of that ranking, the capacity curve, the line mix, and `reports/cv_metrics_flat.csv`. The manual form fits `src.model` on train only. |
+| `src/model.py` | Notebook calibrated logistic regression. Cross-validation also records NDCG. |
+| `src/ranking.py` | Shared cutoff `max(1, round(n * fraction))` and NDCG. |
+| `src/capacity.py` | Precision, recall, lift, and the random baseline from pooled OOF rows. |
+| `src/segments.py` | Mean, across folds, of each line's share of the top 10%. |
+| `src/shift_explain.py` | Head of `submission.csv` with frozen contributions. Score and rank stay the file values. |
+| `docs/AUDIT_PLAYBOOK.md` | Draft process checks for the three signals. Not model output. |
 | `src/pipeline.py` | Deprecated. Old uncalibrated baseline. Not used by the app or the CLI. |
 | `src/data_gen.py` | Synthetic generator. Not called by the app. Not the official CSVs. |
 | `src/__init__.py` | Empty. |
@@ -53,7 +58,7 @@ Missing official files raise an error and no rows are generated. An evaluation f
 
 ## Reports on disk
 
-`reports/cv_metrics_flat.csv` has one header row: `model`, `metric`, `mean`, `std`. `reports/oof_predictions.csv` has `fold`, `sample_id`, `segment`, `score`, `y` for `logistique_calibree`. `y` is the train target. `cv_metrics.csv` was not rewritten. `dummy` and `logistique_calibree` match it at 4 decimals. The `hist_gradient_boosting` differences are listed in `docs/_progress.md`.
+`reports/cv_metrics_flat.csv` has one header row: `model`, `metric`, `mean`, `std`. NDCG rows (`ndcg@5`, `ndcg@10`, `ndcg@20`) are appended for all three models. They are not in `cv_metrics.csv`. `reports/oof_predictions.csv` still has `fold`, `sample_id`, `segment`, `score`, `y` for `logistique_calibree` only, and that file was not rewritten in stage 2. `y` is the train target. `cv_metrics.csv` was not rewritten. `dummy` and `logistique_calibree` match it at 4 decimals on the metrics it already contained. The `hist_gradient_boosting` differences are listed in `docs/_progress.md`.
 
 Agent outputs already present: `reports/audit_dashboard_2026-11-05.html`, `reports/audit_dashboard_all.html`, `reports/devis_all.html`, `reports/devis_audit_all.pdf`.
 

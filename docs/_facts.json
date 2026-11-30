@@ -1,5 +1,5 @@
 {
-  "stage": 1,
+  "stage": 2,
   "source": "Stage 0 numbers were copied from files. Stage 1 refit src.model and checked it against submission.csv and cv_metrics.csv. The hist_gradient_boosting gap is the export minus the file, at 4 decimals.",
   "problem": {
     "challenge": "Dislog / DMD, Mission Control, detecting energy drifts",
@@ -27,8 +27,8 @@
   },
   "git": {
     "remote": "https://github.com/achrafS133/openaudit-hns-.git",
-    "branch": "fix/consistency",
-    "tracks": "no upstream; not pushed",
+    "branch": "feat/insights",
+    "tracks": "no upstream; not pushed; created from 4323f05, the tip of fix/consistency",
     "commits": [
       {
         "hash": "748b9d7",
@@ -256,11 +256,11 @@
     "eval_last_run": "not run in stage 0"
   },
   "tests": {
-    "files": ["tests/test_agent.py", "tests/test_consistency.py"],
+    "files": ["tests/test_agent.py", "tests/test_consistency.py", "tests/test_insights.py"],
     "command": "python -m pytest -q",
     "interpreter": ".venv CPython 3.11.9",
-    "collected": 30,
-    "passed": 30,
+    "collected": 46,
+    "passed": 46,
     "failed": 0,
     "equivalence_max_abs_score_diff": "5.551115123125783e-16",
     "equivalence_ranks_identical": true,
@@ -328,7 +328,83 @@
     "CITATION.cff",
     "CONTRIBUTING.md",
     ".github/CODEOWNERS",
-    "docs/AUDIT_PLAYBOOK.md",
     "NVIDIA provider"
-  ]
+  ],
+  "stage_2": {
+    "branch": "feat/insights",
+    "ndcg": {
+      "definition": "Per day-blocked fold, then mean and sample std. Binary relevance is y. Gain is 2^rel - 1. Discount at 1-based rank i is log2(i + 1). IDCG is the ideal order of that fold, truncated to the same k. If IDCG is 0, NDCG is 0.",
+      "cutoff": "k = max(1, round(n * fraction)) with Python round, the same function as precision@K. Fractions 0.05, 0.10, 0.20. Metric names ndcg@5, ndcg@10, ndcg@20.",
+      "file": "reports/cv_metrics_flat.csv",
+      "not_in_cv_metrics_csv": true,
+      "values": {
+        "dummy": {
+          "ndcg@5": {"mean": 0.5219152805786005, "std": 0.044733266369725244},
+          "ndcg@10": {"mean": 0.512433387868698, "std": 0.05406158585482954},
+          "ndcg@20": {"mean": 0.47978623227340655, "std": 0.03737050500568691}
+        },
+        "logistique_calibree": {
+          "ndcg@5": {"mean": 1.0, "std": 0.0},
+          "ndcg@10": {"mean": 0.98621704225553, "std": 0.02081795579896424},
+          "ndcg@20": {"mean": 0.9480917603384065, "std": 0.02002685568917855}
+        },
+        "hist_gradient_boosting": {
+          "ndcg@5": {"mean": 0.9897283015522713, "std": 0.022968215973500388},
+          "ndcg@10": {"mean": 0.9699638344204915, "std": 0.0316215576540653},
+          "ndcg@20": {"mean": 0.9240299869714483, "std": 0.02154789237417462}
+        }
+      }
+    },
+    "capacity": {
+      "module": "src/capacity.py",
+      "frame": "Pooled rows of reports/oof_predictions.csv. Out-of-fold scores on the training file for logistique_calibree. Not the evaluation file. Not the mean of the per-fold precision@10.",
+      "denominator": 1500,
+      "denominator_definition": "Number of rows in reports/oof_predictions.csv. An audit count maps to count / denominator, capped at 1.",
+      "absent_rows": "A training shift with no OOF row is absent because TimeSeriesSplit does not score the earliest training days. The train file has 1800 rows and the OOF file has 1500.",
+      "model_rates": "precision = hits / k, recall = hits / positives, lift = precision / prevalence. k = max(1, round(n * percent)) when percent > 0.",
+      "random_baseline": "precision = prevalence, recall = the requested fraction capped at 1, lift = 1.",
+      "example": {
+        "audits": 150,
+        "denominator": 1500,
+        "percent": 0.1,
+        "k": 150,
+        "precision": 0.9933333333333333,
+        "recall": 0.21911764705882353,
+        "lift": 2.1911764705882355,
+        "baseline_precision": 0.4533333333333333,
+        "baseline_recall": 0.1,
+        "baseline_lift": 1.0
+      }
+    },
+    "segment_share": {
+      "module": "src/segments.py",
+      "frame": "Mean across the 5 folds in reports/oof_predictions.csv. Top 10% inside each fold, cutoff_k, ordered by score descending and sample_id ascending. Not the last fold only. Not one pooled ranking. Not the evaluation file.",
+      "notebook_display_at_3_decimals": "Matches the notebook table: ligne_A 0.320 / 0.341, ligne_B 0.253 / 0.333, ligne_C 0.427 / 0.325.",
+      "values": {
+        "ligne_A": {
+          "part_du_top_10": 0.32,
+          "part_des_shifts": 0.3413333333333333,
+          "precision_dans_le_top": 0.9857142857142858,
+          "ecart_de_part": -0.021333333333333315
+        },
+        "ligne_B": {
+          "part_du_top_10": 0.2533333333333333,
+          "part_des_shifts": 0.33333333333333337,
+          "precision_dans_le_top": 0.9666666666666668,
+          "ecart_de_part": -0.08000000000000007
+        },
+        "ligne_C": {
+          "part_du_top_10": 0.42666666666666664,
+          "part_des_shifts": 0.32533333333333336,
+          "precision_dans_le_top": 0.9888888888888889,
+          "ecart_de_part": 0.10133333333333328
+        }
+      },
+      "reading": "Moyenne des plis, part du top 10 % contre part des shifts : au-dessus de sa part de shifts (ligne_C 0.427 contre 0.325) ; en dessous (ligne_A 0.320 contre 0.341 ; ligne_B 0.253 contre 0.333)."
+    },
+    "playbook": "docs/AUDIT_PLAYBOOK.md. First line is the draft banner for SOUBAI Zakaria. Heuristics, not model output.",
+    "submission_sha256_after_stage_2": "656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842",
+    "cv_metrics_csv_sha256_unchanged": "f6e1f9ca67d29f73a0fab89527ba1c89e975726220a723fae5ce307444bfd7f3",
+    "oof_predictions_rewritten": false
+  }
 }

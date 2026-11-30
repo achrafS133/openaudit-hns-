@@ -6,7 +6,7 @@ Repo: `achrafS133/openaudit-hns-`. Stage 1 is on `fix/consistency` and is not pu
 
 - [x] Stage 0 — Recon (read only). Facts, inventory, this file. 2026-11-30.
 - [x] Stage 1 — Consistency and reproducibility. Branch `fix/consistency`. 2026-11-30. Not pushed, not merged.
-- [ ] Stage 2 — Insights and creative features. Branch `feat/insights`.
+- [x] Stage 2 — Insights and creative features. Branch `feat/insights`. 2026-11-30. Not pushed, not merged.
 - [ ] Stage 3 — NVIDIA provider. Branch `feat/nvidia-provider`.
 - [ ] Stage 4 — README, diagrams, bilingual docs, governance. Branch `docs/readme-revamp`. License choice still open.
 - [ ] Stage 5 — Identity, cards, CI. Branch `chore/identity-ci`.
@@ -89,6 +89,44 @@ The notebook HTML links to scikit-learn 1.4. This environment installed scikit-l
 
 `run_cli.py` printed a classification report on a train-only day split (1440 past / 360 future) and a top 10 from evaluation scores. No metric was computed on the evaluation file.
 
+## Stage 2 result
+
+Branch `feat/insights`, created from `4323f05` (the tip of `fix/consistency`). Not pushed, not merged.
+
+Commits:
+
+- `af5030f` feat: add NDCG at the notebook rank cutoffs
+- `1abfa9f` feat: measure audit capacity on pooled out-of-fold scores
+- `a7e7dbe` feat: explain top shifts and the line share of audits
+- `a636bc6` docs: draft process checks for the three signals
+- `493b1fd` test: cover NDCG, capacity, contributions, and line share
+
+`submission.csv` sha256 before any edit and after the last commit: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`. Unchanged. `cv_metrics.csv` sha256 `f6e1f9ca67d29f73a0fab89527ba1c89e975726220a723fae5ce307444bfd7f3` was the same before and after. `reports/oof_predictions.csv` was not rewritten. The evaluation file was not used to fit, tune, or score a metric.
+
+Pytest inside `.venv`: 46 collected, 46 passed. Command: `python -m pytest -q`. `python scripts/validate_submission.py` exited 0.
+
+NDCG is computed per day-blocked fold, then mean and sample std. Gain is `2^rel - 1`, discount is `log2(i + 1)`, IDCG is the ideal order of that fold. `k` is `max(1, round(n * fraction))`, the same cutoff as precision. Values copied from `reports/cv_metrics_flat.csv`:
+
+- dummy: ndcg@5 0.5219152805786005 (std 0.044733266369725244), ndcg@10 0.512433387868698 (std 0.05406158585482954), ndcg@20 0.47978623227340655 (std 0.03737050500568691)
+- logistique_calibree: ndcg@5 1.0 (std 0.0), ndcg@10 0.98621704225553 (std 0.02081795579896424), ndcg@20 0.9480917603384065 (std 0.02002685568917855)
+- hist_gradient_boosting: ndcg@5 0.9897283015522713 (std 0.022968215973500388), ndcg@10 0.9699638344204915 (std 0.0316215576540653), ndcg@20 0.9240299869714483 (std 0.02154789237417462)
+
+These NDCG rows are new. They are not in `cv_metrics.csv`. `dummy` and `logistique_calibree` still match `cv_metrics.csv` at 4 decimals on the metrics that file already had. The boosting gap is unchanged from stage 1.
+
+Capacity uses the pooled 1500 rows of `reports/oof_predictions.csv`. The denominator is that row count. An audit count becomes `count / 1500`, capped at 1. Precision is hits/k, recall is hits/positives, lift is precision/prevalence. The random baseline is prevalence, the requested fraction capped at 1, and 1. Example: 150 audits, percent 0.1, k 150, precision 0.9933333333333333, recall 0.21911764705882353, lift 2.1911764705882355. Baseline precision 0.4533333333333333, recall 0.1, lift 1. This pooled precision is not the fold-mean precision@10 of 0.98. A training shift with no OOF row is absent because TimeSeriesSplit does not score the earliest training days (1800 train rows, 1500 OOF rows).
+
+Segment shares are the mean across the 5 folds, top 10% inside each fold. Not the last fold only, and not one pooled ranking. Full values:
+
+- ligne_A: part of the top 0.32, part of the shifts 0.3413333333333333, gap -0.021333333333333315
+- ligne_B: part of the top 0.2533333333333333, part of the shifts 0.33333333333333337, gap -0.08000000000000007
+- ligne_C: part of the top 0.42666666666666664, part of the shifts 0.32533333333333336, gap 0.10133333333333328
+
+Rounded to 3 decimals, that is the notebook table (0.320/0.341, 0.253/0.333, 0.427/0.325). Reading: Moyenne des plis, part du top 10 % contre part des shifts : au-dessus de sa part de shifts (ligne_C 0.427 contre 0.325) ; en dessous (ligne_A 0.320 contre 0.341 ; ligne_B 0.253 contre 0.333). Only ligne_C is above its share of shifts.
+
+The app was opened on port 8501. Rank 1 showed submission score 0.9964011418664943. The capacity table showed the 150-audit example, including baseline lift 1. The manual form returned a probability in [0, 1] with the human-validation sentence. Streamlit was stopped afterwards. Nothing is listening on 8501 or 8502.
+
+`docs/AUDIT_PLAYBOOK.md` starts with the draft banner for SOUBAI Zakaria. It is heuristics, not model output.
+
 ## Do not start
 
-Stage 2 waits. Do not merge or push.
+Stage 3 waits. Do not merge or push. License stays a stage 4 choice. NVIDIA model ids stay a stage 3 input from the environment.
