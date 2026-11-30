@@ -242,7 +242,7 @@ Not verified this stage: Mermaid compile, `make`, Linux and macOS commands, a fr
 
 ## Stage 5 result
 
-Branch `chore/identity-ci`, from `origin/main`. Not merged or pushed until commits land and fast-forward merge completes.
+Branch `chore/identity-ci`, from `origin/main` at `d76298e`. Commits `b33d6f0` … `2518afb`. Fast-forward merge to `main` and push to `origin/main` — see below.
 
 Eraser (`user-eraser` MCP): **failure** for cloud workspace export. `get_me` and `list_files` succeeded after `mcp_auth`. `create_file` and `create_diagram` refused with **plan file limit** (three existing campus files untouched). Committed local Eraser-style DSL: `docs/diagrams/openaudit_architecture.eraser`, `docs/diagrams/openaudit_agent_sequence.eraser`. Rendered **SVG** (not PNG): `docs/img/openaudit_architecture.svg`, `docs/img/openaudit_agent_sequence.svg` — `mmdc` / `npx` failed earlier (disk space on device during install).
 
