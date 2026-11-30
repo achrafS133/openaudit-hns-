@@ -122,7 +122,11 @@ Les contrôles qu'une personne lancerait sur les trois signaux sont rédigés da
 
 ![Architecture OpenAudit-HNS : fichiers officiels, scoring par jours, submission.csv, surfaces sur les ports 8501 et 8502, outils de l'agent, et l'auditeur humain](docs/img/architecture_dark.svg)
 
-Source Mermaid de référence : [docs/diagrams/architecture.mmd](docs/diagrams/architecture.mmd). Jeu complet (séquence, entité, pipeline, chaîne de fournisseurs, validation humaine) : [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Le rendu Eraser navy/amber (`#1f4e79`, `#c47b2b`) et le DSL restent sous `docs/img/openaudit_architecture.png` et `docs/diagrams/openaudit_*.eraser` ([espace Eraser](https://app.eraser.io/workspace/h2NknFh4Wf4ofFw8TxvK?diagram=wjj3pfYit66H_RJy8x8P)).
+*Figure principale — source Mermaid de référence : [docs/diagrams/architecture.mmd](docs/diagrams/architecture.mmd).*
+
+![Rendu Eraser de l'architecture batch OpenAudit (navy/amber `#1f4e79`/`#c47b2b`) : fichiers officiels, scoring par jours, submission.csv, surfaces sur les ports 8501/8502, outils de l'agent, et l'auditeur humain ; pictogrammes d'outils pour la lisibilité de la stack uniquement, sans partenariat ni endossement](docs/img/openaudit_architecture.png)
+
+*Rendu Eraser — [espace Eraser](https://app.eraser.io/workspace/h2NknFh4Wf4ofFw8TxvK?diagram=wjj3pfYit66H_RJy8x8P) · DSL [docs/diagrams/openaudit_architecture.eraser](docs/diagrams/openaudit_architecture.eraser). Jeu complet (séquence, entité, pipeline, chaîne de fournisseurs, validation humaine) : [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).*
 
 `EXPLICABILITÉ`
 
@@ -142,7 +146,7 @@ Fournisseurs (`agent/providers.py`) :
 
 Le routage et la phrase partent à température 0, avec un seul message système, sans flux. Dans un fournisseur, le routage est tenté, puis le routeur par mots-clés prend le relais. Le mode règles utilise des phrases modèles. La réponse nomme le fournisseur qui a réellement parlé, par exemple `[provider: ollama]` ou `[provider: rules]`.
 
-![Séquence question → réponse de l'agent (pictogrammes stack)](docs/img/openaudit_agent_sequence.png)
+![Rendu Eraser de la séquence question → réponse de l'agent : question utilisateur, routage par mots-clés ou LLM, appel d'outil Python, JSON ancré, et réponse reformulée ; pictogrammes d'outils pour la lisibilité de la stack uniquement, sans partenariat ni endossement](docs/img/openaudit_agent_sequence.png)
 
 Mermaid : [docs/diagrams/agent-sequence.mmd](docs/diagrams/agent-sequence.mmd) et [docs/diagrams/provider-chain.mmd](docs/diagrams/provider-chain.mmd) · Eraser : [espace](https://app.eraser.io/workspace/DKdlhXlOXkj3hHQAjADt?diagram=DLA0ejHMTj1pCc1wW7u3) · [docs/diagrams/openaudit_agent_sequence.eraser](docs/diagrams/openaudit_agent_sequence.eraser).
 

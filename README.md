@@ -122,7 +122,11 @@ The checks a person would run on the three signals are drafted in [docs/AUDIT_PL
 
 ![OpenAudit-HNS architecture: official files, day-blocked scoring, submission.csv, surfaces on ports 8501 and 8502, agent tools, and the human auditor](docs/img/architecture_dark.svg)
 
-Mermaid source of truth: [docs/diagrams/architecture.mmd](docs/diagrams/architecture.mmd). Full diagram set (sequence, entity, pipeline, provider chain, human validation): [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). The navy/amber Eraser render (`#1f4e79`, `#c47b2b`) and DSL also live under `docs/img/openaudit_architecture.png` and `docs/diagrams/openaudit_*.eraser` ([Eraser workspace](https://app.eraser.io/workspace/h2NknFh4Wf4ofFw8TxvK?diagram=wjj3pfYit66H_RJy8x8P)).
+*Primary figure — Mermaid source of truth: [docs/diagrams/architecture.mmd](docs/diagrams/architecture.mmd).*
+
+![Eraser render of the OpenAudit batch architecture (navy/amber `#1f4e79`/`#c47b2b`): official files, day-blocked scoring, submission.csv, surfaces on ports 8501/8502, agent tools, and the human auditor; tool logos used for stack clarity only, no partnership or endorsement](docs/img/openaudit_architecture.png)
+
+*Eraser render — [Eraser workspace](https://app.eraser.io/workspace/h2NknFh4Wf4ofFw8TxvK?diagram=wjj3pfYit66H_RJy8x8P) · DSL [docs/diagrams/openaudit_architecture.eraser](docs/diagrams/openaudit_architecture.eraser). Full diagram set (sequence, entity, pipeline, provider chain, human validation): [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).*
 
 `EXPLAINABILITY`
 
@@ -142,7 +146,7 @@ Providers (`agent/providers.py`):
 
 Routing and phrasing use temperature 0, one system message, and no stream. Inside one provider, routing is attempted and then the keyword router takes over. Rules mode uses template sentences. The answer names the provider that actually spoke, for example `[provider: ollama]` or `[provider: rules]`.
 
-![Agent question-to-answer sequence (Eraser tool logos for stack clarity)](docs/img/openaudit_agent_sequence.png)
+![Eraser render of the agent question-to-answer sequence: user question, keyword or LLM routing, Python tool call, grounded JSON, and phrased answer; tool logos used for stack clarity only, no partnership or endorsement](docs/img/openaudit_agent_sequence.png)
 
 Mermaid source: [docs/diagrams/agent-sequence.mmd](docs/diagrams/agent-sequence.mmd) and [docs/diagrams/provider-chain.mmd](docs/diagrams/provider-chain.mmd) · Eraser: [workspace](https://app.eraser.io/workspace/DKdlhXlOXkj3hHQAjADt?diagram=DLA0ejHMTj1pCc1wW7u3) · DSL: [docs/diagrams/openaudit_agent_sequence.eraser](docs/diagrams/openaudit_agent_sequence.eraser).
 

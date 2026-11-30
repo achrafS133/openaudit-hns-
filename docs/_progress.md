@@ -405,6 +405,10 @@ Documentation / graphics only. No code, data, or `submission.csv` change.
 - **Line counts:** `README.md` 439 → **441**; `README.fr.md` 437 → **439**. Both under the ~450 cap.
 - **Checks:** `.venv\Scripts\python.exe -m pytest -q` → **68 passed**. Markdown relative-link check → all new links resolve. Pytest-regenerated `reports/*.html` reverted. **`submission.csv` sha256 unchanged**: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`.
 
+## Eraser PNGs embedded in README (`main`, 2026-11-30)
+
+Docs/graphics only. No code, data, or `submission.csv` change. Embedded the two project-own Eraser renders so they display, not just link: `docs/img/openaudit_architecture.png` added as a captioned second "Eraser render" figure in the **Architecture** section (EN+FR), keeping `architecture_dark.svg` as the primary figure and the Mermaid source-of-truth link; `docs/img/openaudit_agent_sequence.png` kept embedded in the **Agent** section (EN+FR) with aligned truthful captions (tool logos for stack clarity only, no partnership/endorsement). Eraser workspace + `.eraser` DSL links present in both languages. Line counts: `README.md` 441 → **445**, `README.fr.md` 439 → **443** (both under the ~450 cap). Checks: `.venv\Scripts\python.exe -m pytest -q` → **68 passed**; markdown relative-link/image check → all README/README.fr images and DSL links resolve; pytest-regenerated `reports/*.html` reverted; `submission.csv` sha256 unchanged `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`.
+
 ## Do not start
 
 No new stage. Do not build RAG or `playbook_search`. Do not add a CI badge without a verified GitHub run. Do not tag or merge to `main` without the user's explicit GO.
