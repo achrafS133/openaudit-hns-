@@ -1,6 +1,6 @@
 # OpenAudit banner assets
 
-Default artwork is **dark mode**: near-black canvas, white typography, gray accents only. Copy on the hero stays minimal (product name + one short line). Ports, pipelines, author names, and hex palettes belong in README body text—not on SVG heroes.
+Default artwork is **dark mode**: near-black canvas, white typography, gray accents only. Copy on the hero stays minimal: product name plus **two** subtitle lines (English then French), grounded in the Dislog / DMD energy-drift challenge wording from the README. Ports, pipelines, author names, and hex palettes belong in README body text—not on SVG heroes.
 
 ## When to use which
 
@@ -13,7 +13,7 @@ Default artwork is **dark mode**: near-black canvas, white typography, gray acce
 
 ## Rules
 
-- Hero SVGs: **OpenAudit-HNS** plus at most one short subtitle (e.g. **Mission Control**). No overlapping panels, pipeline boxes, or metric claims on the image.
+- Hero SVGs: **OpenAudit-HNS** plus two gray subtitles (EN primary `#a3a3a3`, FR secondary `#737373`), e.g. **Mission Control · Energy drift ranking** and **Mission Control · Classement des dérives énergétiques**. No overlapping panels, pipeline boxes, or metric claims on the image.
 - Author credits stay in README prose ([ER-RAHOUTI Achraf](https://www.linkedin.com/in/achraf-errahouti/), [SOUBAI Zakaria](https://www.linkedin.com/in/soubai-zakaria/)).
 - Do not add fake scores, rankings, or user counts to artwork.
 - Grounded product context (Dislog / DMD energy drifts, calibrated scoring, HITL) stays in markdown—not banner clutter.

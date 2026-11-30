@@ -1,7 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="OpenAudit-HNS Mission Control">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="OpenAudit-HNS — Mission Control · Energy drift ranking · Classement des dérives énergétiques">
   <rect width="1280" height="640" fill="#0a0a0b"/>
   <line x1="0" y1="1" x2="1280" y2="1" stroke="#ffffff" stroke-width="1" opacity="0.12"/>
-  <line x1="96" y1="248" x2="96" y2="392" stroke="#525252" stroke-width="1"/>
+  <line x1="96" y1="248" x2="96" y2="418" stroke="#525252" stroke-width="1"/>
   <text x="120" y="300" fill="#ffffff" font-family="Segoe UI, system-ui, -apple-system, sans-serif" font-size="64" font-weight="600" letter-spacing="-0.02em">OpenAudit-HNS</text>
-  <text x="120" y="368" fill="#a3a3a3" font-family="Segoe UI, system-ui, -apple-system, sans-serif" font-size="28" font-weight="400" letter-spacing="0.04em">Mission Control</text>
+  <text x="120" y="360" fill="#a3a3a3" font-family="Segoe UI, system-ui, -apple-system, sans-serif" font-size="24" font-weight="400" letter-spacing="0.02em">Mission Control · Energy drift ranking</text>
+  <text x="120" y="398" fill="#737373" font-family="Segoe UI, system-ui, -apple-system, sans-serif" font-size="22" font-weight="400" letter-spacing="0.02em">Mission Control · Classement des dérives énergétiques</text>
 </svg>

@@ -317,6 +317,10 @@ Documentation and SVG only. Replaced cluttered navy/amber hero (`#1f4e79` / `#c4
 - `submission.csv` sha256: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`. Unchanged.
 - pytest not run (graphics/docs). Not pushed unless user **GO**.
 
+## Hero banners — bilingual subtitles (`docs/pitch`, 2026-11-30)
+
+Minimal dark heroes unchanged; added EN/FR subtitle lines on `banner.svg` and `social_preview.svg`, matching README hero `alt` and `aria-label`. `submission.csv` sha256 unchanged. Not pushed unless user **GO**.
+
 ## Do not start
 
 Stage 6 waits. Do not build RAG or `playbook_search`. Do not add a CI badge without a verified GitHub run.
