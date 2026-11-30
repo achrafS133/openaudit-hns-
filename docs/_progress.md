@@ -286,6 +286,17 @@ New assets (1280×640, palette `#1f4e79` `#c47b2b`, both author names, truthful 
 
 `submission.csv` sha256: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`. Unchanged.
 
+## README trim and perspective split (`docs/readme-trim`, 2026-11-30)
+
+Documentation only. Branch `docs/readme-trim` from current `main` tip. Not merged, not pushed.
+
+- **Line counts (after trim):** `README.md` **412**, `README.fr.md` **412** (from 743 / 728 at branch start).
+- **Perspective:** Full narrative moved to `docs/PERSPECTIVE.md` and `docs/PERSPECTIVE.fr.md`. READMEs keep a ≤8-line stub: streaming ingestion, rule gates, HITL on live signals **not shipped**; perspective only; links to PERSPECTIVE files.
+- **Confidentiality:** Report-derived bridge removed from the public tree. `docs/REALTIME_ARCHITECTURE_BRIDGE.md` and `docs/diagrams/realtime-openaudit-bridge.mmd` moved to **`docs/_private/`** (listed in `.gitignore`; files kept on disk, not deleted). Public docs use one generic sentence on a separate smart-campus prior work by ER-RAHOUTI Achraf — no stack table, no `main.pdf`, no chapter titles in README or PERSPECTIVE.
+- **Audit phrasing:** Removed `not verified`, byte-identity, export-image, and PDF references from READMEs and PERSPECTIVE; retained in `docs/_progress.md` and `docs/_facts.json` `prior_work_reference`.
+- **README trim:** Inline Mermaid blocks replaced with links to `docs/diagrams/*.mmd` and `docs/ARCHITECTURE.md`; condensed dashboard screenshots, testing table, project structure, tech stack.
+- **Checks:** `pytest -q`, relative markdown link check, `submission.csv` sha256.
+
 ## Do not start
 
 Stage 6 waits. Do not build RAG or `playbook_search`. Do not add a CI badge without a verified GitHub run.

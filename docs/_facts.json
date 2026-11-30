@@ -338,8 +338,9 @@
     ],
     "technologies_not_found_in_extracted_text": "OPC, SCADA, Modbus — not verified in extracted text",
     "in_openaudit_requirements_txt": false,
-    "bridge_doc": "docs/REALTIME_ARCHITECTURE_BRIDGE.md",
-    "bridge_mermaid": "docs/diagrams/realtime-openaudit-bridge.mmd"
+    "bridge_doc": "docs/_private/REALTIME_ARCHITECTURE_BRIDGE.md",
+    "bridge_mermaid": "docs/_private/realtime-openaudit-bridge.mmd",
+    "bridge_visibility": "gitignored — report-derived detail; not in public docs after docs/readme-trim"
   },
   "diagrams": {
     "source_of_truth": "docs/diagrams/*.mmd",
