@@ -369,7 +369,9 @@ Les CSV de ce dépôt sont synthétiques. La cible est simulée. Ils ne sont pas
 
 ## Perspective (non livré)
 
-L'**ingestion temps réel**, les **portes de règles** et le **HITL sur signaux live** ne sont **pas livrés** dans ce dépôt (classement batch, ports 8501/8502 uniquement). Ce qui suit est une **perspective seulement**, pas un engagement de build. Récit complet : [docs/PERSPECTIVE.fr.md](docs/PERSPECTIVE.fr.md) ([en](docs/PERSPECTIVE.md)).
+L'**ingestion temps réel**, les **portes de règles** et le **HITL sur signaux live** ne sont **pas livrés** dans ce dépôt (classement batch, ports 8501/8502 uniquement). Ce qui suit est une **perspective seulement**, pas un engagement de build.
+
+**Perspectives futures (non livré) :** *automatisation locale* — un travail planifié (Makefile/cron/Planificateur de tâches) qui relance le scoring + `validate_submission`, et un lancement Docker de l'app/agent en une commande ; *déploiement cloud* — le même pipeline batch et les mêmes surfaces Streamlit sur un runtime de conteneurs managé générique, avec les CSV et `submission.csv` en stockage objet (GCP Cloud Run / Cloud Storage cités seulement en illustration). Données synthétiques, cible simulée, aucune intégration usine, aucun arrêt de ligne automatique — une personne décide ; le modèle de langue n'achemine/reformule que, les outils Python calculent. Récit complet : [docs/PERSPECTIVE.fr.md](docs/PERSPECTIVE.fr.md) ([en](docs/PERSPECTIVE.md)).
 
 ## Inspirations de conception
 
@@ -399,6 +401,8 @@ La forme d'écriture de cette page suit [SECOND_BRAIN](https://github.com/achraf
 | Compilation Mermaid avec `mmdc` | Étape locale optionnelle |
 | Export cloud Eraser | Bloqué : limite de fichiers. DSL + SVG commités |
 | Ingestion temps réel, portes de règles, HITL sur signaux live (complément du batch) | Prévu. Perspective seulement. Absent du dépôt. |
+| Automatisation locale (re-scoring planifié, lancement Docker en une commande) | Prévu. Perspective seulement. Absent du dépôt. |
+| Déploiement cloud (runtime de conteneurs managé, stockage objet ; GCP en illustration) | Prévu. Perspective seulement. Absent du dépôt. |
 | Dossier de pitch | Livré sous `docs/pitch/`. Étape 6 |
 | QA finale, tag | Prévu. Étape 7. Non commencé |
 

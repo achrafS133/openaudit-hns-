@@ -373,7 +373,9 @@ The CSVs in this repository are synthetic. The target is simulated. They are not
 
 ## Perspective (not shipped)
 
-**Streaming ingestion**, **rule gates**, and **HITL on live signals** are **not shipped** in this repository (batch ranking, ports 8501/8502 only). The following is a **perspective only**, not a commitment to build. Full narrative: [docs/PERSPECTIVE.md](docs/PERSPECTIVE.md) ([fr](docs/PERSPECTIVE.fr.md)).
+**Streaming ingestion**, **rule gates**, and **HITL on live signals** are **not shipped** in this repository (batch ranking, ports 8501/8502 only). The following is a **perspective only**, not a commitment to build.
+
+**Future perspectives (not shipped):** *local automation* — a scheduled job (Makefile/cron/Task Scheduler) that re-runs scoring + `validate_submission`, and a one-command Docker run of the app/agent; *cloud deployment* — the same batch pipeline and Streamlit surfaces on a generic managed container runtime with CSVs and `submission.csv` in object storage (GCP Cloud Run / Cloud Storage named only as illustrations). Synthetic data, simulated target, no plant integration, no automatic line shutdown — a person decides; the LLM only routes/phrases, Python tools compute. Full narrative: [docs/PERSPECTIVE.md](docs/PERSPECTIVE.md) ([fr](docs/PERSPECTIVE.fr.md)).
 
 ## Design inspirations
 
@@ -403,6 +405,8 @@ The writing shape of this page follows [SECOND_BRAIN](https://github.com/achrafS
 | Mermaid compile with `mmdc` | Optional local step |
 | Eraser cloud workspace export | Blocked: plan file limit. Committed DSL + SVG renders |
 | Streaming ingestion, rule gates, HITL on live signals (complement batch ranking) | Planned. Perspective only. Not in the repository. |
+| Local automation (scheduled re-scoring, one-command Docker run) | Planned. Perspective only. Not in the repository. |
+| Cloud deployment (managed container runtime, object storage; GCP as illustration) | Planned. Perspective only. Not in the repository. |
 | Pitch pack | Shipped under `docs/pitch/`. Stage 6 |
 | Final QA, tag | Planned. Stage 7. Not started |
 

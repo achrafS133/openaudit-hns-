@@ -14,6 +14,26 @@ A plausible next step—outside this repository—includes **streaming ingestion
 
 The CSVs in this challenge are **synthetic** and the target is **simulated**. Model behaviour on real plant data is out of scope here. Faster alerts only help if domain checks stay trustworthy. **SOUBAI Zakaria** frames energy drifts, audit priorities, and the words of the human path; `docs/AUDIT_PLAYBOOK.md` remains **heuristics to validate with him**, not model output. Pairing batch ranking with real-time automation is complementary: ML narrows where to look; process engineering decides what to stop, fix, or dismiss on the shop floor.
 
+## Local automation (not shipped)
+
+None of the following is implemented today. It is a **perspective** on how this repository's batch path could be made easier to re-run locally, without changing what the model does or removing the person from the loop.
+
+- **Scheduled re-scoring.** A small scheduled job — a `Makefile` target, a `cron` entry on Linux/macOS, or a Windows Task Scheduler task — could re-run scoring and then `scripts/validate_submission.py` whenever a new shift file arrives. The output stays the same `submission.csv` contract (`sample_id`, `score`, `rank`, `prediction`); the schedule only decides *when* the existing batch runs, never *what* it computes.
+- **One-command local run.** The app (port **8501**) and the agent dashboard (port **8502**) could be packaged with **Docker** so a reviewer starts everything with a single command on their own machine. This is purely a packaging convenience around the current code.
+- **Still human-in-the-loop.** Any scheduled or containerized run would still only *rank and explain*. A person reads the ranking, confirms or dismisses each flagged shift, and **SOUBAI Zakaria** validates the shop-floor wording. The LLM continues to only route tools and phrase answers; the deterministic Python tools compute every score, rank, and number.
+
+## Cloud deployment (not shipped, illustrative)
+
+Also a **perspective only**, and **not shipped**. If this project were ever moved off a laptop, the *same batch pipeline and Streamlit surfaces* could run on a **managed container runtime** instead of local processes, with input CSVs and `submission.csv` kept in **object storage** and re-scoring triggered on a schedule.
+
+As a **generic illustration** — not a committed design, and not derived from any other project — a cloud of this kind (for example GCP) might use a managed container host such as **Cloud Run** for the app and agent surfaces and **Cloud Storage** for the input files and `submission.csv`. These are named only as everyday examples of the two generic building blocks (a container runtime and object storage); any equivalent cloud would do, and nothing here is built or configured.
+
+What would **not** change:
+
+- The data is **synthetic** and the target is **simulated**. There is **no real plant integration**, no live tag stream, and no connection to control systems.
+- There is **no automatic line shutdown**. The system ranks and explains; a **person decides** what to audit, stop, fix, or dismiss.
+- The LLM still only routes and phrases; deterministic Python tools still compute every number; **SOUBAI Zakaria** still validates audit wording.
+
 ## Separate smart-campus prior work (not in this repository)
 
 [ER-RAHOUTI Achraf](https://www.linkedin.com/in/achraf-errahouti/) worked on a separate **smart-campus energy** project as academic prior work. It is **not part of** [openaudit-hns-](https://github.com/achrafS133/openaudit-hns-) and is **not shipped** here. This public documentation does not reproduce architecture details, figures, or report text from that project.

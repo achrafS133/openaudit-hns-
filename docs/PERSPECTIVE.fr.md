@@ -14,6 +14,26 @@ Une étape plausible — hors de ce dépôt — inclut l'**ingestion temps réel
 
 Les CSV de ce challenge sont **synthétiques** et la cible est **simulée**. Le comportement du modèle sur des données usine réelles est hors périmètre ici. Des alertes plus rapides n'aident que si les contrôles métier restent fiables. **SOUBAI Zakaria** cadre les dérives, les priorités d'audit et le vocabulaire du chemin humain ; `docs/AUDIT_PLAYBOOK.md` reste des **heuristiques à valider avec lui**, pas une sortie du modèle. Associer classement batch et automatisation temps réel est complémentaire : le ML cible où regarder ; l'ingénierie process décide quoi arrêter, corriger ou écarter en atelier.
 
+## Automatisation locale (non livré)
+
+Rien de ce qui suit n'est implémenté aujourd'hui. C'est une **perspective** sur la façon dont le chemin batch de ce dépôt pourrait être plus simple à relancer en local, sans changer ce que fait le modèle ni retirer la personne de la boucle.
+
+- **Re-scoring planifié.** Un petit travail planifié — une cible `Makefile`, une entrée `cron` sous Linux/macOS, ou une tâche du Planificateur de tâches Windows — pourrait relancer le scoring puis `scripts/validate_submission.py` à chaque arrivée d'un nouveau fichier de shifts. La sortie reste le même contrat `submission.csv` (`sample_id`, `score`, `rank`, `prediction`) ; la planification décide seulement *quand* le batch existant s'exécute, jamais *ce qu'*il calcule.
+- **Lancement local en une commande.** L'application (port **8501**) et le tableau de bord agent (port **8502**) pourraient être empaquetés avec **Docker** pour qu'un relecteur démarre tout avec une seule commande sur sa machine. C'est une simple commodité d'empaquetage autour du code actuel.
+- **Toujours un humain dans la boucle.** Toute exécution planifiée ou conteneurisée ne ferait toujours que *classer et expliquer*. Une personne lit le classement, confirme ou écarte chaque shift signalé, et **SOUBAI Zakaria** valide le vocabulaire atelier. Le modèle de langue continue d'acheminer les outils et de reformuler ; les outils Python déterministes calculent chaque score, rang et nombre.
+
+## Déploiement cloud (non livré, illustratif)
+
+Également une **perspective seulement**, et **non livré**. Si ce projet quittait un jour un poste local, le *même pipeline batch et les mêmes surfaces Streamlit* pourraient tourner sur un **runtime de conteneurs managé** plutôt que des processus locaux, avec les CSV d'entrée et `submission.csv` conservés en **stockage objet** et un re-scoring déclenché selon une planification.
+
+À titre d'**illustration générique** — ni conception engagée, ni dérivée d'un autre projet — un cloud de ce type (par exemple GCP) pourrait utiliser un hôte de conteneurs managé comme **Cloud Run** pour les surfaces app et agent, et **Cloud Storage** pour les fichiers d'entrée et `submission.csv`. Ces noms ne sont que des exemples courants des deux briques génériques (un runtime de conteneurs et un stockage objet) ; tout cloud équivalent conviendrait, et rien ici n'est construit ni configuré.
+
+Ce qui ne changerait **pas** :
+
+- Les données sont **synthétiques** et la cible est **simulée**. Il n'y a **aucune intégration usine réelle**, pas de flux de tags live, et aucune connexion aux systèmes de contrôle.
+- Il n'y a **aucun arrêt de ligne automatique**. Le système classe et explique ; une **personne décide** quoi auditer, arrêter, corriger ou écarter.
+- Le modèle de langue n'achemine et ne reformule toujours que ; les outils Python déterministes calculent toujours chaque nombre ; **SOUBAI Zakaria** valide toujours le vocabulaire d'audit.
+
 ## Travail antérieur smart campus distinct (hors de ce dépôt)
 
 [ER-RAHOUTI Achraf](https://www.linkedin.com/in/achraf-errahouti/) a travaillé sur un projet **smart campus énergie** distinct, dans un cadre académique antérieur. Il **ne fait pas partie** de [openaudit-hns-](https://github.com/achrafS133/openaudit-hns-) et **n'est pas livré** ici. Cette documentation publique ne reproduit pas les détails d'architecture, figures ou texte de rapport de ce projet.
