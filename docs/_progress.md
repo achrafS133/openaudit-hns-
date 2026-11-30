@@ -305,7 +305,7 @@ Branch `docs/pitch` from `main` at `9d3727e`. Documentation only.
 - Added `docs/pitch/`: `README.md`, `pitch_2min.md`, `demo_script.md`, `slides_outline.md`, `jury_qa.md`. Numbers and ports from `docs/_facts.json` / Makefile (`8501`, `8502`).
 - `submission.csv` sha256 unchanged. pytest recorded on merge branch (68 passed).
 - `pytest -q`: **68 passed** (12.60s). `submission.csv` sha256 unchanged.
-- Branch **pushed** to `origin/docs/pitch` (tip `76cf746`). Not merged to `main` until user **GO**.
+- Branch **pushed** to `origin/docs/pitch`; merged to `main` (user **GO**, 2026-11-30).
 
 ## Banner redesign — dark minimal (`docs/pitch`, 2026-11-30)
 
@@ -315,12 +315,19 @@ Documentation and SVG only. Replaced cluttered navy/amber hero (`#1f4e79` / `#c4
 - **Kept, deprecated:** `docs/img/banner_tech_temple.svg`, `docs/img/social_preview_tech_temple.svg` (not linked from README hero).
 - **README hero block:** still 5 lines (title, blank, image, blank, comment) in EN/FR.
 - `submission.csv` sha256: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`. Unchanged.
-- pytest not run (graphics/docs). Not pushed unless user **GO**.
+- Included in `docs/pitch` merge to `main` (commits `c4df5fb`, `58da648`).
 
 ## Hero banners — bilingual subtitles (`docs/pitch`, 2026-11-30)
 
-Minimal dark heroes unchanged; added EN/FR subtitle lines on `banner.svg` and `social_preview.svg`, matching README hero `alt` and `aria-label`. `submission.csv` sha256 unchanged. Not pushed unless user **GO**.
+Minimal dark heroes unchanged; added EN/FR subtitle lines on `banner.svg` and `social_preview.svg`, matching README hero `alt` and `aria-label`. `submission.csv` sha256 unchanged. Included in merge to `main`.
+
+## Stage 6 merge — pitch pack + banners (`main`, 2026-11-30)
+
+User **GO**. `docs/pitch` fast-forward into `main` at `58da648`; **pushed** `origin/docs/pitch` and `origin/main`. Commits: `c4df5fb` dark minimal heroes, `58da648` bilingual banner subtitles; pitch pack under `docs/pitch/`.
+
+- `pytest -q` on `main` after merge: **68 passed** in 11.01s (`.venv`).
+- `submission.csv` sha256 unchanged: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`.
 
 ## Do not start
 
-Stage 6 waits. Do not build RAG or `playbook_search`. Do not add a CI badge without a verified GitHub run.
+Stage 7 only. Do not build RAG or `playbook_search`. Do not add a CI badge without a verified GitHub run. Do not tag until Stage 7.
