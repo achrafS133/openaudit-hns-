@@ -11,7 +11,7 @@ Repo: `achrafS133/openaudit-hns-`. Stage 4 is on `docs/readme-revamp` and is not
 - [x] Stage 4 — README, diagrams, bilingual docs, governance. Branch `docs/readme-revamp`. License MIT. 2026-11-30. Not pushed, not merged.
 - [x] Stage 5 — Identity, cards, CI. Branch `chore/identity-ci`. 2026-11-30.
 - [x] Stage 6 — Pitch pack. Branch `docs/pitch`. 2026-11-30.
-- [ ] Stage 7 — Final QA. Branch `chore/final-qa`. Do not push or tag.
+- [x] Stage 7 — Final QA. Branch `chore/final-qa`. 2026-11-30. Push allowed; **no tag, no merge** (awaiting user GO).
 
 ## Stage 0 result
 
@@ -347,6 +347,21 @@ Investigation on `main`: `docs/img/banner.svg` and `docs/img/social_preview.svg`
 - **docs/img/README.md:** GitHub cache verification notes.
 - `submission.csv` sha256 unchanged: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`.
 
+## Stage 7 — Final QA (`chore/final-qa`, from `main` tip `5b3fc1f`, 2026-11-30)
+
+Documentation and verification only. No code, data, or `submission.csv` change. Release-readiness checklist: `docs/RELEASE_CHECKLIST.md` (25 items, 24 PASS, 1 OPEN).
+
+- `.venv\Scripts\python.exe -m pytest -q` → **68 passed** in 18.67s. Tests mock the network.
+- `.venv\Scripts\python.exe scripts\validate_submission.py` → exit **0**: `submission.csv: 600 rows, ranks and predictions match the score rule.`
+- `submission.csv` sha256 **unchanged**, before and after: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`.
+- Secret scan + absolute-path scan across tracked files: **0 hits** (no `c:\Users\MSI`, no API keys). `.env` and `docs/_private/` gitignored and untracked.
+- Markdown relative links across all tracked `.md`: 87 checked, **0 broken**.
+- Confidentiality: public docs reference prior smart-campus work only as generic "not in this repo / not shipped"; no architecture, figures, or report text reproduced.
+- Open item flagged: SOUBAI Zakaria GitHub `https://github.com/zsoubai-eng` is in both READMEs (prior-stage decision) but not in `.cursor/rules/openaudit.mdc`; left unchanged pending user confirmation.
+- Known open item: app screenshots `docs/img/app-*.png` not captured (not a failure).
+
+**No tag was created and no merge to `main` was performed.** Pushing `origin/chore/final-qa` is allowed; a release/tag requires the user's explicit GO.
+
 ## Do not start
 
-Stage 7 only. Do not build RAG or `playbook_search`. Do not add a CI badge without a verified GitHub run. Do not tag until Stage 7.
+No new stage. Do not build RAG or `playbook_search`. Do not add a CI badge without a verified GitHub run. Do not tag or merge to `main` without the user's explicit GO.
