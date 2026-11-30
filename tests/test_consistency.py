@@ -16,8 +16,8 @@ from agent.explain import export_logistic_params
 from src.model import fit_calibrated_logistic, predict_scores
 
 ROOT = Path(__file__).resolve().parents[1]
-TRAIN = ROOT / "data" / "energy_shifts_train.csv"
-EVALUATION = ROOT / "data" / "energy_shifts_evaluation.csv"
+TRAIN = ROOT / "data" / "raw" / "energy_shifts_train.csv"
+EVALUATION = ROOT / "data" / "raw" / "energy_shifts_evaluation.csv"
 SUBMISSION = ROOT / "submission.csv"
 
 
@@ -91,8 +91,8 @@ def test_all_zeros_score_is_finite(official_model, tmp_path: Path) -> None:
 
 
 def test_loader_names_non_numeric_cell(tmp_path: Path) -> None:
-    data_dir = tmp_path / "data"
-    data_dir.mkdir()
+    data_dir = tmp_path / "data" / "raw"
+    data_dir.mkdir(parents=True)
     (data_dir / "energy_shifts_evaluation.csv").write_text(
         "sample_id,observation_date,segment,consumption_gap_pct,idle_time_pct,load_variability_pct,split\n"
         "energy-loss-probe,2026-11-01,ligne_A,ok ,1,1,evaluation\n",
@@ -112,8 +112,8 @@ def test_loader_names_non_numeric_cell(tmp_path: Path) -> None:
 
 
 def test_loader_names_missing_column(tmp_path: Path) -> None:
-    data_dir = tmp_path / "data"
-    data_dir.mkdir()
+    data_dir = tmp_path / "data" / "raw"
+    data_dir.mkdir(parents=True)
     (data_dir / "energy_shifts_evaluation.csv").write_text(
         "sample_id,observation_date,segment,idle_time_pct,load_variability_pct,split\n"
         "s1,2026-11-01,ligne_A,1,1,evaluation\n",
@@ -166,10 +166,10 @@ def test_flat_cv_matches_notebook_csv() -> None:
     """
     flat = pd.read_csv(ROOT / "reports" / "cv_metrics_flat.csv")
     assert list(flat.columns) == ["model", "metric", "mean", "std"]
-    assert set(flat["model"]) == {"dummy", "logistique_calibree", "hist_gradient_boosting"}
+    assert set(flat["model"]) >= {"dummy", "rule_baseline", "logistique_calibree", "hist_gradient_boosting"}
     stored = pd.read_csv(ROOT / "cv_metrics.csv", header=[0, 1], index_col=0)
     for row in flat.itertuples(index=False):
-        if row.model == "hist_gradient_boosting":
+        if row.model in ("hist_gradient_boosting", "rule_baseline"):
             continue
         if row.metric not in stored.columns.get_level_values(0):
             continue

@@ -279,7 +279,7 @@ make reproduce
 
 On Linux and macOS, use `.venv/bin/python` instead of `.\.venv\Scripts\python.exe`. The Makefile on disk points `PY` at the Windows Scripts path.
 
-If `data/energy_shifts_train.csv` or `data/energy_shifts_evaluation.csv` is missing, the app and the CLI stop and name the files. They do not generate rows. The official files are already in this repository.
+If `data/raw/energy_shifts_train.csv` or `data/raw/energy_shifts_evaluation.csv` is missing, the app and the CLI stop and name the files. They do not generate rows. The official files are already in this repository.
 
 `run_cli.py` in this stage exited 0. It printed a classification report on a train-only day split (1440 past days' rows / 360 future rows) and a top 10 of evaluation scores. It computed no metric on the evaluation file. The classification-report floats are that single split, not the 5-fold table above.
 
@@ -348,7 +348,7 @@ On `main`, GitHub Actions runs the same pytest and validator ([`.github/workflow
 | --- | --- |
 | Deliverable | `submission.csv`, `cv_metrics.csv`, `solution.ipynb` |
 | Runtime | `app.py` (8501), `agent/dashboard.py` (8502), `run_cli.py`, `src/model.py`, `agent/tools.py` |
-| Data | `data/energy_shifts_*.csv` |
+| Data | `data/raw/energy_shifts_*.csv` |
 | Reports | `reports/cv_metrics_flat.csv`, `reports/oof_predictions.csv`, `reports/agent_eval_providers.md` |
 | Docs | `docs/ARCHITECTURE.md`, `docs/PERSPECTIVE.md`, `docs/_facts.json`, `docs/diagrams/*.mmd` |
 | Quality | `scripts/validate_submission.py`, `tests/`, `.github/workflows/ci.yml` |

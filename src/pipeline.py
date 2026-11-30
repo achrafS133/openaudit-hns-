@@ -33,8 +33,11 @@ class AuditRow:
 
 
 def load_tables(data_dir: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
-    train = pd.read_csv(data_dir / "energy_shifts_train.csv")
-    evaluation = pd.read_csv(data_dir / "energy_shifts_evaluation.csv")
+    from src.config import eval_csv_path, train_csv_path
+
+    root = data_dir.parent if data_dir.name == "data" else data_dir
+    train = pd.read_csv(train_csv_path(root))
+    evaluation = pd.read_csv(eval_csv_path(root))
     return train, evaluation
 
 

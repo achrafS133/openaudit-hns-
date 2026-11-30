@@ -10,7 +10,7 @@ Facts are taken from [docs/_facts.json](_facts.json) (`generated`: 2026-11-30). 
 | Data nature | Synthetic shift files; simulated `target` on the training file only |
 | Deliverable | `submission.csv`: `sample_id`, `score`, `rank`, `prediction` |
 
-## Training file (`data/energy_shifts_train.csv`)
+## Training file (`data/raw/energy_shifts_train.csv`)
 
 | Attribute | Value |
 | --- | --- |
@@ -32,7 +32,7 @@ Facts are taken from [docs/_facts.json](_facts.json) (`generated`: 2026-11-30). 
 | `load_variability_pct` | Load variation during the shift, percent |
 | `target` | `yes` = simulated overconsumption on the next shift (notebook wording) |
 
-## Evaluation file (`data/energy_shifts_evaluation.csv`)
+## Evaluation file (`data/raw/energy_shifts_evaluation.csv`)
 
 | Attribute | Value |
 | --- | --- |

@@ -14,7 +14,7 @@ GitHub code ownership in `.github/CODEOWNERS` is `@achrafS133` only.
 ## Ground rules
 
 - `submission.csv` is the deliverable. Do not edit it unless a stage says so. Its sha256 at the stage 4 fact file is `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`.
-- Do not fit, tune, or score a metric on `data/energy_shifts_evaluation.csv`. That file has no `target` column.
+- Do not fit, tune, or score a metric on `data/raw/energy_shifts_evaluation.csv`. That file has no `target` column.
 - The language model routes and phrases. Python computes scores, ranks, and metrics.
 - Domain wording in `docs/AUDIT_PLAYBOOK.md` is a draft for SOUBAI Zakaria. It is not a model result.
 - Do not commit `.env`, API keys, or absolute machine paths. `.env.example` keeps `NVIDIA_API_KEY` empty.

@@ -1,0 +1,505 @@
+{
+  "limit": 15,
+  "line_share": {
+    "ligne_B": 7,
+    "ligne_C": 7,
+    "ligne_A": 1
+  },
+  "rows": [
+    {
+      "sample_id": "energy-loss-2247",
+      "score": 0.9964011418664943,
+      "rank": 1,
+      "contributions": [
+        {
+          "feature": "consumption_gap_pct",
+          "raw_pct": 72.2,
+          "contribution": 2.4284342010368296,
+          "direction": "raises"
+        },
+        {
+          "feature": "idle_time_pct",
+          "raw_pct": 69.7,
+          "contribution": 2.2472718600763106,
+          "direction": "raises"
+        },
+        {
+          "feature": "load_variability_pct",
+          "raw_pct": 83.9,
+          "contribution": 1.496262533458084,
+          "direction": "raises"
+        },
+        {
+          "feature": "segment",
+          "segment": "ligne_B",
+          "raw_pct": null,
+          "contribution": -0.20819064616014527,
+          "direction": "lowers"
+        }
+      ],
+      "prediction": "yes"
+    },
+    {
+      "sample_id": "energy-loss-2229",
+      "score": 0.994108732070381,
+      "rank": 2,
+      "contributions": [
+        {
+          "feature": "consumption_gap_pct",
+          "raw_pct": 77.5,
+          "contribution": 2.8132999352652104,
+          "direction": "raises"
+        },
+        {
+          "feature": "idle_time_pct",
+          "raw_pct": 62.4,
+          "contribution": 1.7756693999208717,
+          "direction": "raises"
+        },
+        {
+          "feature": "load_variability_pct",
+          "raw_pct": 61.1,
+          "contribution": 0.590533538898956,
+          "direction": "raises"
+        },
+        {
+          "feature": "segment",
+          "segment": "ligne_C",
+          "raw_pct": null,
+          "contribution": 0.28468651531966443,
+          "direction": "raises"
+        }
+      ],
+      "prediction": "yes"
+    },
+    {
+      "sample_id": "energy-loss-2394",
+      "score": 0.9917313190579015,
+      "rank": 3,
+      "contributions": [
+        {
+          "feature": "idle_time_pct",
+          "raw_pct": 66.1,
+          "contribution": 2.014700783835272,
+          "direction": "raises"
+        },
+        {
+          "feature": "consumption_gap_pct",
+          "raw_pct": 64.6,
+          "contribution": 1.8765512613885846,
+          "direction": "raises"
+        },
+        {
+          "feature": "load_variability_pct",
+          "raw_pct": 82.4,
+          "contribution": 1.4366750996055098,
+          "direction": "raises"
+        },
+        {
+          "feature": "segment",
+          "segment": "ligne_B",
+          "raw_pct": null,
+          "contribution": -0.20819064616014527,
+          "direction": "lowers"
+        }
+      ],
+      "prediction": "yes"
+    },
+    {
+      "sample_id": "energy-loss-1820",
+      "score": 0.9894142935834547,
+      "rank": 4,
+      "contributions": [
+        {
+          "feature": "consumption_gap_pct",
+          "raw_pct": 65.9,
+          "contribution": 1.970952290538943,
+          "direction": "raises"
+        },
+        {
+          "feature": "idle_time_pct",
+          "raw_pct": 62.4,
+          "contribution": 1.7756693999208717,
+          "direction": "raises"
+        },
+        {
+          "feature": "load_variability_pct",
+          "raw_pct": 67.3,
+          "contribution": 0.8368282654895958,
+          "direction": "raises"
+        },
+        {
+          "feature": "segment",
+          "segment": "ligne_C",
+          "raw_pct": null,
+          "contribution": 0.28468651531966443,
+          "direction": "raises"
+        }
+      ],
+      "prediction": "yes"
+    },
+    {
+      "sample_id": "energy-loss-2189",
+      "score": 0.9887240151398656,
+      "rank": 5,
+      "contributions": [
+        {
+          "feature": "consumption_gap_pct",
+          "raw_pct": 69.9,
+          "contribution": 2.2614169956169663,
+          "direction": "raises"
+        },
+        {
+          "feature": "idle_time_pct",
+          "raw_pct": 59.5,
+          "contribution": 1.588320477393369,
+          "direction": "raises"
+        },
+        {
+          "feature": "load_variability_pct",
+          "raw_pct": 79.3,
+          "contribution": 1.3135277363101894,
+          "direction": "raises"
+        },
+        {
+          "feature": "segment",
+          "segment": "ligne_A",
+          "raw_pct": null,
+          "contribution": -0.3595687199881358,
+          "direction": "lowers"
+        }
+      ],
+      "prediction": "yes"
+    },
+    {
+      "sample_id": "energy-loss-2097",
+      "score": 0.9879175144953921,
+      "rank": 6,
+      "contributions": [
+        {
+          "feature": "consumption_gap_pct",
+          "raw_pct": 76.8,
+          "contribution": 2.7624686118765562,
+          "direction": "raises"
+        },
+        {
+          "feature": "load_variability_pct",
+          "raw_pct": 75.9,
+          "contribution": 1.1784628862443551,
+          "direction": "raises"
+        },
+        {
+          "feature": "idle_time_pct",
+          "raw_pct": 50.4,
+          "contribution": 1.0004324791174106,
+          "direction": "raises"
+        },
+        {
+          "feature": "segment",
+          "segment": "ligne_B",
+          "raw_pct": null,
+          "contribution": -0.20819064616014527,
+          "direction": "lowers"
+        }
+      ],
+      "prediction": "yes"
+    },
+    {
+      "sample_id": "energy-loss-1842",
+      "score": 0.9876921498503939,
+      "rank": 7,
+      "contributions": [
+        {
+          "feature": "consumption_gap_pct",
+          "raw_pct": 74.9,
+          "contribution": 2.6244978769644955,
+          "direction": "raises"
+        },
+        {
+          "feature": "load_variability_pct",
+          "raw_pct": 81.5,
+          "contribution": 1.400922639293965,
+          "direction": "raises"
+        },
+        {
+          "feature": "idle_time_pct",
+          "raw_pct": 48.8,
+          "contribution": 0.8970675563436159,
+          "direction": "raises"
+        },
+        {
+          "feature": "segment",
+          "segment": "ligne_B",
+          "raw_pct": null,
+          "contribution": -0.20819064616014527,
+          "direction": "lowers"
+        }
+      ],
+      "prediction": "yes"
+    },
+    {
+      "sample_id": "energy-loss-1897",
+      "score": 0.9874196411576444,
+      "rank": 8,
+      "contributions": [
+        {
+          "feature": "consumption_gap_pct",
+          "raw_pct": 74.0,
+          "contribution": 2.55914331832194,
+          "direction": "raises"
+        },
+        {
+          "feature": "idle_time_pct",
+          "raw_pct": 58.5,
+          "contribution": 1.5237174006597471,
+          "direction": "raises"
+        },
+        {
+          "feature": "load_variability_pct",
+          "raw_pct": 54.4,
+          "contribution": 0.3243763343574577,
+          "direction": "raises"
+        },
+        {
+          "feature": "segment",
+          "segment": "ligne_C",
+          "raw_pct": null,
+          "contribution": 0.28468651531966443,
+          "direction": "raises"
+        }
+      ],
+      "prediction": "yes"
+    },
+    {
+      "sample_id": "energy-loss-2358",
+      "score": 0.9872223764294866,
+      "rank": 9,
+      "contributions": [
+        {
+          "feature": "idle_time_pct",
+          "raw_pct": 69.1,
+          "contribution": 2.208510014036137,
+          "direction": "raises"
+        },
+        {
+          "feature": "consumption_gap_pct",
+          "raw_pct": 64.3,
+          "contribution": 1.8547664085077333,
+          "direction": "raises"
+        },
+        {
+          "feature": "load_variability_pct",
+          "raw_pct": 66.9,
+          "contribution": 0.8209382831289097,
+          "direction": "raises"
+        },
+        {
+          "feature": "segment",
+          "segment": "ligne_B",
+          "raw_pct": null,
+          "contribution": -0.20819064616014527,
+          "direction": "lowers"
+        }
+      ],
+      "prediction": "yes"
+    },
+    {
+      "sample_id": "energy-loss-2225",
+      "score": 0.983356334399613,
+      "rank": 10,
+      "contributions": [
+        {
+          "feature": "consumption_gap_pct",
+          "raw_pct": 75.5,
+          "contribution": 2.6680675827261986,
+          "direction": "raises"
+        },
+        {
+          "feature": "load_variability_pct",
+          "raw_pct": 67.7,
+          "contribution": 0.8527182478502825,
+          "direction": "raises"
+        },
+        {
+          "feature": "idle_time_pct",
+          "raw_pct": 44.2,
+          "contribution": 0.5998934033689561,
+          "direction": "raises"
+        },
+        {
+          "feature": "segment",
+          "segment": "ligne_C",
+          "raw_pct": null,
+          "contribution": 0.28468651531966443,
+          "direction": "raises"
+        }
+      ],
+      "prediction": "yes"
+    },
+    {
+      "sample_id": "energy-loss-2395",
+      "score": 0.9831221142899861,
+      "rank": 11,
+      "contributions": [
+        {
+          "feature": "idle_time_pct",
+          "raw_pct": 59.7,
+          "contribution": 1.6012410927400933,
+          "direction": "raises"
+        },
+        {
+          "feature": "consumption_gap_pct",
+          "raw_pct": 60.2,
+          "contribution": 1.5570400858027598,
+          "direction": "raises"
+        },
+        {
+          "feature": "load_variability_pct",
+          "raw_pct": 70.1,
+          "contribution": 0.948058142014401,
+          "direction": "raises"
+        },
+        {
+          "feature": "segment",
+          "segment": "ligne_C",
+          "raw_pct": null,
+          "contribution": 0.28468651531966443,
+          "direction": "raises"
+        }
+      ],
+      "prediction": "yes"
+    },
+    {
+      "sample_id": "energy-loss-2367",
+      "score": 0.9827373053537766,
+      "rank": 12,
+      "contributions": [
+        {
+          "feature": "consumption_gap_pct",
+          "raw_pct": 71.6,
+          "contribution": 2.3848644952751257,
+          "direction": "raises"
+        },
+        {
+          "feature": "idle_time_pct",
+          "raw_pct": 68.3,
+          "contribution": 2.15682755264924,
+          "direction": "raises"
+        },
+        {
+          "feature": "segment",
+          "segment": "ligne_B",
+          "raw_pct": null,
+          "contribution": -0.20819064616014527,
+          "direction": "lowers"
+        },
+        {
+          "feature": "load_variability_pct",
+          "raw_pct": 47.1,
+          "contribution": 0.03438415627493001,
+          "direction": "raises"
+        }
+      ],
+      "prediction": "yes"
+    },
+    {
+      "sample_id": "energy-loss-2047",
+      "score": 0.9822577055841434,
+      "rank": 13,
+      "contributions": [
+        {
+          "feature": "consumption_gap_pct",
+          "raw_pct": 66.8,
+          "contribution": 2.0363068491814977,
+          "direction": "raises"
+        },
+        {
+          "feature": "idle_time_pct",
+          "raw_pct": 55.3,
+          "contribution": 1.3169875551121573,
+          "direction": "raises"
+        },
+        {
+          "feature": "load_variability_pct",
+          "raw_pct": 63.9,
+          "contribution": 0.701763415423761,
+          "direction": "raises"
+        },
+        {
+          "feature": "segment",
+          "segment": "ligne_C",
+          "raw_pct": null,
+          "contribution": 0.28468651531966443,
+          "direction": "raises"
+        }
+      ],
+      "prediction": "yes"
+    },
+    {
+      "sample_id": "energy-loss-1987",
+      "score": 0.9799365471677013,
+      "rank": 14,
+      "contributions": [
+        {
+          "feature": "consumption_gap_pct",
+          "raw_pct": 79.2,
+          "contribution": 2.93674743492337,
+          "direction": "raises"
+        },
+        {
+          "feature": "idle_time_pct",
+          "raw_pct": 51.4,
+          "contribution": 1.0650355558510325,
+          "direction": "raises"
+        },
+        {
+          "feature": "load_variability_pct",
+          "raw_pct": 56.8,
+          "contribution": 0.4197162285215764,
+          "direction": "raises"
+        },
+        {
+          "feature": "segment",
+          "segment": "ligne_B",
+          "raw_pct": null,
+          "contribution": -0.20819064616014527,
+          "direction": "lowers"
+        }
+      ],
+      "prediction": "yes"
+    },
+    {
+      "sample_id": "energy-loss-2285",
+      "score": 0.9793810528605071,
+      "rank": 15,
+      "contributions": [
+        {
+          "feature": "idle_time_pct",
+          "raw_pct": 63.0,
+          "contribution": 1.814431245961045,
+          "direction": "raises"
+        },
+        {
+          "feature": "consumption_gap_pct",
+          "raw_pct": 59.9,
+          "contribution": 1.5352552329219076,
+          "direction": "raises"
+        },
+        {
+          "feature": "load_variability_pct",
+          "raw_pct": 60.1,
+          "contribution": 0.5508085829972399,
+          "direction": "raises"
+        },
+        {
+          "feature": "segment",
+          "segment": "ligne_C",
+          "raw_pct": null,
+          "contribution": 0.28468651531966443,
+          "direction": "raises"
+        }
+      ],
+      "prediction": "yes"
+    }
+  ]
+}

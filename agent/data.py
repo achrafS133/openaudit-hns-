@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from src.config import eval_csv_path
 from src.model import NUMERIC, require_columns, require_numeric_features
 SEGMENTS = ("ligne_A", "ligne_B", "ligne_C")
 OFFICIAL_ROWS = 600
@@ -55,9 +56,10 @@ def prepare_frame(frame: pd.DataFrame, *, official: bool = False, source: str = 
 def load_audit_frame(root: Path | None = None) -> pd.DataFrame:
     """Merge submission.csv with the evaluation file. There is no target to read."""
     root = root or project_root()
-    eval_name = "data/energy_shifts_evaluation.csv"
+    eval_path = eval_csv_path(root)
+    eval_name = str(eval_path.relative_to(root)) if eval_path.is_relative_to(root) else eval_path.name
     submission = pd.read_csv(root / "submission.csv")
-    evaluation = pd.read_csv(root / "data" / "energy_shifts_evaluation.csv")
+    evaluation = pd.read_csv(eval_path)
     if "target" in evaluation.columns:
         raise ValueError(f"The evaluation file must not contain a target column ({eval_name}).")
     require_columns(evaluation, ["sample_id", "observation_date", "segment", *NUMERIC], eval_name)
