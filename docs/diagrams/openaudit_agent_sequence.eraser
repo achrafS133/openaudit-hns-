@@ -1,0 +1,27 @@
+// OpenAudit-HNS — agent Q&A sequence (Eraser sequence DSL).
+// Palette: actors #1f4e79, signals #c47b2b. Cloud export blocked: Eraser plan file limit (2026-11-30).
+// Mermaid source: docs/diagrams/agent-sequence.mmd
+
+title Agent sequence — grounded answers
+
+direction right
+
+Auditor [color: #c47b2b, icon: user]
+Dashboard [color: #1f4e79, icon: layout]
+answer() [color: #1f4e79, icon: bot]
+LLM provider [color: #1f4e79, icon: cloud, label: "Ollama / NVIDIA / rules"]
+Python tool [color: #1f4e79, icon: wrench]
+
+Auditor > Dashboard: question
+Dashboard > answer(): answer_question(...)
+answer() > LLM provider: route (temperature 0)
+LLM provider > answer(): tool name + arguments
+answer() > Python tool: execute (deterministic)
+Python tool > answer(): JSON (scores, ranks, coefficients)
+answer() > LLM provider: phrase from JSON only
+LLM provider > answer(): sentence
+answer() > answer(): drop numbers not in JSON
+answer() > Dashboard: text + provider tag
+Dashboard > Auditor: table / optional PDF
+
+note right of LLM provider: If provider fails → next in chain or keyword router. Raw evaluation CSV never sent to cloud.

@@ -1,0 +1,52 @@
+// OpenAudit-HNS — batch ranking architecture (Eraser cloud-architecture DSL).
+// Palette: primary #1f4e79, accent #c47b2b. Cloud workspace export blocked: plan file limit (2026-11-30).
+// Mermaid source: docs/diagrams/architecture.mmd
+
+title OpenAudit-HNS — Drift Radar (batch ranking + HITL)
+
+direction right
+
+Official data [color: #1f4e79] {
+  Train CSV [icon: file-text, label: "energy_shifts_train.csv (1800 rows)"]
+  Eval CSV [icon: file-text, label: "energy_shifts_evaluation.csv (600 rows, no target)"]
+}
+
+Scoring pipeline [color: #c47b2b] {
+  CV folds [icon: calendar, label: "TimeSeriesSplit, 5 folds by day"]
+  Model [icon: cpu, label: "Calibrated logistic regression"]
+  Rank [icon: sort-desc, label: "Rank by descending score, threshold 0.5"]
+}
+
+Deliverable [color: #1f4e79] {
+  Submission [icon: database, label: "submission.csv (read-only in apps)"]
+}
+
+Surfaces [color: #c47b2b] {
+  App [icon: layout, label: "Streamlit app :8501"]
+  Agent UI [icon: message-circle, label: "Agent dashboard :8502"]
+  CLI [icon: terminal, label: "run_cli.py"]
+}
+
+Agent layer [color: #1f4e79] {
+  LLM [icon: cloud, label: "Ollama / optional NVIDIA — routes & phrases only"]
+  Tools [icon: code, label: "Python tools (JSON from submission + features)"]
+}
+
+Human [color: #c47b2b, icon: user-check, label: "Auditor — confirms or dismisses"]
+
+Train CSV > CV folds: fit & cross-validate only
+CV folds > Model: keep if mean PR-AUC within 0.01
+Eval CSV > Model: score only (no metric)
+Model > Rank
+Rank > Submission
+Submission > App
+Submission > Agent UI
+Train CSV > CLI: train-only day split
+Eval CSV > CLI: top 10 scores
+Agent UI > LLM: natural language question
+LLM > Tools: tool name + args (no raw CSV to cloud)
+Tools > LLM: computed JSON
+Tools > Submission: read ranks & scores
+App > Human: ranked audit list
+Agent UI > Human: grounded explanation
+Human > App: human validation / flag override

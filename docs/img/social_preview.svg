@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="OpenAudit Drift Radar social preview">
+  <defs>
+  <linearGradient id="spbg" x1="0%" y1="50%" x2="100%" y2="50%">
+    <stop offset="0%" stop-color="#1f4e79"/>
+    <stop offset="100%" stop-color="#163a5c"/>
+  </linearGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#spbg)"/>
+  <polygon points="0,640 400,640 520,0 0,0" fill="#c47b2b" opacity="0.25"/>
+  <polygon points="1280,0 900,0 1080,640 1280,640" fill="#c47b2b" opacity="0.15"/>
+  <text x="640" y="220" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, system-ui, sans-serif" font-size="84" font-weight="700">OpenAudit</text>
+  <text x="640" y="300" text-anchor="middle" fill="#e8b88a" font-family="Segoe UI, system-ui, sans-serif" font-size="56" font-weight="600">Drift Radar</text>
+  <line x1="340" y1="340" x2="940" y2="340" stroke="#c47b2b" stroke-width="4"/>
+  <text x="640" y="400" text-anchor="middle" fill="#c8d8e8" font-family="Segoe UI, system-ui, sans-serif" font-size="28">Rank shifts · Explain with tools · Human decides</text>
+  <text x="640" y="500" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, system-ui, sans-serif" font-size="24">ER-RAHOUTI Achraf  ·  SOUBAI Zakaria</text>
+  <text x="640" y="560" text-anchor="middle" fill="#8898a8" font-family="Segoe UI, system-ui, sans-serif" font-size="18">Mission Control · Energy drift audit priority</text>
+</svg>
