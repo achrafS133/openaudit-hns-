@@ -379,9 +379,15 @@ The CSVs in this repository are synthetic. The target is simulated. They are not
 
 **Streaming ingestion**, **rule gates**, and **HITL on live signals** are **not shipped** in this repository (batch ranking, ports 8501/8502 only). The following is a **perspective only**, not a commitment to build.
 
-**Future perspectives (not shipped):** *local automation* — a scheduled job (Makefile/cron/Task Scheduler) that re-runs scoring + `validate_submission`, and a one-command Docker run of the app/agent; *cloud deployment* — the same batch pipeline and Streamlit surfaces on a generic managed container runtime with CSVs and `submission.csv` in object storage (GCP Cloud Run / Cloud Storage named only as illustrations). Synthetic data, simulated target, no plant integration, no automatic line shutdown — a person decides; the LLM only routes/phrases, Python tools compute. Full narrative: [docs/PERSPECTIVE.md](docs/PERSPECTIVE.md) ([fr](docs/PERSPECTIVE.fr.md)).
+**Future perspectives (not shipped):** *local automation* — a scheduled job (Makefile/cron/Task Scheduler) that re-runs scoring + `validate_submission`, and a one-command Docker run of the app/agent; *cloud deployment* — the same batch pipeline and Streamlit surfaces on a generic managed container runtime with CSVs and `submission.csv` in object storage (GCP Cloud Run / Cloud Storage named only as illustrations). Synthetic data, simulated target, no plant integration, no automatic line shutdown — a person decides; the LLM only routes/phrases, Python tools compute. *Local automation* and *cloud deployment* are text-only in [docs/PERSPECTIVE.md](docs/PERSPECTIVE.md) ([fr](docs/PERSPECTIVE.fr.md)) (no diagram assets). A generic *real-time data* extension (event source → stream processor → same scoring/ranking contract → HITL) is sketched below — [full narrative](docs/PERSPECTIVE.md#real-time-data-perspective-not-shipped).
 
-A generic, vendor-neutral *real-time data* extension of this batch flow (event source → stream processor → the same scoring/ranking contract → HITL) is sketched as a diagram ([`docs/img/realtime_perspective_dark.svg`](docs/img/realtime_perspective_dark.svg); Eraser render [`docs/img/realtime_perspective_eraser.png`](docs/img/realtime_perspective_eraser.png)) and described under *Real-time data (perspective, not shipped)* in [docs/PERSPECTIVE.md](docs/PERSPECTIVE.md#real-time-data-perspective-not-shipped) — perspective only, not shipped.
+![OpenAudit real-time perspective — generic not-shipped flow](docs/img/realtime_perspective_dark.svg)
+
+*Primary figure — Mermaid [docs/diagrams/realtime-perspective.mmd](docs/diagrams/realtime-perspective.mmd).*
+
+![Eraser render of the OpenAudit real-time perspective — perspective only, not shipped](docs/img/realtime_perspective_eraser.png)
+
+*Eraser render — [workspace](https://app.eraser.io/workspace/NZV89msO10kMmA21q9g1) · DSL [docs/diagrams/realtime_perspective.eraser](docs/diagrams/realtime_perspective.eraser).*
 
 ## Design inspirations
 

@@ -417,6 +417,10 @@ Docs/graphics only. Eraser creation **succeeded** this time: freed the plan file
 
 Owner override: one public entry `README.md` (English). Removed root `README.fr.md`; French narrative lives in `docs/PERSPECTIVE.fr.md` only. Updated `README.md` nav, `README_agent.md`, `docs/ARCHITECTURE.md`, `docs/RELEASE_NOTES_v1.0.0.md`, `docs/RELEASE_CHECKLIST.md`, `docs/_inventory.md`, and README Roadmap row. Subagent `9cb0f7be-9c10-4d77-bc9b-26688f733ea8` hit model limit; completion done in foreground. `.cursor/rules/openaudit.mdc` still mentions bilingual README — treat this stage as documented override here until the rule is edited. No model/data/`submission.csv` change.
 
+## README perspective figures embedded (`main`, 2026-11-30)
+
+Docs only. **Perspective (not shipped)** in `README.md` now renders visible figures (like Architecture/Agent): `docs/img/realtime_perspective_dark.svg` (primary) and `docs/img/realtime_perspective_eraser.png` (Eraser workspace `NZV89msO10kMmA21q9g1`, DSL `docs/diagrams/realtime_perspective.eraser`). Before: inline text links only to those paths. *Local automation* and *cloud deployment* remain narrative-only — no `local`/`cloud` perspective image files in repo (`docs/PERSPECTIVE.md` already has Eraser embed for real-time only; unchanged). `README.md` **451** lines (~450 cap). `.venv\Scripts\python.exe -m pytest -q` → **68 passed**. `submission.csv` sha256 unchanged `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`. Not pushed.
+
 ## Do not start
 
 No new stage. Do not build RAG or `playbook_search`. Do not add a CI badge without a verified GitHub run. Do not tag or merge to `main` without the user's explicit GO.
