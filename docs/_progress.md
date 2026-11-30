@@ -362,6 +362,18 @@ Documentation and verification only. No code, data, or `submission.csv` change. 
 
 **No tag was created and no merge to `main` was performed.** Pushing `origin/chore/final-qa` is allowed; a release/tag requires the user's explicit GO.
 
+## Release — merge final QA + tag v1.0.0 (`main`, 2026-11-30)
+
+User gave explicit **GO** to merge and tag a release.
+
+- **Merge:** `chore/final-qa` **fast-forward** into `main`: `5b3fc1f` → `8e2ad8b`. Files: `docs/RELEASE_CHECKLIST.md` (new), `docs/_progress.md`. No merge commit needed. `main` tip after merge: **`8e2ad8b`**.
+- **Tag:** annotated **`v1.0.0`** (first public release) created on `main`, pointing to commit **`8e2ad8b12acd34d3402c159ecc4cb1d7e97442ba`** (the QA state). Message summarizes: calibrated logistic submission, rank-based audit, explainable agent (Ollama / NVIDIA / rules), bilingual README, pitch pack, MIT, authors ER-RAHOUTI Achraf and SOUBAI Zakaria. No GitHub Release object created via API; the git tag is the deliverable.
+- **Verification on merged `main`:** `.venv\Scripts\python.exe -m pytest -q` → **68 passed** (10.86s; tests mock the network). `.venv\Scripts\python.exe scripts\validate_submission.py` → exit **0** (`submission.csv: 600 rows, ranks and predictions match the score rule.`). A pytest-regenerated `reports/audit_dashboard_2026-11-05.html` was reverted to keep the tree clean before tagging.
+- **`submission.csv` sha256 unchanged**, before and after merge/tag: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`.
+- **Push:** `git push origin main` (`5b3fc1f..8e2ad8b`) and `git push origin v1.0.0` (new tag). Both on `origin`.
+- SOUBAI Zakaria GitHub `https://github.com/zsoubai-eng` kept in both READMEs (user-approved); not removed.
+- This progress note is committed on `main` **after** the tag; the tag `v1.0.0` points to the QA commit `8e2ad8b`, not to the commit carrying this note.
+
 ## Do not start
 
 No new stage. Do not build RAG or `playbook_search`. Do not add a CI badge without a verified GitHub run. Do not tag or merge to `main` without the user's explicit GO.
