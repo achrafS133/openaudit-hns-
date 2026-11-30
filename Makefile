@@ -3,7 +3,7 @@ APP_PORT=8501
 AGENT_PORT=8502
 PY=.venv/Scripts/python
 
-.PHONY: app agent test
+.PHONY: app agent test reproduce
 
 app:
 	$(PY) -m streamlit run app.py --server.port $(APP_PORT) --server.headless true
@@ -13,3 +13,7 @@ agent:
 
 test:
 	$(PY) -m pytest -q
+
+reproduce:
+	$(PY) scripts/export_cv.py
+	$(PY) scripts/validate_submission.py
