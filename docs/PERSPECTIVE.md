@@ -40,6 +40,10 @@ Also a **perspective only**, and **not shipped** — nothing here is implemented
 
 The generic flow, drawn in [`docs/img/realtime_perspective_dark.svg`](img/realtime_perspective_dark.svg) (Mermaid source [`docs/diagrams/realtime-perspective.mmd`](diagrams/realtime-perspective.mmd); Eraser DSL [`docs/diagrams/realtime_perspective.eraser`](diagrams/realtime_perspective.eraser)):
 
+![OpenAudit real-time perspective — generic, not-shipped flow (Eraser render)](img/realtime_perspective_eraser.png)
+
+*Eraser render (generic, perspective / not shipped) of the same flow — [`docs/img/realtime_perspective_eraser.png`](img/realtime_perspective_eraser.png), generated from the Eraser DSL [`docs/diagrams/realtime_perspective.eraser`](diagrams/realtime_perspective.eraser) ([workspace](https://app.eraser.io/workspace/NZV89msO10kMmA21q9g1)).*
+
 - **New shift signals arrive over time** through a generic *event source / shift stream*.
 - A generic *stream ingestion / message queue* buffers those events.
 - A generic *stream processor* builds the **same feature row schema** the batch model already uses: `consumption_gap_pct`, `idle_time_pct`, `load_variability_pct`, `segment`.

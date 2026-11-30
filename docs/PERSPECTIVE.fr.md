@@ -40,6 +40,10 @@ Ce qui ne changerait **pas** :
 
 Le flux générique, dessiné dans [`docs/img/realtime_perspective_dark.svg`](img/realtime_perspective_dark.svg) (source Mermaid [`docs/diagrams/realtime-perspective.mmd`](diagrams/realtime-perspective.mmd) ; DSL Eraser [`docs/diagrams/realtime_perspective.eraser`](diagrams/realtime_perspective.eraser)) :
 
+![Perspective temps réel OpenAudit — flux générique, non livré (rendu Eraser)](img/realtime_perspective_eraser.png)
+
+*Rendu Eraser (générique, perspective / non livré) du même flux — [`docs/img/realtime_perspective_eraser.png`](img/realtime_perspective_eraser.png), généré depuis le DSL Eraser [`docs/diagrams/realtime_perspective.eraser`](diagrams/realtime_perspective.eraser) ([workspace](https://app.eraser.io/workspace/NZV89msO10kMmA21q9g1)).*
+
 - **De nouveaux signaux de shift arrivent dans le temps** via une *source d'événements / flux de shifts* générique.
 - Une *ingestion de flux / file de messages* générique met ces événements en tampon.
 - Un *processeur de flux* générique construit le **même schéma de ligne de features** que le modèle batch utilise déjà : `consumption_gap_pct`, `idle_time_pct`, `load_variability_pct`, `segment`.

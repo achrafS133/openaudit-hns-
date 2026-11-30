@@ -381,7 +381,7 @@ The CSVs in this repository are synthetic. The target is simulated. They are not
 
 **Future perspectives (not shipped):** *local automation* — a scheduled job (Makefile/cron/Task Scheduler) that re-runs scoring + `validate_submission`, and a one-command Docker run of the app/agent; *cloud deployment* — the same batch pipeline and Streamlit surfaces on a generic managed container runtime with CSVs and `submission.csv` in object storage (GCP Cloud Run / Cloud Storage named only as illustrations). Synthetic data, simulated target, no plant integration, no automatic line shutdown — a person decides; the LLM only routes/phrases, Python tools compute. Full narrative: [docs/PERSPECTIVE.md](docs/PERSPECTIVE.md) ([fr](docs/PERSPECTIVE.fr.md)).
 
-A generic, vendor-neutral *real-time data* extension of this batch flow (event source → stream processor → the same scoring/ranking contract → HITL) is sketched as a diagram ([`docs/img/realtime_perspective_dark.svg`](docs/img/realtime_perspective_dark.svg)) and described under *Real-time data (perspective, not shipped)* in [docs/PERSPECTIVE.md](docs/PERSPECTIVE.md#real-time-data-perspective-not-shipped) — perspective only, not shipped.
+A generic, vendor-neutral *real-time data* extension of this batch flow (event source → stream processor → the same scoring/ranking contract → HITL) is sketched as a diagram ([`docs/img/realtime_perspective_dark.svg`](docs/img/realtime_perspective_dark.svg); Eraser render [`docs/img/realtime_perspective_eraser.png`](docs/img/realtime_perspective_eraser.png)) and described under *Real-time data (perspective, not shipped)* in [docs/PERSPECTIVE.md](docs/PERSPECTIVE.md#real-time-data-perspective-not-shipped) — perspective only, not shipped.
 
 ## Design inspirations
 
