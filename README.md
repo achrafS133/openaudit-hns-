@@ -103,11 +103,11 @@ The checks a person would run on the three signals are drafted in [docs/AUDIT_PL
 
 ## Architecture
 
-Palette: `#1f4e79` and `#c47b2b`. Static renders and Eraser DSL live under `docs/img/` and `docs/diagrams/openaudit_*.eraser`. Mermaid in [docs/diagrams/](docs/diagrams/) remains editable source.
+Palette: `#1f4e79` and `#c47b2b`. Eraser renders (PNG) and DSL live under `docs/img/` and `docs/diagrams/openaudit_*.eraser`. Mermaid in [docs/diagrams/](docs/diagrams/) remains editable source.
 
-![Batch ranking, submission, surfaces, agent, and human validation](docs/img/openaudit_architecture.svg)
+![Batch ranking, submission, surfaces, agent, and human validation](docs/img/openaudit_architecture.png)
 
-Mermaid source: [docs/diagrams/architecture.mmd](docs/diagrams/architecture.mmd) · Eraser DSL (cloud export blocked — plan file limit): [docs/diagrams/openaudit_architecture.eraser](docs/diagrams/openaudit_architecture.eraser)
+Mermaid source: [docs/diagrams/architecture.mmd](docs/diagrams/architecture.mmd) · Eraser: [workspace](https://app.eraser.io/workspace/h2NknFh4Wf4ofFw8TxvK?diagram=wjj3pfYit66H_RJy8x8P) · DSL: [docs/diagrams/openaudit_architecture.eraser](docs/diagrams/openaudit_architecture.eraser)
 
 ```mermaid
 flowchart TD
@@ -181,9 +181,9 @@ Providers (`agent/providers.py`):
 
 Routing and phrasing use temperature 0, one system message, and no stream. Inside one provider, routing is attempted and then the keyword router takes over. Rules mode uses template sentences. The answer names the provider that actually spoke, for example `[provider: ollama]` or `[provider: rules]`.
 
-![Agent question-to-answer sequence](docs/img/openaudit_agent_sequence.svg)
+![Agent question-to-answer sequence](docs/img/openaudit_agent_sequence.png)
 
-Mermaid source: [docs/diagrams/agent-sequence.mmd](docs/diagrams/agent-sequence.mmd) · Eraser DSL: [docs/diagrams/openaudit_agent_sequence.eraser](docs/diagrams/openaudit_agent_sequence.eraser)
+Mermaid source: [docs/diagrams/agent-sequence.mmd](docs/diagrams/agent-sequence.mmd) · Eraser: [workspace](https://app.eraser.io/workspace/DKdlhXlOXkj3hHQAjADt?diagram=DLA0ejHMTj1pCc1wW7u3) · DSL: [docs/diagrams/openaudit_agent_sequence.eraser](docs/diagrams/openaudit_agent_sequence.eraser)
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'actorBkg': '#1f4e79', 'actorTextColor': '#ffffff', 'actorBorder': '#1f4e79', 'signalColor': '#c47b2b', 'signalTextColor': '#1f4e79'}}}%%

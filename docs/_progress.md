@@ -260,6 +260,14 @@ Pytest inside `.venv`: **68 passed**, 0 failed. `validate_submission.py` exit 0.
 
 Streamlit not started. Nothing left on 8501 or 8502.
 
+## Stage 5b — Eraser diagrams (2026-11-30)
+
+Branch `chore/eraser-diagrams`, from `main` at `5f1b833`.
+
+Eraser (`user-eraser` MCP): **success**. Archived three unrelated campus workspace files (`Smart Campus Energy — Global Pipeline (CAMPUS Ω)`, `CAMPUS Ω — Pipeline V2`, `Smart Campus Energy — Real-Time MLOps Digital Twin (UM6P)`). Created team files [OpenAudit — Mission Control Architecture](https://app.eraser.io/workspace/h2NknFh4Wf4ofFw8TxvK?diagram=wjj3pfYit66H_RJy8x8P) and [OpenAudit — Agent Sequence](https://app.eraser.io/workspace/DKdlhXlOXkj3hHQAjADt?diagram=DLA0ejHMTj1pCc1wW7u3). Exported PNG to `docs/img/openaudit_architecture.png` (893763 bytes), `docs/img/openaudit_agent_sequence.png` (505497 bytes). Replaced hand SVG (4386 / 3793 bytes removed). Updated `docs/diagrams/openaudit_*.eraser`, `README.md`, `README.fr.md`.
+
+`submission.csv` sha256: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`. Unchanged.
+
 ## Do not start
 
 Stage 6 waits. Do not build RAG or `playbook_search`. Do not add a CI badge without a verified GitHub run.
