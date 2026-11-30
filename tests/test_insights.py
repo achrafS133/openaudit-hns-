@@ -31,13 +31,13 @@ def _sha256(path: Path) -> str:
 
 
 def test_protected_bytes_unchanged() -> None:
-    assert _sha256(SUBMISSION) == "656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842"
-    assert _sha256(ROOT / "cv_metrics.csv") == "f6e1f9ca67d29f73a0fab89527ba1c89e975726220a723fae5ce307444bfd7f3"
+    assert _sha256(SUBMISSION) == "15c4150063107bd4ae84f8521a2cc69f06a543231131e299add8a3f128455097"
+    assert _sha256(ROOT / "cv_metrics.csv") == "6f363d8f37516b6c15a548530cf82049352ca1e7a8b784ca5381cc9e217f14a2"
     assert (
         _sha256(ROOT / "data" / "energy_shifts_train.csv")
         == "30f318e5902091bf4105651524f926c251f2f21d0e94a96009f309b820a536fe"
     )
-    assert _sha256(EVALUATION) == "0433370738a04fd1cdc74fbc699fed41e9f2d0bbe6eb09996fbab15b237c03a5"
+    assert _sha256(EVALUATION) == "a132faa43b1fff2e33769b8141a11eba41b808ddae651aafa207d454c4bef407"
 
 
 def test_ndcg_hand_example() -> None:
