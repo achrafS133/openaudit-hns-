@@ -2,15 +2,17 @@
 
 **Calibrated scoring · Rank-based audit · Explainable agent · Human-in-the-loop**
 
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/) [![pandas 3.1.1](https://img.shields.io/badge/pandas-3.1.1-150458?style=flat-square&logo=pandas&logoColor=white)](https://pandas.pydata.org/) [![scikit-learn 1.9.1](https://img.shields.io/badge/scikit--learn-1.9.1-F7931E?style=flat-square&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/) [![Streamlit 1.67.0](https://img.shields.io/badge/Streamlit-1.67.0-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](https://streamlit.io/) [![pytest 9.2.0](https://img.shields.io/badge/pytest-9.2.0-0A9EDC?style=flat-square&logo=pytest&logoColor=white)](https://docs.pytest.org/) [![Jupyter 1.1.1](https://img.shields.io/badge/Jupyter-1.1.1-F37626?style=flat-square&logo=jupyter&logoColor=white)](https://jupyter.org/) [![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE) [![Ollama](https://img.shields.io/badge/LLM-Ollama-black?style=flat-square)](https://ollama.com/) [![NVIDIA NIM](https://img.shields.io/badge/LLM-NVIDIA%20NIM%20(optional)-76B900?style=flat-square&logo=nvidia&logoColor=white)](https://build.nvidia.com/)
+
 Dislog / DMD, Mission Control: detecting energy drifts. The shift files are synthetic. The target is simulated.
 
-Built by [ER-RAHOUTI Achraf](https://www.linkedin.com/in/achraf-errahouti/) and [SOUBAI Zakaria](https://www.linkedin.com/in/soubai-zakaria/).
+Built by [ER-RAHOUTI Achraf](https://www.linkedin.com/in/achraf-errahouti/) ([GitHub](https://github.com/achrafS133)) and [SOUBAI Zakaria](https://www.linkedin.com/in/soubai-zakaria/) ([GitHub](https://github.com/zsoubai-eng)).
 
 [Overview](#overview) · [Why](#why-openaudit) · [Use cases](#use-cases) · [Architecture](#architecture) · [Agent](#agent) · [Data](#data-schema) · [Model](#model-and-evaluation) · [Quick start](#quick-start) · [Authors](#authors-and-roles)
 
 Français: [README.fr.md](README.fr.md). Agent guide: [README_agent.md](README_agent.md). Diagrams: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-No CI badge. The workflow is stage 5 and is not in this repository. License: [MIT](LICENSE).
+No CI badge. The workflow is stage 5 and is not in this repository.
 
 ## Contents
 
@@ -663,7 +665,7 @@ The writing shape of this page follows [SECOND_BRAIN](https://github.com/achrafS
 | Name | Role | Owns | Links |
 | --- | --- | --- | --- |
 | ER-RAHOUTI Achraf | AI / Data Engineer | data pipeline, scoring model, LLM agent, Streamlit app, tests | [LinkedIn](https://www.linkedin.com/in/achraf-errahouti/) · [GitHub](https://github.com/achrafS133) |
-| SOUBAI Zakaria | Process Engineer \| Industrial Engineering | process and domain framing, definition of energy drifts and audit priorities, operational use cases, validation of the audit logic and the human-in-the-loop workflow | [LinkedIn](https://www.linkedin.com/in/soubai-zakaria/) |
+| SOUBAI Zakaria | Process Engineer \| Industrial Engineering | process and domain framing, definition of energy drifts and audit priorities, operational use cases, validation of the audit logic and the human-in-the-loop workflow | [LinkedIn](https://www.linkedin.com/in/soubai-zakaria/) · [GitHub](https://github.com/zsoubai-eng) |
 
 ## Contributing and license
 
@@ -677,7 +679,7 @@ Citation metadata: [CITATION.cff](CITATION.cff). Code owners: `.github/CODEOWNER
 - H&S Group article used as Build & Run context: [https://www.challenge.ma/hs-group-anatomie-dune-machine-a-acquisitions-320559/](https://www.challenge.ma/hs-group-anatomie-dune-machine-a-acquisitions-320559/)
 - README style reference: [https://github.com/achrafS133/SECOND_BRAIN](https://github.com/achrafS133/SECOND_BRAIN)
 - ER-RAHOUTI Achraf: [https://www.linkedin.com/in/achraf-errahouti/](https://www.linkedin.com/in/achraf-errahouti/) · [https://github.com/achrafS133](https://github.com/achrafS133)
-- SOUBAI Zakaria: [https://www.linkedin.com/in/soubai-zakaria/](https://www.linkedin.com/in/soubai-zakaria/)
+- SOUBAI Zakaria: [https://www.linkedin.com/in/soubai-zakaria/](https://www.linkedin.com/in/soubai-zakaria/) · [https://github.com/zsoubai-eng](https://github.com/zsoubai-eng)
 - Notebook statement of the target and the human decision: `solution.ipynb`
 - Metric tables: `cv_metrics.csv`, `reports/cv_metrics_flat.csv`
 - Provider comparison: `reports/agent_eval_providers.md`

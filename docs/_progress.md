@@ -39,7 +39,18 @@ Rounding only, not a different result:
 - Anchor PR-AUC 0.868 versus `cv_metrics.csv` mean 0.8683 (std 0.0104).
 - Anchor lift@10 2.164 versus file mean 2.1639 (std 0.0965).
 
+## README hero badges (`chore/readme-badges`, 2026-11-30)
+
+Branch `chore/readme-badges` from `main` at `8f98d28`. Local commit only; not pushed.
+
+- Hero badge row added to `README.md` and `README.fr.md` (SECOND_BRAIN flat-square pattern). Stack from `requirements.txt` and `agent/providers.py`: Python 3.11+, pandas 3.1.1, scikit-learn 1.9.1, Streamlit 1.67.0, pytest 9.2.0, Jupyter 1.1.1, MIT, Ollama, optional NVIDIA NIM. No version badge (no `pyproject.toml`). No Dislog badge (no URL in README). No SECOND_BRAIN stack badges.
+- Built by / Auteurs: GitHub links for both authors; Soubai `https://github.com/zsoubai-eng`. Authors table and References updated in both READMEs.
+- `submission.csv` sha256 unchanged: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`.
+- pytest not run (docs-only change). Streamlit not started.
+
 ## Open questions
+
+8. Soubai email not in repo (`CITATION.cff`, `CONTRIBUTING.md`, `README.md`, `README.fr.md`, `LICENSE` checked). GitHub only in the hero; do not invent an email for citation or badges.
 
 1. Is the working-tree value `ok ` on `energy-loss-1802` an intentional probe, or an accidental edit? Stage 0 left it in place. It is not in HEAD, and it is why two tests fail.
 2. `app.py` / `src/pipeline.py` fit a different model from `solution.ipynb` (balanced, uncalibrated, score times 100, and `app.py` reads `evaluation["target"]`). Alignment belongs to stage 1. Not changed here.

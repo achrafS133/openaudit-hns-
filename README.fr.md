@@ -2,17 +2,19 @@
 
 **Score calibré · Audit par rang · Agent explicable · Humain dans la boucle**
 
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/) [![pandas 3.1.1](https://img.shields.io/badge/pandas-3.1.1-150458?style=flat-square&logo=pandas&logoColor=white)](https://pandas.pydata.org/) [![scikit-learn 1.9.1](https://img.shields.io/badge/scikit--learn-1.9.1-F7931E?style=flat-square&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/) [![Streamlit 1.67.0](https://img.shields.io/badge/Streamlit-1.67.0-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](https://streamlit.io/) [![pytest 9.2.0](https://img.shields.io/badge/pytest-9.2.0-0A9EDC?style=flat-square&logo=pytest&logoColor=white)](https://docs.pytest.org/) [![Jupyter 1.1.1](https://img.shields.io/badge/Jupyter-1.1.1-F37626?style=flat-square&logo=jupyter&logoColor=white)](https://jupyter.org/) [![Licence MIT](https://img.shields.io/badge/licence-MIT-green?style=flat-square)](LICENSE) [![Ollama](https://img.shields.io/badge/LLM-Ollama-black?style=flat-square)](https://ollama.com/) [![NVIDIA NIM](https://img.shields.io/badge/LLM-NVIDIA%20NIM%20(optionnel)-76B900?style=flat-square&logo=nvidia&logoColor=white)](https://build.nvidia.com/)
+
 Dislog / DMD, Mission Control : détecter les dérives énergétiques. Les fichiers de shifts sont synthétiques. La cible est simulée.
 
 Sous-titre anglais de la page principale, repris tel quel : **Calibrated scoring · Rank-based audit · Explainable agent · Human-in-the-loop**.
 
-Construit par [ER-RAHOUTI Achraf](https://www.linkedin.com/in/achraf-errahouti/) et [SOUBAI Zakaria](https://www.linkedin.com/in/soubai-zakaria/).
+Construit par [ER-RAHOUTI Achraf](https://www.linkedin.com/in/achraf-errahouti/) ([GitHub](https://github.com/achrafS133)) et [SOUBAI Zakaria](https://www.linkedin.com/in/soubai-zakaria/) ([GitHub](https://github.com/zsoubai-eng)).
 
 [Vue d'ensemble](#vue-densemble) · [Pourquoi](#pourquoi-openaudit) · [Cas d'usage](#cas-dusage) · [Architecture](#architecture) · [Agent](#agent) · [Données](#schéma-des-données) · [Modèle](#modèle-et-évaluation) · [Démarrage](#démarrage-rapide) · [Auteurs](#auteurs-et-rôles)
 
 English: [README.md](README.md). Guide agent : [README_agent.md](README_agent.md). Diagrammes : [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-Pas de badge CI. Le workflow est l'étape 5 et n'est pas dans ce dépôt. Licence : [MIT](LICENSE).
+Pas de badge CI. Le workflow est l'étape 5 et n'est pas dans ce dépôt.
 
 ## Sommaire
 
@@ -652,7 +654,7 @@ La forme d'écriture de cette page suit [SECOND_BRAIN](https://github.com/achraf
 | Nom | Rôle | Possède | Liens |
 | --- | --- | --- | --- |
 | ER-RAHOUTI Achraf | AI / Data Engineer | pipeline de données, modèle de score, agent LLM, application Streamlit, tests | [LinkedIn](https://www.linkedin.com/in/achraf-errahouti/) · [GitHub](https://github.com/achrafS133) |
-| SOUBAI Zakaria | Process Engineer \| Industrial Engineering | cadrage process et domaine, définition des dérives énergétiques et des priorités d'audit, cas d'usage opérationnels, validation de la logique d'audit et du flux humain dans la boucle | [LinkedIn](https://www.linkedin.com/in/soubai-zakaria/) |
+| SOUBAI Zakaria | Process Engineer \| Industrial Engineering | cadrage process et domaine, définition des dérives énergétiques et des priorités d'audit, cas d'usage opérationnels, validation de la logique d'audit et du flux humain dans la boucle | [LinkedIn](https://www.linkedin.com/in/soubai-zakaria/) · [GitHub](https://github.com/zsoubai-eng) |
 
 ## Contribution et licence
 
@@ -666,7 +668,7 @@ Métadonnées de citation : [CITATION.cff](CITATION.cff). Propriétaires de code
 - Article H&S Group utilisé comme contexte Build & Run : [https://www.challenge.ma/hs-group-anatomie-dune-machine-a-acquisitions-320559/](https://www.challenge.ma/hs-group-anatomie-dune-machine-a-acquisitions-320559/)
 - Référence de style du README : [https://github.com/achrafS133/SECOND_BRAIN](https://github.com/achrafS133/SECOND_BRAIN)
 - ER-RAHOUTI Achraf : [https://www.linkedin.com/in/achraf-errahouti/](https://www.linkedin.com/in/achraf-errahouti/) · [https://github.com/achrafS133](https://github.com/achrafS133)
-- SOUBAI Zakaria : [https://www.linkedin.com/in/soubai-zakaria/](https://www.linkedin.com/in/soubai-zakaria/)
+- SOUBAI Zakaria : [https://www.linkedin.com/in/soubai-zakaria/](https://www.linkedin.com/in/soubai-zakaria/) · [https://github.com/zsoubai-eng](https://github.com/zsoubai-eng)
 - Énoncé de la cible et de la décision humaine : `solution.ipynb`
 - Tables de métriques : `cv_metrics.csv`, `reports/cv_metrics_flat.csv`
 - Comparaison des fournisseurs : `reports/agent_eval_providers.md`
