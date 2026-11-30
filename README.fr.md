@@ -2,6 +2,15 @@
 
 ![OpenAudit : Drift Radar](docs/img/banner.svg)
 
+<!-- Bannière par défaut banner.svg ; variante créative banner_tech_temple.svg — voir docs/img/README.md. Aperçu social : social_preview.svg ou social_preview_tech_temple.svg. -->
+
+<p align="center">
+  <a href="docs/img/banner_tech_temple.svg" title="Bannière créative tech temple (Agent Master)">
+    <img src="docs/img/banner_tech_temple.svg" alt="OpenAudit Drift Radar — bannière tech temple" width="640" style="max-width:100%; opacity:0.95;" />
+  </a>
+</p>
+<p align="center"><sub>Héros créatif : <code>banner_tech_temple.svg</code> · Par défaut : <code>banner.svg</code> ci-dessus</sub></p>
+
 **Score calibré · Audit par rang · Agent explicable · Humain dans la boucle**
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/) [![pandas 3.1.1](https://img.shields.io/badge/pandas-3.1.1-150458?style=flat-square&logo=pandas&logoColor=white)](https://pandas.pydata.org/) [![scikit-learn 1.9.1](https://img.shields.io/badge/scikit--learn-1.9.1-F7931E?style=flat-square&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/) [![Streamlit 1.67.0](https://img.shields.io/badge/Streamlit-1.67.0-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](https://streamlit.io/) [![pytest 9.2.0](https://img.shields.io/badge/pytest-9.2.0-0A9EDC?style=flat-square&logo=pytest&logoColor=white)](https://docs.pytest.org/) [![Jupyter 1.1.1](https://img.shields.io/badge/Jupyter-1.1.1-F37626?style=flat-square&logo=jupyter&logoColor=white)](https://jupyter.org/) [![Licence MIT](https://img.shields.io/badge/licence-MIT-green?style=flat-square)](LICENSE) [![Ollama](https://img.shields.io/badge/LLM-Ollama-black?style=flat-square)](https://ollama.com/) [![NVIDIA NIM](https://img.shields.io/badge/LLM-NVIDIA%20NIM%20(optionnel)-76B900?style=flat-square&logo=nvidia&logoColor=white)](https://build.nvidia.com/)

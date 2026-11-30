@@ -276,6 +276,16 @@ Eraser (`user-eraser` MCP): `update_diagram` refused — **plan AI credit limit*
 
 `submission.csv` sha256: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`. Unchanged.
 
+## Stage 5d — Tech temple creative banners (2026-11-30)
+
+Branch `main` (post identity / Eraser stages).
+
+Eraser (`user-eraser` MCP): `create_diagram` refused — **plan AI credit limit** (private-file retry also blocked). No new Eraser URL; handcrafted SVG only.
+
+New assets (1280×640, palette `#1f4e79` `#c47b2b`, both author names, truthful copy): `docs/img/banner_tech_temple.svg`, `docs/img/social_preview_tech_temple.svg`. Existing `docs/img/banner.svg` and `docs/img/social_preview.svg` kept. Style guide: `docs/img/README.md`. README.md / README.fr.md: default minimal hero + optional tech-temple link below.
+
+`submission.csv` sha256: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`. Unchanged.
+
 ## Do not start
 
 Stage 6 waits. Do not build RAG or `playbook_search`. Do not add a CI badge without a verified GitHub run.

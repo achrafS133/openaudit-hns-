@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="OpenAudit Drift Radar tech temple banner">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f2d47"/>
+      <stop offset="45%" stop-color="#1f4e79"/>
+      <stop offset="100%" stop-color="#163a5c"/>
+    </linearGradient>
+    <linearGradient id="amberGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c47b2b"/>
+      <stop offset="100%" stop-color="#e39a4d"/>
+    </linearGradient>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffe4c4" stop-opacity="0.95"/>
+      <stop offset="35%" stop-color="#e8b88a" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#c47b2b" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="stone" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#1a4060"/>
+      <path d="M0 6h12M6 0v12" stroke="#244a6a" stroke-width="0.5" opacity="0.35"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#sky)"/>
+  <rect x="0" y="0" width="1280" height="6" fill="url(#amberGlow)"/>
+  <rect x="0" y="520" width="1280" height="120" fill="#142f4a" opacity="0.85"/>
+  <rect x="0" y="518" width="1280" height="3" fill="#c47b2b" opacity="0.55"/>
+
+  <!-- Temple floor -->
+  <ellipse cx="640" cy="535" rx="520" ry="42" fill="#0a2238" opacity="0.6"/>
+  <ellipse cx="640" cy="532" rx="380" ry="18" fill="none" stroke="#c47b2b" stroke-width="1" opacity="0.35"/>
+
+  <!-- Side columns -->
+  <g opacity="0.92">
+    <g transform="translate(48, 72)">
+      <rect x="0" y="0" width="56" height="448" fill="url(#stone)" stroke="#c47b2b" stroke-width="1.5" opacity="0.9"/>
+      <rect x="-8" y="-14" width="72" height="18" rx="2" fill="#1f4e79" stroke="#c47b2b" stroke-width="1"/>
+      <path d="M-4 4 L28 -28 L60 4 Z" fill="#244a6a" stroke="#c47b2b" stroke-width="1"/>
+      <line x1="28" y1="20" x2="28" y2="420" stroke="#c47b2b" stroke-width="0.5" opacity="0.4"/>
+    </g>
+    <g transform="translate(1176, 72)">
+      <rect x="0" y="0" width="56" height="448" fill="url(#stone)" stroke="#c47b2b" stroke-width="1.5" opacity="0.9"/>
+      <rect x="-8" y="-14" width="72" height="18" rx="2" fill="#1f4e79" stroke="#c47b2b" stroke-width="1"/>
+      <path d="M-4 4 L28 -28 L60 4 Z" fill="#244a6a" stroke="#c47b2b" stroke-width="1"/>
+    </g>
+  </g>
+
+  <!-- Central arch -->
+  <path d="M 320 480 L 320 180 Q 320 70 640 70 Q 960 70 960 180 L 960 480" fill="none" stroke="#c47b2b" stroke-width="3" opacity="0.55"/>
+  <path d="M 340 478 L 340 195 Q 340 100 640 100 Q 940 100 940 195 L 940 478" fill="none" stroke="#e8b88a" stroke-width="1" opacity="0.25"/>
+
+  <!-- Data pillars -->
+  <g transform="translate(200, 200)">
+    <rect x="0" y="0" width="72" height="300" rx="4" fill="#1a4060" stroke="#c47b2b" stroke-width="1.5"/>
+    <text x="36" y="48" text-anchor="middle" fill="#e8b88a" font-family="Consolas, monospace" font-size="11" font-weight="600">train</text>
+    <text x="36" y="68" text-anchor="middle" fill="#d0e0f0" font-family="Consolas, monospace" font-size="11">.csv</text>
+    <line x1="12" y1="90" x2="60" y2="90" stroke="#c47b2b" opacity="0.5"/>
+    <text x="36" y="280" text-anchor="middle" fill="#8898a8" font-size="10" font-family="Segoe UI, sans-serif">pillar</text>
+  </g>
+  <g transform="translate(1008, 200)">
+    <rect x="0" y="0" width="72" height="300" rx="4" fill="#1a4060" stroke="#c47b2b" stroke-width="1.5"/>
+    <text x="36" y="48" text-anchor="middle" fill="#e8b88a" font-family="Consolas, monospace" font-size="11" font-weight="600">eval</text>
+    <text x="36" y="68" text-anchor="middle" fill="#d0e0f0" font-family="Consolas, monospace" font-size="11">.csv</text>
+    <line x1="12" y1="90" x2="60" y2="90" stroke="#c47b2b" opacity="0.5"/>
+    <text x="36" y="280" text-anchor="middle" fill="#8898a8" font-size="10" font-family="Segoe UI, sans-serif">pillar</text>
+  </g>
+
+  <!-- Agent Master: hood + glowing routing core -->
+  <g transform="translate(640, 248)" filter="url(#softGlow)">
+    <circle cx="0" cy="0" r="88" fill="url(#coreGlow)"/>
+    <circle cx="0" cy="0" r="42" fill="#1f4e79" stroke="#c47b2b" stroke-width="2"/>
+    <circle cx="0" cy="0" r="22" fill="#ffe8d0" opacity="0.9"/>
+    <circle cx="0" cy="0" r="8" fill="#c47b2b"/>
+    <!-- hood silhouette -->
+    <path d="M -52 8 Q 0 -72 52 8 L 44 48 Q 0 28 -44 48 Z" fill="#0f2d47" stroke="#c47b2b" stroke-width="1.5" opacity="0.85"/>
+    <text x="0" y="78" text-anchor="middle" fill="#e8b88a" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600" letter-spacing="0.08em">AGENT MASTER</text>
+    <text x="0" y="96" text-anchor="middle" fill="#a8c0d8" font-family="Segoe UI, sans-serif" font-size="11">routes · never computes</text>
+  </g>
+
+  <!-- Orbiting tool-glyphs -->
+  <g transform="translate(640, 248)">
+  <circle cx="0" cy="-118" r="28" fill="#ffffff" opacity="0.1" stroke="#3776AB" stroke-width="1.5"/>
+  <text x="0" y="-114" text-anchor="middle" fill="#7eb8e8" font-family="Consolas, monospace" font-size="14" font-weight="700">Py</text>
+  <circle cx="102" cy="-68" r="28" fill="#ffffff" opacity="0.1" stroke="#FF4B4B" stroke-width="1.5"/>
+  <text x="102" y="-64" text-anchor="middle" fill="#ffb0b0" font-family="Segoe UI, sans-serif" font-size="11" font-weight="600">St</text>
+  <circle cx="102" cy="68" r="28" fill="#ffffff" opacity="0.1" stroke="#888" stroke-width="1.5"/>
+  <text x="102" y="73" text-anchor="middle" fill="#d0d0d0" font-family="Segoe UI, sans-serif" font-size="11" font-weight="600">Ol</text>
+  <circle cx="0" cy="118" r="28" fill="#ffffff" fill-opacity="0.1" stroke="#76B900" stroke-width="1.5"/>
+  <text x="0" y="123" text-anchor="middle" fill="#a8d878" font-family="Consolas, monospace" font-size="10">NIM</text>
+  <circle cx="-102" cy="68" r="28" fill="#ffffff" opacity="0.1" stroke="#c47b2b" stroke-width="1.5"/>
+  <text x="-102" y="72" text-anchor="middle" fill="#e8b88a" font-size="10" font-family="Segoe UI, sans-serif">tools</text>
+  <circle cx="-102" cy="-68" r="28" fill="#ffffff" opacity="0.1" stroke="#c47b2b" stroke-width="1.5"/>
+  <text x="-102" y="-63" text-anchor="middle" fill="#e8b88a" font-size="9" font-family="Consolas, monospace">rank</text>
+  <line x1="0" y1="-90" x2="0" y2="-46" stroke="#c47b2b" stroke-width="1" opacity="0.5"/>
+  <line x1="78" y1="-52" x2="48" y2="-28" stroke="#c47b2b" stroke-width="1" opacity="0.5"/>
+  <line x1="78" y1="52" x2="48" y2="28" stroke="#c47b2b" stroke-width="1" opacity="0.5"/>
+  <line x1="-78" y1="52" x2="-48" y2="28" stroke="#c47b2b" stroke-width="1" opacity="0.5"/>
+  <line x1="-78" y1="-52" x2="-48" y2="-28" stroke="#c47b2b" stroke-width="1" opacity="0.5"/>
+  </g>
+
+  <!-- HITL altar -->
+  <g transform="translate(640, 468)">
+    <rect x="-72" y="-22" width="144" height="36" rx="6" fill="#c47b2b" opacity="0.25" stroke="#c47b2b" stroke-width="1.5"/>
+    <rect x="-60" y="-14" width="120" height="20" rx="4" fill="#1a4060" stroke="#e8b88a" stroke-width="1"/>
+    <text x="0" y="2" text-anchor="middle" fill="#fff" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">HITL · human altar</text>
+    <text x="0" y="28" text-anchor="middle" fill="#a8c0d8" font-size="10" font-family="Segoe UI, sans-serif">Auditor confirms / dismisses</text>
+  </g>
+
+  <!-- Left title block -->
+  <rect x="118" y="108" width="5" height="248" fill="#c47b2b" opacity="0.9"/>
+  <text x="138" y="168" fill="#ffffff" font-family="Segoe UI, system-ui, sans-serif" font-size="46" font-weight="700">OpenAudit</text>
+  <text x="138" y="212" fill="#e8b88a" font-family="Segoe UI, system-ui, sans-serif" font-size="32" font-weight="600">· Drift Radar</text>
+  <text x="138" y="258" fill="#c8d8e8" font-family="Segoe UI, system-ui, sans-serif" font-size="15">Calibrated scoring · Rank-based audit</text>
+  <text x="138" y="282" fill="#c8d8e8" font-family="Segoe UI, system-ui, sans-serif" font-size="15">Explainable agent · Human-in-the-loop</text>
+  <text x="138" y="318" fill="#a8c0d8" font-family="Segoe UI, system-ui, sans-serif" font-size="13">Dislog / DMD — Mission Control</text>
+  <text x="138" y="340" fill="#a8c0d8" font-family="Segoe UI, system-ui, sans-serif" font-size="13">Detecting energy drifts</text>
+
+  <!-- Pipeline sanctum (right) -->
+  <g transform="translate(900, 108)">
+    <rect x="0" y="0" width="268" height="268" rx="10" fill="#ffffff" opacity="0.07" stroke="#c47b2b" stroke-width="2"/>
+    <text x="16" y="36" fill="#e8b88a" font-family="Segoe UI, sans-serif" font-size="12" letter-spacing="0.06em" font-weight="600">PIPELINE SANCTUM</text>
+    <text x="16" y="68" fill="#ffffff" font-family="Consolas, monospace" font-size="14" font-weight="600">Batch pipeline</text>
+    <text x="16" y="98" fill="#d0e0f0" font-family="Consolas, monospace" font-size="13">train.csv → CV → score</text>
+    <text x="16" y="122" fill="#d0e0f0" font-family="Consolas, monospace" font-size="13">→ submission.csv</text>
+    <text x="16" y="158" fill="#e8b88a" font-family="Consolas, monospace" font-size="13">app :8501 · agent :8502</text>
+    <text x="16" y="188" fill="#d0e0f0" font-family="Consolas, monospace" font-size="12">LLM routes · Python computes</text>
+    <circle cx="228" cy="228" r="26" fill="#c47b2b" opacity="0.9"/>
+    <text x="228" y="234" text-anchor="middle" fill="#fff" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700">HITL</text>
+  </g>
+
+  <text x="110" y="598" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="18" font-weight="500">ER-RAHOUTI Achraf</text>
+  <text x="318" y="598" fill="#c8d8e8" font-family="Segoe UI, sans-serif" font-size="18">·</text>
+  <text x="336" y="598" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="18" font-weight="500">SOUBAI Zakaria</text>
+  <text x="700" y="598" fill="#8898a8" font-family="Segoe UI, sans-serif" font-size="14">Palette #1f4e79 #c47b2b · Synthetic data · Simulated target</text>
+</svg>
