@@ -1,57 +1,52 @@
-# Agent d'audit énergétique
+# OpenAudit agent
 
-Assistant local pour le sujet Dislog / DMD « Détecter les dérives énergétiques ». Python calcule les chiffres à partir de `submission.csv`. Le modèle local (Ollama, `llama3.2`) choisit un outil et reformule le résultat. Il ne classe pas et n'invente pas de nombre.
+The language model routes and phrases. Python computes every number from `submission.csv`. The score does not stop a line. The shift files are synthetic and the target is simulated.
 
-Les fichiers sont synthétiques. Le score ne déclenche aucun arrêt : le responsable d'audit décide.
+English project page: [README.md](README.md#agent). French equivalent: [README.fr.md](README.fr.md#agent). Diagrams: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Provider chain source: [docs/diagrams/provider-chain.mmd](docs/diagrams/provider-chain.mmd). Sequence source: [docs/diagrams/agent-sequence.mmd](docs/diagrams/agent-sequence.mmd).
 
-## Lancer
+## Run
 
-Ollama est optionnel. Sans lui, l'agent répond avec des modèles de phrase et affiche `[mode règles: Ollama indisponible]`.
+Ollama is optional. Without it, the agent answers with template sentences and shows `[mode règles: Ollama indisponible]` plus `[provider: rules]`.
 
-```bash
-ollama serve
-ollama pull llama3.2
-python -m agent.explain
-python -m agent.cli
-streamlit run agent/dashboard.py
+Windows, ports pinned in the Makefile:
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run agent/dashboard.py --server.port 8502 --server.headless true
+.\.venv\Scripts\python.exe -m agent.cli
+.\.venv\Scripts\python.exe -m agent.explain
 ```
 
-`OLLAMA_MODEL` et `OLLAMA_HOST` changent le modèle et l'adresse (défauts : `llama3.2`, `http://localhost:11434`). `OLLAMA_TIMEOUT` est en secondes (défaut : 60).
+`python -m agent.cli` waits for a line. An empty line or `quit` stops it. Stage 4 did not run it.
 
-## Fournisseurs
+`python -m agent.explain` rewrites `agent/logistic_params.json` from the training CSV. Stage 4 did not run it, so that file was not rewritten.
 
-Le fournisseur par défaut est Ollama, sur la machine. `LLM_PROVIDER` vaut `ollama`, `nvidia` ou `none`. Si la variable est absente, le choix est `ollama`.
+Linux and macOS were not run on this machine. Use `.venv/bin/python` and the same `--server.port 8502`. That path is **not verified** here. The Makefile points `PY` at `.venv/Scripts/python`.
 
-`none` est le mode règles : les phrases modèles, sans appel de modèle. La classe correspondante est `NullProvider`.
+## Tools
 
-NVIDIA est optionnel. Le client envoie `POST {NVIDIA_BASE_URL}/chat/completions` avec `requests`. Le paquet `openai` n'est pas utilisé. La clé est `NVIDIA_API_KEY`. Les identifiants de modèle viennent de `NVIDIA_ROUTER_MODEL` et de `NVIDIA_PHRASE_MODEL`. S'il n'y a pas de modèle de phrase, le routeur est réutilisé. Si le modèle demandé n'est pas défini, l'appel échoue avec un message clair. Aucun identifiant de modèle n'est écrit dans le code. La base par défaut est `https://integrate.api.nvidia.com/v1`.
+`top_k`, `explain_row`, `segment_summary`, `compare_segments`, `compare_days`, `daily_audit_plan`, `audit_dashboard`, `audit_devis_pdf`.
 
-Le routage et la phrase partent à température 0, sans flux. Les consignes sont réunies dans un seul message système. Un HTTP 429 est rejoué avec un délai exponentiel et une gigue (`NVIDIA_MAX_RETRIES`, défaut 3). `NVIDIA_TIMEOUT` est en secondes (défaut 60).
+Scores and ranks shown to the user are the values in `submission.csv`. Contributions use the frozen coefficients. A number that is not in the tool JSON is dropped and the template sentence is kept.
 
-Repli : NVIDIA, puis Ollama, puis le mode règles. La réponse nomme le fournisseur qui a réellement répondu, par exemple `[provider: ollama]` ou `[mode règles: Ollama indisponible]` avec `[provider: rules]`. Les outils Python ne changent pas. Le modèle ne calcule pas les chiffres.
+`audit_dashboard` writes an HTML note under `reports/`. `audit_devis_pdf` writes a PDF. On a devis, a user audit flag wins (`audit_source` = `demande`). Otherwise the stored prediction is the flag (`audit_source` = `submission`).
 
-### Vie privée
+## Providers
 
-Vers NVIDIA ne partent que la question, la consigne système et le JSON de l'outil (agrégats, top-K, explication). Pas le CSV brut. Pas le tableau complet.
+| `LLM_PROVIDER` | Chain |
+| --- | --- |
+| unset or `ollama` | `OllamaProvider`, then `NullProvider` |
+| `nvidia` | `NvidiaProvider`, then `OllamaProvider`, then `NullProvider` |
+| `none` | `NullProvider` only |
 
-### Limites
+Default when the variable is unset: Ollama. `none` is rules mode: template sentences, no model call.
 
-Les limites de débit dépendent du compte et du modèle. Elles ne sont pas fixées dans ce dépôt.
+NVIDIA is optional. The client sends `POST {NVIDIA_BASE_URL}/chat/completions` with `requests`. The `openai` package is not used. Routing and phrasing use temperature 0, one system message, and `stream` false. A missing key or a missing `NVIDIA_ROUTER_MODEL` fails with a message that names the variable and does not call the network. If `NVIDIA_PHRASE_MODEL` is empty, the router model is reused. No model id is hardcoded.
 
-```mermaid
-flowchart TD
-    question[Question] --> selected{LLM_PROVIDER}
-    selected -->|nvidia| nvidia[NvidiaProvider]
-    selected -->|ollama or unset| ollama[OllamaProvider]
-    selected -->|none| rules[NullProvider rules mode]
-    nvidia -->|failure or missing key| ollama
-    ollama -->|failure| rules
-    nvidia --> tool[Python tool]
-    ollama --> tool
-    rules --> tool
-    tool --> phrase[Phrase from the tool JSON]
-    phrase --> guard[Drop ungrounded numbers]
-```
+HTTP 429 is retried with exponential backoff and jitter (`NVIDIA_MAX_RETRIES`, default 3). `NVIDIA_TIMEOUT` is in seconds (default 60).
+
+### Privacy
+
+Only the question, the system instruction, and the tool JSON are sent to NVIDIA. A payload that contains the raw CSV header is refused. Full frames are not sent. Rate limits depend on the account and the model. They are not fixed in this repository.
 
 ### Variables
 
@@ -68,29 +63,30 @@ flowchart TD
 | `OLLAMA_HOST` | Default `http://localhost:11434` |
 | `OLLAMA_TIMEOUT` | Seconds. Default 60. |
 
-Copy `.env.example` to `.env`. `.env` stays out of git. `scripts/list_nvidia_models.py` prints model ids from `GET /v1/models` and does not print the key.
+Copy `.env.example` to `.env`. `.env` stays out of git. `scripts/list_nvidia_models.py` prints model ids from `GET /v1/models` and does not print the key. Stage 4 did not run that script.
 
-```bash
-python -m agent.eval_agent --provider ollama --provider nvidia --report reports/agent_eval_providers.md
+## Recorded comparison
+
+`reports/agent_eval_providers.md`. Same 10 questions. Fallback off. A figure that was not measured is `not run`.
+
+| Provider | Model | Grounded answers | Routing | Median latency (s) | HTTP 429 |
+| --- | --- | --- | --- | --- | --- |
+| none | rules | 10/10 = 100.0% | 10/10 = 100.0% | 0.003794 | 0 |
+| ollama | llama3.2 | not run | not run | not run | not run |
+| nvidia | router `nvidia/nemotron-3.5-bolt-e4b`; phrase `nvidia/nemotron-3.5-lightning-30b-a3b` | 10/10 = 100.0% | 10/10 = 100.0% | 18.382405 | 0 |
+
+That NVIDIA run set `NVIDIA_TIMEOUT` to 120 seconds. The code default is 60. Ollama was not accepting connections at `localhost:11434`. No HTTP 429 occurred. Stage 4 did not repeat the live call.
+
+```powershell
+.\.venv\Scripts\python.exe -m agent.eval_agent --provider none --report reports/agent_eval_providers.md
 ```
 
-Fallback is off during that comparison, so each row is one provider. A provider that was not called is `not run`.
+Adding `--provider ollama` or `--provider nvidia` calls that provider. Pytest does not.
 
-## Providers (English)
+## Check
 
-The default provider is local Ollama. Set `LLM_PROVIDER` to `ollama`, `nvidia`, or `none`. Unset means `ollama`. `none` is rules mode (`NullProvider`): template sentences, no model call.
-
-NVIDIA is optional. It uses `requests` against the OpenAI-compatible chat completions endpoint. Routing and phrasing use temperature 0, one system message, and no streaming. On failure or a missing key the chain is NVIDIA, then Ollama, then rules mode. The answer states which provider actually answered.
-
-Only the question, the system instruction, and the tool JSON are sent to NVIDIA. Raw CSV text and full dataframes are not. Rate limits depend on the account and the model. Model ids come from the environment, not from the source.
-
-La note HTML est écrite dans `reports/` par l'outil `audit_dashboard`, ou par le bouton du tableau de bord.
-
-## Vérifier
-
-```bash
-pytest -q
-python -m agent.eval_agent
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
 ```
 
-`pytest` ne contacte pas Ollama. Le script d'évaluation pose 10 questions et affiche le taux de réponses ancrées et le taux de bon routage.
+Stage 4: 68 passed, 0 failed, Python 3.11.9. The tests mock HTTP.

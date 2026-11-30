@@ -62,6 +62,6 @@ Missing official files raise an error and no rows are generated. An evaluation f
 
 Agent outputs already present: `reports/audit_dashboard_2026-11-05.html`, `reports/audit_dashboard_all.html`, `reports/devis_all.html`, `reports/devis_audit_all.pdf`.
 
-## Not part of either stack yet
+## Stage 4
 
-No `README.fr.md`, license, citation file, CI, or NVIDIA provider.
+`README.fr.md`, `LICENSE` (MIT), `CITATION.cff`, and `CONTRIBUTING.md` are added on `docs/readme-revamp`. The NVIDIA provider is in `agent/providers.py`. CI is still stage 5 and is not in the repository. The machine-local path was removed from `README.md`.
