@@ -8,7 +8,13 @@ import re
 
 from agent.data import top_sample_id
 from agent.fallback import fallback_answer
-from agent.llm import OllamaUnavailable, chat
+from agent.providers import (
+    NullProvider,
+    ProviderUnavailable,
+    RETRY_USER,
+    build_providers,
+    load_env_file,
+)
 from agent.tools import TOOL_NAMES, execute
 
 logger = logging.getLogger(__name__)
@@ -18,6 +24,7 @@ DISCLAIMER = (
     "Décision finale : responsable d'audit."
 )
 RULES_PREFIX = "[mode règles: Ollama indisponible]"
+_NOTICE_RE = re.compile(r"\[(?:mode règles|provider): [^\]]*\]\s*")
 
 ROUTING_SYSTEM = """You route an industrial energy-audit question to one Python tool.
 Return ONLY JSON: {"tool": "<name>", "args": {<arguments>}}.
@@ -109,9 +116,40 @@ def _matches(token: str, tokens: set[str], values: list[float]) -> bool:
     return False
 
 
+def _public_error(exc: BaseException) -> str:
+    text = str(exc)
+    marker = "nv" + "api-"
+    if marker in text or "Bearer " in text or "Authorization" in text.lower():
+        return "provider unavailable"
+    return text
+
+
+def rules_notice(failures: list[str]) -> str:
+    """Existing rules prefix, plus the providers that failed."""
+    if failures == ["Ollama indisponible"]:
+        return RULES_PREFIX
+    if not failures:
+        return "[mode règles: provider rules]"
+    return "[mode règles: " + "; ".join(failures) + "]"
+
+
+def _rules_text(failures: list[str], template: str) -> str:
+    return f"{rules_notice(failures)}\n[provider: rules]\n{template}\n{DISCLAIMER}"
+
+
+def _provider_notice(name: str, failures: list[str]) -> str:
+    if failures:
+        return f"[provider: {name}; {'; '.join(failures)}]"
+    return f"[provider: {name}]"
+
+
+def _rate_limits(chain: list) -> int:
+    return sum(int(getattr(item, "http_429_count", 0)) for item in chain)
+
+
 def ungrounded_numbers(answer: str, payload: object) -> list[str]:
     """Numbers in the answer that are not in the tool result, allowing 2-decimal rounding."""
-    body = answer.replace(DISCLAIMER, "").replace(RULES_PREFIX, "")
+    body = _NOTICE_RE.sub("", answer.replace(DISCLAIMER, ""))
     tokens, values = _collect_numbers(payload)
     missing = []
     for token in _NUMBER_RE.findall(body):
@@ -283,29 +321,32 @@ def sanitize_route(question: str, route: dict, default_sample_id: str) -> dict:
     return {"tool": tool, "args": _normalize_args(tool, args)}
 
 
-def route_question(question: str, history: list[dict], default_sample_id: str) -> tuple[dict, str]:
-    """Ask the local model twice, then use the keyword router. Returns (route, mode)."""
+def route_question(question: str, history: list[dict], default_sample_id: str, provider) -> tuple[dict, str]:
+    """Ask the provider twice at temperature 0, then use the keyword router. Returns (route, mode)."""
     messages: list[dict[str, str]] = [{"role": "system", "content": ROUTING_SYSTEM}]
     for turn in history[-3:]:
         messages.append({"role": "user", "content": turn["question"]})
         messages.append({"role": "assistant", "content": turn["answer"]})
     messages.append({"role": "user", "content": question})
     for _ in range(2):
-        content = chat(messages, temperature=0)
+        content = provider.route(messages)
         parsed = parse_tool_call(content)
         if parsed:
             return parsed, "llm"
         messages.append({"role": "assistant", "content": content})
-        messages.append(
-            {
-                "role": "user",
-                "content": 'Invalid JSON. Return only {"tool": "<name>", "args": {...}}.',
-            }
-        )
+        messages.append({"role": "user", "content": RETRY_USER})
     return route_by_keywords(question, default_sample_id), "llm"
 
 
-def _finish(question: str, route: dict, result: dict, text: str, mode: str) -> dict:
+def _finish(
+    question: str,
+    route: dict,
+    result: dict,
+    text: str,
+    mode: str,
+    provider: str,
+    http_429_count: int,
+) -> dict:
     grounded = numbers_are_grounded(text, result)
     return {
         "question": question,
@@ -315,46 +356,134 @@ def _finish(question: str, route: dict, result: dict, text: str, mode: str) -> d
         "answer": text,
         "grounded": grounded,
         "mode": mode,
+        "provider": provider,
+        "http_429_count": http_429_count,
     }
 
 
-def answer(question: str, history: list[dict] | None = None, data=None, params: dict | None = None) -> dict:
-    """Full loop: route, execute, phrase, then reject ungrounded numbers."""
+def _error_result(
+    question: str,
+    provider_name: str,
+    chain: list,
+    error: str,
+    route: dict | None = None,
+    tool_result: dict | None = None,
+) -> dict:
+    return {
+        "question": question,
+        "tool": "" if route is None else route["tool"],
+        "args": {} if route is None else route["args"],
+        "tool_result": {} if tool_result is None else tool_result,
+        "answer": "",
+        "grounded": False,
+        "mode": "error",
+        "provider": provider_name,
+        "http_429_count": _rate_limits(chain),
+        "error": error or "provider unavailable",
+    }
+
+
+def _phrase_messages(question: str, tool: str, result: dict) -> list[dict[str, str]]:
+    """Question, system instruction, and the tool JSON. Not the raw frame."""
+    shown = result
+    rows = result.get("rows") if isinstance(result, dict) else None
+    if tool == "audit_devis_pdf" and isinstance(rows, list) and len(rows) > 8:
+        shown = {key: value for key, value in result.items() if key != "rows"}
+        shown["rows_preview"] = rows[:5]
+    return [
+        {"role": "system", "content": ANSWER_SYSTEM},
+        {
+            "role": "user",
+            "content": "Question:\n" + question + "\n\nTool result JSON:\n" + json.dumps(shown, ensure_ascii=False),
+        },
+    ]
+
+
+def answer(
+    question: str,
+    history: list[dict] | None = None,
+    data=None,
+    params: dict | None = None,
+    *,
+    provider: str | None = None,
+    fallback: bool = True,
+) -> dict:
+    """Route, execute, phrase, then reject ungrounded numbers.
+
+    NVIDIA falls back to Ollama, then to rules mode. The notice names the provider
+    that actually answered.
+    """
+    load_env_file()
     history = list(history or [])
     default_id = top_sample_id(data)
-    mode = "llm"
-    try:
-        route, mode = route_question(question, history, default_id)
-    except OllamaUnavailable:
-        route = route_by_keywords(question, default_id)
-        mode = "rules"
+    chain = build_providers(provider)
+    if not fallback:
+        chain = chain[:1]
+    failures: list[str] = []
+    last_error = ""
+    used = None
+    route = None
+    mode = "rules"
+    for candidate in chain:
+        if isinstance(candidate, NullProvider):
+            route = route_by_keywords(question, default_id)
+            mode = "rules"
+            used = candidate
+            break
+        try:
+            route, mode = route_question(question, history, default_id, candidate)
+            used = candidate
+            break
+        except ProviderUnavailable as exc:
+            last_error = _public_error(exc)
+            failures.append(candidate.failure_label)
+    if route is None or used is None:
+        return _error_result(question, chain[0].name, chain, last_error)
     route = sanitize_route(question, route, default_id)
     result = execute(route["tool"], route["args"], data=data, params=params)
     template = fallback_answer(question, route["tool"], result)
-    if mode == "rules":
-        text = f"{RULES_PREFIX}\n{template}\n{DISCLAIMER}"
-        return _finish(question, route, result, text, "rules")
-    try:
-        shown = result
-        rows = result.get("rows") if isinstance(result, dict) else None
-        if route["tool"] == "audit_devis_pdf" and isinstance(rows, list) and len(rows) > 8:
-            shown = {key: value for key, value in result.items() if key != "rows"}
-            shown["rows_preview"] = rows[:5]
-        messages = [
-            {"role": "system", "content": ANSWER_SYSTEM},
-            {
-                "role": "user",
-                "content": "Question:\n"
-                + question
-                + "\n\nTool result JSON:\n"
-                + json.dumps(shown, ensure_ascii=False),
-            },
-        ]
-        phrased = chat(messages, temperature=0).strip()
-    except OllamaUnavailable:
-        text = f"{RULES_PREFIX}\n{template}\n{DISCLAIMER}"
-        return _finish(question, route, result, text, "rules")
+    limits = _rate_limits(chain)
+    if isinstance(used, NullProvider) or mode == "rules" and isinstance(used, NullProvider):
+        return _finish(question, route, result, _rules_text(failures, template), "rules", "rules", limits)
+    messages = _phrase_messages(question, route["tool"], result)
+    phrased = None
+    phrase_name = used.name
+    for candidate in chain[chain.index(used) :]:
+        if isinstance(candidate, NullProvider):
+            phrased = None
+            break
+        try:
+            phrased = candidate.phrase(messages).strip()
+            phrase_name = candidate.name
+            break
+        except ProviderUnavailable as exc:
+            last_error = _public_error(exc)
+            if candidate.failure_label not in failures:
+                failures.append(candidate.failure_label)
+            phrased = None
+    limits = _rate_limits(chain)
+    if phrased is None:
+        if not fallback:
+            return _error_result(question, chain[0].name, chain, last_error, route, result)
+        return _finish(question, route, result, _rules_text(failures, template), "rules", "rules", limits)
     if numbers_are_grounded(phrased, result):
-        return _finish(question, route, result, f"{phrased}\n{DISCLAIMER}", "llm")
+        notice = _provider_notice(phrase_name, failures)
+        return _finish(
+            question,
+            route,
+            result,
+            f"{notice}\n{phrased}\n{DISCLAIMER}",
+            "llm",
+            phrase_name,
+            limits,
+        )
     logger.warning("Ungrounded number in the model answer. Using the template.")
-    return _finish(question, route, result, f"{template}\n{DISCLAIMER}", "rules")
+    return _finish(
+        question,
+        route,
+        result,
+        f"[provider: rules]\n{template}\n{DISCLAIMER}",
+        "rules",
+        "rules",
+        limits,
+    )

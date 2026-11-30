@@ -207,10 +207,12 @@ def test_agent_falls_back_when_ollama_is_down(monkeypatch: pytest.MonkeyPatch, f
     def boom(*args, **kwargs):
         raise OllamaUnavailable("down")
 
-    monkeypatch.setattr("agent.agent.chat", boom)
+    monkeypatch.setattr("agent.llm.chat", boom)
     result = answer("Pourquoi energy-loss-1805 est à risque ?", data=frame, params=PARAMS)
     assert result["tool"] == "explain_row"
     assert "[mode règles: Ollama indisponible]" in result["answer"]
+    assert "[provider: rules]" in result["answer"]
+    assert result["provider"] == "rules"
     assert result["grounded"] is True
 
 
@@ -223,7 +225,7 @@ def test_agent_discards_ungrounded_llm_answer(monkeypatch: pytest.MonkeyPatch, f
             return '{"tool": "segment_summary", "args": {"segment": "ligne_A"}}'
         return "The mean score is 9.99."
 
-    monkeypatch.setattr("agent.agent.chat", scripted)
+    monkeypatch.setattr("agent.llm.chat", scripted)
     with caplog.at_level("WARNING"):
         result = answer("What is the mean score of ligne_A?", data=frame, params=PARAMS)
     assert "9.99" not in result["answer"]
