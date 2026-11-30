@@ -1,177 +1,74 @@
 {
-  "stage": 3,
-  "source": "Stage 0 numbers were copied from files. Stage 1 refit src.model and checked it against submission.csv and cv_metrics.csv. The hist_gradient_boosting gap is the export minus the file, at 4 decimals.",
+  "stage": 4,
+  "generated": "2026-11-30",
+  "branch": "docs/readme-revamp",
+  "created_from": "8d57b6b",
+  "source": "Regenerated from the files on disk: the two official CSVs, submission.csv, cv_metrics.csv, reports/cv_metrics_flat.csv, reports/oof_predictions.csv, the Makefile, requirements.txt, and a pytest run. Narrative fields cite the notebook, src/model.py, or agent/providers.py.",
   "problem": {
     "challenge": "Dislog / DMD, Mission Control, detecting energy drifts",
     "statement": "A process owner cannot audit every shift. The retained model estimates a simulated target (yes = overconsumption on the next shift) and ranks shifts from highest score to lowest. A human decides. The score does not stop a line.",
-    "data_nature": "Both CSVs are synthetic. The target is simulated. Metrics do not measure a real plant.",
+    "statement_source": "solution.ipynb opening markdown",
+    "data_nature": "The notebook calls the data fictive and the target simulated. Metrics do not measure a real plant.",
     "deliverable": "submission.csv with sample_id, score, rank, prediction"
   },
-  "authors": {
-    "source": "User-provided master prompt. Names are not yet written in README.md or README_agent.md (those files say only 'Binôme').",
-    "people": [
-      {
-        "name": "ER-RAHOUTI Achraf",
-        "role": "AI / Data Engineer",
-        "linkedin": "https://www.linkedin.com/in/achraf-errahouti/",
-        "github": "https://github.com/achrafS133",
-        "owns": "data pipeline, scoring model, LLM agent, Streamlit app, tests"
-      },
-      {
-        "name": "SOUBAI Zakaria",
-        "role": "Process Engineer | Industrial Engineering",
-        "linkedin": "https://www.linkedin.com/in/soubai-zakaria/",
-        "owns": "process/domain framing, definition of energy drifts and audit priorities, operational use cases, validation of audit logic and the human-in-the-loop workflow"
-      }
-    ]
-  },
-  "git": {
-    "remote": "https://github.com/achrafS133/openaudit-hns-.git",
-    "branch": "feat/nvidia-provider",
-    "tracks": "no upstream; not pushed; created from 49791c7, the tip of feat/insights",
-    "commits": [
-      {
-        "hash": "748b9d7",
-        "date": "2026-11-28",
-        "subject": "feat: Mission 04 energy-loss solution and OpenAudit agent"
-      },
-      {
-        "hash": "c351f8b",
-        "date": "2026-11-30",
-        "subject": "docs: add stage 0 audit facts, inventory and progress"
-      },
-      {
-        "hash": "6b9df49",
-        "subject": "fix: refuse missing files and an evaluation target"
-      },
-      {
-        "hash": "e2d3e80",
-        "subject": "feat: add the notebook calibrated logistic model"
-      },
-      {
-        "hash": "1a1cff7",
-        "subject": "refactor: score the app, CLI, and agent from src.model"
-      },
-      {
-        "hash": "9a8d82e",
-        "subject": "feat: export flat cross-validation metrics"
-      },
-      {
-        "hash": "b5ebf23",
-        "subject": "feat: check the submission contract"
-      },
-      {
-        "hash": "c8ad397",
-        "subject": "test: cover score equivalence and bad inputs"
-      },
-      {
-        "hash": "856422a",
-        "subject": "chore: pin the installed package versions"
-      },
-      {
-        "hash": "4323f05",
-        "date": "2026-11-30",
-        "subject": "docs: record stage 1 consistency results"
-      },
-      {
-        "hash": "af5030f",
-        "date": "2026-11-30",
-        "subject": "feat: add NDCG at the notebook rank cutoffs"
-      },
-      {
-        "hash": "1abfa9f",
-        "date": "2026-11-30",
-        "subject": "feat: measure audit capacity on pooled out-of-fold scores"
-      },
-      {
-        "hash": "a7e7dbe",
-        "date": "2026-11-30",
-        "subject": "feat: explain top shifts and the line share of audits"
-      },
-      {
-        "hash": "a636bc6",
-        "date": "2026-11-30",
-        "subject": "docs: draft process checks for the three signals"
-      },
-      {
-        "hash": "493b1fd",
-        "date": "2026-11-30",
-        "subject": "test: cover NDCG, capacity, contributions, and line share"
-      },
-      {
-        "hash": "49791c7",
-        "date": "2026-11-30",
-        "subject": "docs: record stage 2 insight metrics"
-      },
-      {
-        "hash": "fc33205",
-        "date": "2026-11-30",
-        "subject": "feat: add an optional NVIDIA chat provider"
-      },
-      {
-        "hash": "b41ef2d",
-        "date": "2026-11-30",
-        "subject": "feat: score the fixed questions for one provider"
-      },
-      {
-        "hash": "2d424c2",
-        "date": "2026-11-30",
-        "subject": "docs: describe the language provider chain"
-      }
-    ],
-    "uncommitted": []
-  },
+  "authors": [
+    {
+      "name": "ER-RAHOUTI Achraf",
+      "role": "AI / Data Engineer",
+      "linkedin": "https://www.linkedin.com/in/achraf-errahouti/",
+      "github": "https://github.com/achrafS133",
+      "owns": "data pipeline, scoring model, LLM agent, Streamlit app, tests"
+    },
+    {
+      "name": "SOUBAI Zakaria",
+      "role": "Process Engineer | Industrial Engineering",
+      "linkedin": "https://www.linkedin.com/in/soubai-zakaria/",
+      "owns": "process/domain framing, definition of energy drifts and audit priorities, operational use cases, validation of audit logic and the human-in-the-loop workflow"
+    }
+  ],
+  "closing_line": "Built by a data/AI engineer and a process engineer: where ML meets the shop floor.",
+  "repository": "https://github.com/achrafS133/openaudit-hns-",
+  "style_reference": "https://github.com/achrafS133/SECOND_BRAIN",
+  "hs_group_article": "https://www.challenge.ma/hs-group-anatomie-dune-machine-a-acquisitions-320559/",
+  "hs_group_article_figures": "not verified. No figure from that page is copied into this file.",
   "dataset": {
     "train": {
       "file": "data/energy_shifts_train.csv",
+      "sha256": "30f318e5902091bf4105651524f926c251f2f21d0e94a96009f309b820a536fe",
       "rows": 1800,
-      "columns": [
-        "sample_id",
-        "observation_date",
-        "segment",
-        "consumption_gap_pct",
-        "idle_time_pct",
-        "load_variability_pct",
-        "target",
-        "split"
-      ],
-      "target_definition": "yes = simulated overconsumption on the next shift; no = otherwise. Notebook text. Not a measured plant label.",
+      "columns": ["sample_id", "observation_date", "segment", "consumption_gap_pct", "idle_time_pct", "load_variability_pct", "target", "split"],
       "target_counts": {"yes": 811, "no": 989},
       "yes_share": 0.45055555555555554,
       "yes_share_one_decimal": "45.1%",
       "dates": {"min": "2026-09-01", "max": "2026-10-30", "n_days": 60},
-      "split_values": {"train": 1800},
       "segments": {"ligne_A": 609, "ligne_B": 598, "ligne_C": 593},
       "missing_cells": 0,
       "sample_id_unique": true
     },
     "evaluation": {
       "file": "data/energy_shifts_evaluation.csv",
+      "sha256": "0433370738a04fd1cdc74fbc699fed41e9f2d0bbe6eb09996fbab15b237c03a5",
       "rows": 600,
-      "columns": [
-        "sample_id",
-        "observation_date",
-        "segment",
-        "consumption_gap_pct",
-        "idle_time_pct",
-        "load_variability_pct",
-        "split"
-      ],
+      "columns": ["sample_id", "observation_date", "segment", "consumption_gap_pct", "idle_time_pct", "load_variability_pct", "split"],
       "has_target_column": false,
       "dates": {"min": "2026-10-31", "max": "2026-11-19", "n_days": 20},
-      "split_values": {"evaluation": 600},
       "segments": {"ligne_A": 204, "ligne_B": 206, "ligne_C": 190},
+      "missing_cells": 0,
       "sample_id_unique": true,
-      "id_overlap_with_train": 0,
-      "committed_at_HEAD": "energy-loss-1802 consumption_gap_pct is the numeric string 27.8",
-      "working_tree": "Matches HEAD. The accidental non-numeric cell is not present."
+      "id_overlap_with_train": 0
     }
+  },
+  "column_meanings_draft": {
+    "source": "docs/AUDIT_PLAYBOOK.md. Draft for SOUBAI Zakaria. Not model output.",
+    "consumption_gap_pct": "The shift's consumption compared with the reference for that line, as a percent.",
+    "idle_time_pct": "The share of the shift spent idle or in standby, as a percent.",
+    "load_variability_pct": "The variation of the load during the shift, as a percent.",
+    "target": "yes = simulated overconsumption on the next shift. Notebook text. The evaluation file has no target column."
   },
   "submission": {
     "file": "submission.csv",
     "sha256": "656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842",
     "bytes": 26849,
-    "git_status": "unmodified versus HEAD",
     "rows": 600,
     "columns": ["sample_id", "score", "rank", "prediction"],
     "sample_id_unique": true,
@@ -186,53 +83,39 @@
     "yes_iff_score_gte_0_5": true,
     "rank_is_1_through_600_in_file_order": true,
     "rank_matches_score_desc_then_sample_id_asc": true,
-    "threshold_rule": "prediction is yes if and only if score >= 0.5. Written in solution.ipynb. No threshold search."
+    "threshold_rule": "prediction is yes if and only if score >= 0.5. No threshold search. Notebook: pas de recherche de seuil."
   },
   "models": {
-    "compared_in_notebook": ["dummy", "logistique_calibree", "hist_gradient_boosting"],
+    "compared": ["dummy", "logistique_calibree", "hist_gradient_boosting"],
     "retained": "logistique_calibree",
-    "selection_rule": "Keep calibrated logistic if its mean PR-AUC is within 0.01 of the best model (PR_AUC_TOLERANCE = 0.01). Notebook output: retained logistique_calibree, gap to best 0.000.",
-    "cv": {
-      "scheme": "TimeSeriesSplit on calendar days, n_splits = 5. A day is not split across train and test. Each test window is strictly after its train window.",
-      "random_state": 42,
-      "calibration": "CalibratedClassifierCV, method sigmoid, cv 3, ensemble false, fit only inside each past window",
-      "evaluation_file_used_for_fit_or_metrics": false
-    },
-    "estimators": {
-      "dummy": "DummyClassifier strategy=prior, random_state=42, same preprocessor",
-      "logistique_calibree": "StandardScaler numeric + OneHotEncoder(handle_unknown=ignore) on segment, LogisticRegression(max_iter=1000, random_state=42), then sigmoid calibration with 3 inner folds",
-      "hist_gradient_boosting": "HistGradientBoostingClassifier max_depth=3, learning_rate=0.08, max_iter=150, l2_regularization=1.0, random_state=42"
-    },
-    "features_retained": [
-      "consumption_gap_pct",
-      "idle_time_pct",
-      "load_variability_pct",
-      "segment"
-    ],
+    "selection_rule": "Keep calibrated logistic if its mean PR-AUC is within 0.01 of the best model. Notebook constant PR_AUC_TOLERANCE = 0.01.",
+    "cv": "TimeSeriesSplit on calendar days, n_splits = 5. A day is not split across train and test.",
+    "random_state": 42,
+    "calibration": "CalibratedClassifierCV, method sigmoid, cv 3, ensemble false",
+    "threshold": 0.5,
+    "features": ["consumption_gap_pct", "idle_time_pct", "load_variability_pct", "segment"],
     "interaction": {
       "name": "gap_x_idle",
       "definition": "consumption_gap_pct * idle_time_pct",
       "keep_if": "mean PR-AUC gain >= 0.01 (INTERACTION_MIN_GAIN)",
       "displayed_gain_round_3": -0.0,
-      "decision": "dropped",
-      "notebook_text": "Feature écartée : le gain de PR-AUC est sous le seuil fixé, le modèle reste plus simple."
+      "unrounded_gain": "not verified. Only the notebook display rounded to 3 decimals is on record.",
+      "decision": "dropped"
     },
-    "deliberately_not_done_in_notebook": [
+    "deliberately_not_done": [
       "no SMOTE",
       "no class_weight",
       "no threshold search",
-      "evaluation file not used for model choice or metrics",
-      "interaction feature tested and dropped"
+      "evaluation file not used for fitting, tuning, or metrics",
+      "interaction feature tested and dropped",
+      "no automatic line shutdown"
     ],
-    "module": "src/model.py",
-    "score_definition": "predict_proba of yes, in [0, 1]. prediction is yes iff score >= 0.5.",
-    "load_versus_model": "Loaders in agent/data.py and app.py reject a non-numeric feature cell and name sample_id, column, value, and file. src.model still imputes NaN and ignores an unknown segment, so a frame that bypasses the loader returns a probability in [0, 1].",
-    "legacy_app_model": "src/pipeline.py is deprecated and is not imported by app.py or run_cli.py. It remains on disk. src/data_gen.py is not called by the app."
+    "evaluation_file_used_for_fit_or_metrics": false
   },
-  "cv_metrics": {
+  "cv_metrics_csv": {
     "file": "cv_metrics.csv",
-    "header": "two data rows: metric names repeated in pairs, then mean/std, then a 'model' label row",
-    "values_are": "mean and std across the 5 day-blocked folds, as stored. Not refit in stage 0.",
+    "sha256": "f6e1f9ca67d29f73a0fab89527ba1c89e975726220a723fae5ce307444bfd7f3",
+    "values_are": "mean and sample std across the 5 day-blocked folds, as stored in cv_metrics.csv",
     "models": {
       "dummy": {
         "roc_auc": {"mean": 0.5, "std": 0.0},
@@ -276,207 +159,82 @@
         "recall@20": {"mean": 0.3975, "std": 0.0171},
         "lift@20": {"mean": 1.9875, "std": 0.0855}
       }
+    },
+    "rank_cutoff": "precision@5, @10, and @20 use fractions 0.05, 0.10, and 0.20. k = max(1, round(n * fraction)). The name @10 means the top 10% of that fold, not 10 rows."
+  },
+  "ndcg": {
+    "file": "reports/cv_metrics_flat.csv",
+    "not_in_cv_metrics_csv": true,
+    "definition": "Per day-blocked fold, then mean and sample std. Gain is 2^rel - 1. Discount at 1-based rank i is log2(i + 1). IDCG is the ideal order of that fold. If IDCG is 0, NDCG is 0. k matches precision@K.",
+    "values": {
+      "dummy": {
+        "ndcg@5": {"mean": 0.5219152805786005, "std": 0.044733266369725244},
+        "ndcg@10": {"mean": 0.512433387868698, "std": 0.05406158585482954},
+        "ndcg@20": {"mean": 0.47978623227340655, "std": 0.03737050500568691}
+      },
+      "logistique_calibree": {
+        "ndcg@5": {"mean": 1.0, "std": 0.0},
+        "ndcg@10": {"mean": 0.98621704225553, "std": 0.02081795579896424},
+        "ndcg@20": {"mean": 0.9480917603384065, "std": 0.02002685568917855}
+      },
+      "hist_gradient_boosting": {
+        "ndcg@5": {"mean": 0.9897283015522713, "std": 0.022968215973500388},
+        "ndcg@10": {"mean": 0.9699638344204915, "std": 0.0316215576540653},
+        "ndcg@20": {"mean": 0.9240299869714483, "std": 0.02154789237417462}
+      }
+    }
+  },
+  "capacity": {
+    "module": "src/capacity.py",
+    "function": "metrics_for_audit_count",
+    "frame": "reports/oof_predictions.csv",
+    "oof_rows": 1500,
+    "oof_columns": ["fold", "sample_id", "segment", "score", "y"],
+    "train_rows_without_oof": 300,
+    "note": "1800 train rows and 1500 OOF rows. TimeSeriesSplit does not score the earliest training days. The evaluation file is not read.",
+    "audits_60": {
+      "label": "cross-validated on past OOF data",
+      "audits": 60,
+      "denominator": 1500,
+      "percent": 0.04,
+      "k": 60,
+      "precision": 1.0,
+      "recall": 0.08823529411764706,
+      "lift": 2.2058823529411766,
+      "baseline_precision": 0.4533333333333333,
+      "baseline_recall": 0.04,
+      "baseline_lift": 1.0
+    },
+    "audits_150": {
+      "label": "cross-validated on past OOF data. This is the app slider default: cutoff_k(1500, 0.10) = 150. It is not the fold-mean precision@10.",
+      "audits": 150,
+      "denominator": 1500,
+      "percent": 0.1,
+      "k": 150,
+      "precision": 0.9933333333333333,
+      "recall": 0.21911764705882353,
+      "lift": 2.1911764705882355,
+      "baseline_precision": 0.4533333333333333,
+      "baseline_recall": 0.1,
+      "baseline_lift": 1.0
     }
   },
   "agent": {
-    "role": "LLM routes and phrases. Python tools compute every number. Ungrounded numbers are discarded and replaced by a template.",
-    "tools": [
-      "top_k",
-      "explain_row",
-      "segment_summary",
-      "compare_segments",
-      "compare_days",
-      "daily_audit_plan",
-      "audit_dashboard",
-      "audit_devis_pdf"
-    ],
-    "score_source": "submission.csv merged with the evaluation file on sample_id. explain_row contributions use frozen coefficients in agent/logistic_params.json. Displayed score and rank are not recomputed.",
-    "rules_notice": "[mode règles: Ollama indisponible]",
-    "llm": {
-      "providers_implemented": ["ollama"],
-      "default_model": "llama3.2",
-      "default_host": "http://localhost:11434",
-      "env": ["OLLAMA_HOST", "OLLAMA_MODEL", "OLLAMA_TIMEOUT"],
-      "timeout_seconds_default": 60,
-      "routing_temperature": 0,
-      "nvidia": "not implemented"
-    },
-    "eval_script": "python -m agent.eval_agent",
-    "eval_question_count": 10,
-    "eval_last_run": "not run in stage 0"
-  },
-  "tests": {
-    "files": ["tests/test_agent.py", "tests/test_consistency.py", "tests/test_insights.py"],
-    "command": "python -m pytest -q",
-    "interpreter": ".venv CPython 3.11.9",
-    "collected": 46,
-    "passed": 46,
-    "failed": 0,
-    "equivalence_max_abs_score_diff": "5.551115123125783e-16",
-    "equivalence_ranks_identical": true,
-    "network": "tests mock Ollama via monkeypatch; pytest does not call Ollama"
-  },
-  "commands": {
-    "run": [
-      "python -m venv .venv",
-      "pip install -r requirements.txt",
-      "python -m streamlit run app.py --server.port 8501 --server.headless true",
-      "python -m streamlit run agent/dashboard.py --server.port 8502 --server.headless true",
-      "python run_cli.py",
-      "python scripts/export_cv.py",
-      "python scripts/validate_submission.py",
-      "python -m pytest -q"
-    ],
-    "make": ["make app", "make agent", "make test"]
-  },
-  "ports": {
-    "stated_in_repo": {
-      "ollama": 11434
-    },
-    "app": 8501,
-    "agent_dashboard": 8502,
-    "how_observed": "streamlit run app.py printed Local URL http://localhost:8501. The agent was started with --server.port 8502 because 8501 was taken, and that process printed Local URL http://localhost:8502."
-  },
-  "requirements": {
-    "file": "requirements.txt",
-    "pins": "exact versions from a clean .venv install",
-    "packages": [
-      "numpy==2.4.6",
-      "pandas==3.1.1",
-      "scikit-learn==1.9.1",
-      "matplotlib==3.11.2",
-      "streamlit==1.67.0",
-      "requests==2.34.2",
-      "pytest==9.2.0",
-      "fpdf2==2.9.0",
-      "jupyter==1.1.1",
-      "ipykernel==7.4.0"
-    ]
-  },
-  "exports": {
-    "cv_metrics_flat": "reports/cv_metrics_flat.csv",
-    "cv_metrics_flat_header": ["model", "metric", "mean", "std"],
-    "oof_predictions": "reports/oof_predictions.csv",
-    "oof_columns": ["fold", "sample_id", "segment", "score", "y"],
-    "oof_model": "logistique_calibree",
-    "oof_y": "train target only",
-    "cv_metrics_csv_rewritten": false,
-    "models_matching_cv_metrics_at_4_decimals": ["dummy", "logistique_calibree"],
-    "hist_gradient_boosting_difference": {
-      "roc_auc": {"mean": -0.0004, "std": -0.0002},
-      "pr_auc": {"mean": -0.0005, "std": 0.0008},
-      "brier": {"mean": -0.0004, "std": -0.0008},
-      "precision@20": {"mean": 0.0033, "std": 0.0043},
-      "recall@20": {"mean": 0.0014, "std": -0.0008},
-      "lift@20": {"mean": 0.007, "std": -0.0038}
-    }
-  },
-  "submission_sha256_after_stage_1": "656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842",
-  "not_in_repo": [
-    "README.fr.md",
-    "LICENSE",
-    "CITATION.cff",
-    "CONTRIBUTING.md",
-    ".github/CODEOWNERS",
-    "NVIDIA provider"
-  ],
-  "stage_2": {
-    "branch": "feat/insights",
-    "ndcg": {
-      "definition": "Per day-blocked fold, then mean and sample std. Binary relevance is y. Gain is 2^rel - 1. Discount at 1-based rank i is log2(i + 1). IDCG is the ideal order of that fold, truncated to the same k. If IDCG is 0, NDCG is 0.",
-      "cutoff": "k = max(1, round(n * fraction)) with Python round, the same function as precision@K. Fractions 0.05, 0.10, 0.20. Metric names ndcg@5, ndcg@10, ndcg@20.",
-      "file": "reports/cv_metrics_flat.csv",
-      "not_in_cv_metrics_csv": true,
-      "values": {
-        "dummy": {
-          "ndcg@5": {"mean": 0.5219152805786005, "std": 0.044733266369725244},
-          "ndcg@10": {"mean": 0.512433387868698, "std": 0.05406158585482954},
-          "ndcg@20": {"mean": 0.47978623227340655, "std": 0.03737050500568691}
-        },
-        "logistique_calibree": {
-          "ndcg@5": {"mean": 1.0, "std": 0.0},
-          "ndcg@10": {"mean": 0.98621704225553, "std": 0.02081795579896424},
-          "ndcg@20": {"mean": 0.9480917603384065, "std": 0.02002685568917855}
-        },
-        "hist_gradient_boosting": {
-          "ndcg@5": {"mean": 0.9897283015522713, "std": 0.022968215973500388},
-          "ndcg@10": {"mean": 0.9699638344204915, "std": 0.0316215576540653},
-          "ndcg@20": {"mean": 0.9240299869714483, "std": 0.02154789237417462}
-        }
-      }
-    },
-    "capacity": {
-      "module": "src/capacity.py",
-      "frame": "Pooled rows of reports/oof_predictions.csv. Out-of-fold scores on the training file for logistique_calibree. Not the evaluation file. Not the mean of the per-fold precision@10.",
-      "denominator": 1500,
-      "denominator_definition": "Number of rows in reports/oof_predictions.csv. An audit count maps to count / denominator, capped at 1.",
-      "absent_rows": "A training shift with no OOF row is absent because TimeSeriesSplit does not score the earliest training days. The train file has 1800 rows and the OOF file has 1500.",
-      "model_rates": "precision = hits / k, recall = hits / positives, lift = precision / prevalence. k = max(1, round(n * percent)) when percent > 0.",
-      "random_baseline": "precision = prevalence, recall = the requested fraction capped at 1, lift = 1.",
-      "example": {
-        "audits": 150,
-        "denominator": 1500,
-        "percent": 0.1,
-        "k": 150,
-        "precision": 0.9933333333333333,
-        "recall": 0.21911764705882353,
-        "lift": 2.1911764705882355,
-        "baseline_precision": 0.4533333333333333,
-        "baseline_recall": 0.1,
-        "baseline_lift": 1.0
-      }
-    },
-    "segment_share": {
-      "module": "src/segments.py",
-      "frame": "Mean across the 5 folds in reports/oof_predictions.csv. Top 10% inside each fold, cutoff_k, ordered by score descending and sample_id ascending. Not the last fold only. Not one pooled ranking. Not the evaluation file.",
-      "notebook_display_at_3_decimals": "Matches the notebook table: ligne_A 0.320 / 0.341, ligne_B 0.253 / 0.333, ligne_C 0.427 / 0.325.",
-      "values": {
-        "ligne_A": {
-          "part_du_top_10": 0.32,
-          "part_des_shifts": 0.3413333333333333,
-          "precision_dans_le_top": 0.9857142857142858,
-          "ecart_de_part": -0.021333333333333315
-        },
-        "ligne_B": {
-          "part_du_top_10": 0.2533333333333333,
-          "part_des_shifts": 0.33333333333333337,
-          "precision_dans_le_top": 0.9666666666666668,
-          "ecart_de_part": -0.08000000000000007
-        },
-        "ligne_C": {
-          "part_du_top_10": 0.42666666666666664,
-          "part_des_shifts": 0.32533333333333336,
-          "precision_dans_le_top": 0.9888888888888889,
-          "ecart_de_part": 0.10133333333333328
-        }
-      },
-      "reading": "Moyenne des plis, part du top 10 % contre part des shifts : au-dessus de sa part de shifts (ligne_C 0.427 contre 0.325) ; en dessous (ligne_A 0.320 contre 0.341 ; ligne_B 0.253 contre 0.333)."
-    },
-    "playbook": "docs/AUDIT_PLAYBOOK.md. First line is the draft banner for SOUBAI Zakaria. Heuristics, not model output.",
-    "submission_sha256_after_stage_2": "656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842",
-    "cv_metrics_csv_sha256_unchanged": "f6e1f9ca67d29f73a0fab89527ba1c89e975726220a723fae5ce307444bfd7f3",
-    "oof_predictions_rewritten": false
-  },
-  "stage_3": {
-    "branch": "feat/nvidia-provider",
-    "created_from": "49791c7",
-    "pushed": false,
-    "merged": false,
+    "tools": ["top_k", "explain_row", "segment_summary", "compare_segments", "compare_days", "daily_audit_plan", "audit_dashboard", "audit_devis_pdf"],
     "default_provider": "ollama when LLM_PROVIDER is unset",
-    "selection": "LLM_PROVIDER=ollama|nvidia|none",
-    "fallback": "nvidia, then ollama, then rules mode (NullProvider)",
-    "client": "requests POST {NVIDIA_BASE_URL}/chat/completions. openai package not added.",
-    "routing": "temperature 0, one system message, stream false",
-    "models_are_hardcoded": false,
-    "router_model": "nvidia/nemotron-3.5-bolt-e4b",
-    "phrase_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
-    "nvidia_timeout_seconds_for_the_run": 120,
-    "nvidia_timeout_code_default_seconds": 60,
-    "submission_sha256_before_and_after": "656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842",
-    "pytest": "68 collected, 68 passed. Command: python -m pytest -q. Interpreter: .venv. Tests mock requests and do not open a socket.",
+    "fallback": {
+      "nvidia": ["NvidiaProvider", "OllamaProvider", "NullProvider"],
+      "ollama": ["OllamaProvider", "NullProvider"],
+      "none": ["NullProvider"]
+    },
+    "routing_temperature": 0,
+    "privacy": "The NVIDIA client sends the question, the system instruction, and the tool JSON. A payload that contains the raw CSV header is refused.",
     "eval_report": "reports/agent_eval_providers.md",
-    "eval_fallback": "off, so each row is that provider only",
     "eval": {
+      "questions": 10,
+      "fallback": "off",
+      "nvidia_timeout_seconds_for_the_run": 120,
+      "nvidia_timeout_code_default_seconds": 60,
       "none": {
         "model": "rules",
         "grounded_answer_rate": "10/10 = 100.0%",
@@ -486,14 +244,76 @@
       },
       "ollama": "not run: Ollama is not accepting connections at localhost:11434",
       "nvidia": {
-        "model": "router nvidia/nemotron-3.5-bolt-e4b; phrase nvidia/nemotron-3.5-lightning-30b-a3b",
+        "router_model": "nvidia/nemotron-3.5-bolt-e4b",
+        "phrase_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
         "grounded_answer_rate": "10/10 = 100.0%",
         "routing_accuracy": "10/10 = 100.0%",
         "median_latency_s": "18.382405",
         "http_429_count": 0
       }
+    }
+  },
+  "env": {
+    "OLLAMA_HOST": "default http://localhost:11434",
+    "OLLAMA_MODEL": "default llama3.2",
+    "OLLAMA_TIMEOUT": "seconds, default 60",
+    "LLM_PROVIDER": "ollama, nvidia, or none. Unset means ollama.",
+    "NVIDIA_API_KEY": "empty in .env.example. .env is gitignored.",
+    "NVIDIA_BASE_URL": "default https://integrate.api.nvidia.com/v1",
+    "NVIDIA_ROUTER_MODEL": "required when the provider is nvidia. Empty in .env.example. Not hardcoded.",
+    "NVIDIA_PHRASE_MODEL": "optional. Falls back to the router model.",
+    "NVIDIA_TIMEOUT": "seconds, default 60",
+    "NVIDIA_MAX_RETRIES": "extra attempts after HTTP 429, default 3"
+  },
+  "ports": {
+    "source": "Makefile APP_PORT and AGENT_PORT",
+    "app": 8501,
+    "agent_dashboard": 8502,
+    "make_command": "not verified. make is not installed in this Windows session.",
+    "streamlit_this_stage": "not started"
+  },
+  "requirements": [
+    "numpy==2.4.6",
+    "pandas==3.1.1",
+    "scikit-learn==1.9.1",
+    "matplotlib==3.11.2",
+    "streamlit==1.67.0",
+    "requests==2.34.2",
+    "pytest==9.2.0",
+    "fpdf2==2.9.0",
+    "jupyter==1.1.1",
+    "ipykernel==7.4.0"
+  ],
+  "tests": {
+    "command": ".\\.venv\\Scripts\\python.exe -m pytest -q",
+    "python": "3.11.9",
+    "passed": 68,
+    "failed": 0,
+    "duration_seconds": 9.32,
+    "network": "Tests mock requests. Pytest does not call Ollama or NVIDIA."
+  },
+  "commands_run_this_stage": {
+    "validate_submission": {
+      "command": ".\\.venv\\Scripts\\python.exe scripts\\validate_submission.py",
+      "exit_code": 0,
+      "stdout": "submission.csv: 600 rows, ranks and predictions match the score rule."
     },
-    "env_file": ".env is gitignored and was not committed. .env.example has an empty NVIDIA_API_KEY.",
-    "ports_8501_and_8502": "not listening at the end of stage 3. No Streamlit process was left running."
-  }
+    "run_cli": {
+      "command": ".\\.venv\\Scripts\\python.exe run_cli.py",
+      "exit_code": 0,
+      "past_rows": 1440,
+      "future_rows": 360,
+      "note": "Prints a classification report on that train-only day split, then a top 10 of evaluation scores. No metric is computed on the evaluation file. The classification-report floats are not copied here."
+    }
+  },
+  "diagrams": {
+    "source_of_truth": "docs/diagrams/*.mmd",
+    "mmdc": "not installed",
+    "compile": "not verified",
+    "eraser_namespace": "user-eraser",
+    "eraser_images_committed": false,
+    "eraser_note": "get_me succeeded. create_diagram refused private files, then refused a new shared file because the plan file limit is reached. No diagram was created and no image was downloaded."
+  },
+  "screenshots": "not captured",
+  "license": "MIT"
 }
