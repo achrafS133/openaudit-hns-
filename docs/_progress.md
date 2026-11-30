@@ -48,6 +48,10 @@ Branch `chore/readme-badges` from `main` at `8f98d28`. Local commit only; not pu
 - `submission.csv` sha256 unchanged: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`.
 - pytest not run (docs-only change). Streamlit not started.
 
+## README batch-to-real-time perspective (`chore/readme-perspective`, 2026-11-30)
+
+`chore/readme-badges` fast-forward merged into `main` (`02b6131`). Perspective section added to `README.md` and `README.fr.md` after Context and vision. Labels **Perspective (not shipped)** / **non livré**. No PFE or plant streaming stack in repo (search: no `PFE`; no Kafka/OPC/MQTT/SCADA docs). Roadmap row: streaming ingestion + HITL as **Planned**, perspective only. Soubai GitHub already in Built by, authors, References. `submission.csv` sha256 unchanged. pytest not run. Streamlit not started. Stage 5 not started.
+
 ## Open questions
 
 8. Soubai email not in repo (`CITATION.cff`, `CONTRIBUTING.md`, `README.md`, `README.fr.md`, `LICENSE` checked). GitHub only in the hero; do not invent an email for citation or badges.

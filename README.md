@@ -32,6 +32,7 @@ No CI badge. The workflow is stage 5 and is not in this repository.
 - [Project structure](#project-structure)
 - [Tech stack](#tech-stack)
 - [Context and vision](#context-and-vision)
+- [Perspective: from ranked batch scores to real-time automation (not shipped)](#perspective-from-ranked-batch-scores-to-real-time-automation-not-shipped)
 - [Design inspirations](#design-inspirations)
 - [Roadmap](#roadmap)
 - [Authors and roles](#authors-and-roles)
@@ -632,6 +633,16 @@ The CSVs in this repository are synthetic. The target is simulated. They are not
 6. Placing OpenAudit inside the Build & Run reading above is the right pitch for this challenge.
 7. The recommended checks in `agent/tools.py` (`ACTIONS`) are acceptable process language. They are heuristics, not coefficients.
 
+## Perspective: from ranked batch scores to real-time automation (not shipped)
+
+**Perspective (not shipped).** This section is a forward view. It does not describe code in the repository today.
+
+OpenAudit-HNS today is **batch**: train on `energy_shifts_train.csv`, score the evaluation file, rank into `submission.csv`, review in the Streamlit app on port 8501, and ask the agent about rows from that file on port 8502. There is no live tag stream, no message bus, and no OPC/SCADA connector in this repo. The LLM routes tools and phrases answers; it does not compute scores or ranks.
+
+Industrial monitoring often moves from **periodic shift review** toward **event-driven triage**: ingest signals as they arrive, apply rules or models, and surface exceptions while a human still confirms or dismisses them. This project is the **ranking and explainability layer** on top of frozen shift files: calibrated probabilities, audit priority, deterministic explanations, and human-in-the-loop flags on devis. A plausible next step—outside this repository—is streaming ingestion, rule gates, and HITL checkpoints that call the same scoring and explanation tools on each new window, without removing the person from the decision.
+
+That path carries risks this challenge already names: the CSVs are **synthetic**, the target is **simulated**, and model drift on real plant data is **not verified** here. Faster alerts only help if domain checks stay trustworthy. **SOUBAI Zakaria** frames energy drifts, audit priorities, and the words of the human path; the playbook in `docs/AUDIT_PLAYBOOK.md` remains **heuristics to validate with him**, not model output. Pairing batch ranking with real-time automation is complementary: ML narrows where to look; process engineering decides what to stop, fix, or dismiss on the shop floor.
+
 ## Design inspirations
 
 Only techniques that are implemented:
@@ -656,6 +667,7 @@ The writing shape of this page follows [SECOND_BRAIN](https://github.com/achrafS
 | App and agent screenshots under `docs/img/` | Not captured |
 | Mermaid compile with `mmdc` | Not verified |
 | Eraser render of the architecture and the sequence | Unavailable: plan file limit. Mermaid only |
+| Streaming ingestion, rule gates, HITL on live signals (complement batch ranking) | Planned. Perspective only. Not in the repository. |
 | Identity cards and CI | Planned. Stage 5. Not in the repository. No CI badge. |
 | Pitch pack | Planned. Stage 6 |
 | Final QA, tag | Planned. Stage 7. Not started |

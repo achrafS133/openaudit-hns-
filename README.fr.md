@@ -34,6 +34,7 @@ Pas de badge CI. Le workflow est l'étape 5 et n'est pas dans ce dépôt.
 - [Structure du projet](#structure-du-projet)
 - [Pile technique](#pile-technique)
 - [Contexte et vision](#contexte-et-vision)
+- [Perspective : des scores batch classés vers l'automatisation temps réel (non livré)](#perspective--des-scores-batch-classés-vers-lautomatisation-temps-réel-non-livré)
 - [Inspirations de conception](#inspirations-de-conception)
 - [Feuille de route](#feuille-de-route)
 - [Auteurs et rôles](#auteurs-et-rôles)
@@ -621,6 +622,16 @@ Les CSV de ce dépôt sont synthétiques. La cible est simulée. Ils ne sont pas
 6. Placer OpenAudit dans la lecture Build & Run ci-dessus est le bon pitch pour ce challenge.
 7. Les contrôles recommandés dans `agent/tools.py` (`ACTIONS`) sont un langage process acceptable. Ce sont des heuristiques, pas des coefficients.
 
+## Perspective : des scores batch classés vers l'automatisation temps réel (non livré)
+
+**Perspective (non livré).** Cette section est une vision prospective. Elle ne décrit pas le code du dépôt aujourd'hui.
+
+OpenAudit-HNS est aujourd'hui **batch** : entraînement sur `energy_shifts_train.csv`, score du fichier d'évaluation, classement dans `submission.csv`, relecture dans l'application Streamlit (port 8501), et agent qui interroge des lignes de ce fichier (port 8502). Il n'y a pas de flux de tags en direct, pas de bus de messages, pas de connecteur OPC/SCADA dans ce dépôt. Le modèle de langue achemine les outils et reformule les réponses ; il ne calcule ni score ni rang.
+
+Le suivi industriel évolue souvent d'une **revue périodique des shifts** vers une **triage pilotée par les événements** : ingérer les signaux à l'arrivée, appliquer règles ou modèles, et remonter les exceptions tandis qu'une personne confirme ou écarte. Ce projet est la couche de **classement et d'explicabilité** sur des fichiers de shifts figés : probabilités calibrées, priorité d'audit, explications déterministes, et drapeaux humains sur les devis. Une étape plausible — hors de ce dépôt — serait l'ingestion temps réel, des portes de règles et des points HITL qui réutilisent les mêmes outils de score et d'explication sur chaque nouvelle fenêtre, sans retirer la personne de la décision.
+
+Cette trajectoire reprend les risques déjà nommés dans le challenge : CSV **synthétiques**, cible **simulée**, dérive du modèle sur données usine **not verified** ici. Des alertes plus rapides n'aident que si les contrôles métier restent fiables. **SOUBAI Zakaria** cadre les dérives, les priorités d'audit et le vocabulaire du chemin humain ; le playbook `docs/AUDIT_PLAYBOOK.md` reste des **heuristiques à valider avec lui**, pas une sortie du modèle. Associer classement batch et automatisation temps réel est complémentaire : le ML cible où regarder ; l'ingénierie process décide quoi arrêter, corriger ou écarter en atelier.
+
 ## Inspirations de conception
 
 Seules les techniques réellement implémentées :
@@ -645,6 +656,7 @@ La forme d'écriture de cette page suit [SECOND_BRAIN](https://github.com/achraf
 | Captures sous `docs/img/` | Non capturées |
 | Compilation Mermaid avec `mmdc` | not verified |
 | Rendu Eraser de l'architecture et de la séquence | Indisponible : limite de fichiers du plan. Mermaid seulement |
+| Ingestion temps réel, portes de règles, HITL sur signaux live (complément du batch) | Prévu. Perspective seulement. Absent du dépôt. |
 | Cartes d'identité et CI | Prévu. Étape 5. Absent du dépôt. Pas de badge CI. |
 | Dossier de pitch | Prévu. Étape 6 |
 | QA finale, tag | Prévu. Étape 7. Non commencé |
