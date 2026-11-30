@@ -1,6 +1,10 @@
-# Inventory (stage 0)
+# Inventory (stage 1)
 
-Two stacks live in the same tree. They do not score shifts the same way.
+`src/model.py` is the scoring implementation for the app, the CLI, the agent export, and `scripts/export_cv.py`. Scores are probabilities of `yes` in `[0, 1]`. `prediction` is `yes` iff `score >= 0.5`.
+
+Loaders (`agent/data.py` and the app) reject a non-numeric feature cell and name `sample_id`, the column, the value, and the file. The estimator still median-imputes a NaN and one-hot encodes an unknown segment with `handle_unknown="ignore"`. A frame that bypasses the loader still gets a probability in `[0, 1]`.
+
+`src/pipeline.py` is deprecated. `app.py` and `run_cli.py` do not import it. `src/data_gen.py` is not called by the app.
 
 ## Current solution
 
@@ -16,49 +20,42 @@ These files are the challenge deliverable and the audit agent.
 | `agent/dashboard.py` | Streamlit chat. Reads `submission.csv` through the tools. |
 | `agent/cli.py` | `python -m agent.cli` |
 | `agent/eval_agent.py` | 10 fixed questions. Not executed in stage 0. |
-| `tests/test_agent.py` | 18 tests. No network. |
+| `tests/test_agent.py` | Agent tests. No network. With `tests/test_consistency.py`, pytest collected 30 and passed 30. |
 | `README_agent.md` | How to run the agent. |
 | `data/energy_shifts_train.csv` | 1800 labeled rows. Fit and CV only. |
 | `data/energy_shifts_evaluation.csv` | 600 rows, no `target`. At HEAD the features are numeric. |
 
 The notebook model is calibrated logistic regression: median impute, `StandardScaler`, one-hot `segment` with `handle_unknown="ignore"`, `LogisticRegression(max_iter=1000, random_state=42)` with no class weight, then `CalibratedClassifierCV(method="sigmoid", cv=3, ensemble=False)`. Compared with a prior dummy and a shallow `HistGradientBoostingClassifier`. Retained model: `logistique_calibree`. Scores in `submission.csv` are probabilities in `[0, 1]`. `prediction` is `yes` iff `score >= 0.5`.
 
-`agent/explain.py` refits that same calibrated pipeline when someone runs `python -m agent.explain`, and only on the training CSV. It refuses a file with no `target`.
+`agent/explain.py` imports `src.model` and refits only on the training CSV. It refuses a file with no `target`. A fresh export matched `agent/logistic_params.json`; that file was not rewritten.
 
-## Legacy prototype
+## App and CLI
 
 | Path | Role |
 | --- | --- |
-| `app.py` | Streamlit demo. This is not the notebook model. |
-| `src/pipeline.py` | Uncalibrated logistic regression used by `app.py` and `run_cli.py`. |
-| `src/data_gen.py` | Synthetic generator. Not the official CSVs. |
+| `app.py` | Shows `submission.csv` and `reports/cv_metrics_flat.csv`. The manual form fits `src.model` on train only. |
+| `src/model.py` | Notebook calibrated logistic regression. |
+| `src/pipeline.py` | Deprecated. Old uncalibrated baseline. Not used by the app or the CLI. |
+| `src/data_gen.py` | Synthetic generator. Not called by the app. Not the official CSVs. |
 | `src/__init__.py` | Empty. |
 | `README.md` | Install and demo for this prototype. Contains a machine-local path. |
-| `run_cli.py` | CLI over `src.pipeline`. Working tree and HEAD disagree (see below). |
+| `run_cli.py` | Fits `src.model`. Train-only report, then scores the evaluation file with no metric. |
 
-### What `app.py` actually fits
+### What the app does now
 
-`src/pipeline.py` `build_ml_pipeline`:
+If a train or evaluation CSV is missing, the app names the files, says to export them from Mission Control, and stops. It does not generate rows. It does not read `evaluation["target"]`. The ranked table is `submission.csv`. The manual form fits `src.model` on the train file and shows a probability in `[0, 1]` plus yes/no at 0.5, with the human-validation sentence.
 
-- numerics passed through, no scaler, no imputer
-- `OneHotEncoder(handle_unknown="ignore")` on `segment`
-- `LogisticRegression(max_iter=500, class_weight="balanced", random_state=42)`
-- no `CalibratedClassifierCV`
-- displayed score is `round(probability * 100, 1)`, not the `[0, 1]` submission score
-
-`app.py` then calls `metrics(evaluation["target"], ...)`. The official evaluation file has no `target` column, so that line cannot run on the official file. If either CSV is missing, `ensure_data()` calls `src.data_gen.generate` and writes new files. The generator puts a `target` column on the evaluation split and stamps every row with `2026-09-01`. That is not the official calendar (`2026-10-31` to `2026-11-19`) and it is not the official schema.
-
-There is also a rules baseline in `baseline_predict` (thresholds on gap, idle, and load variability). The notebook baseline is `DummyClassifier(strategy="prior")`, not those thresholds.
+`src/pipeline.py` still contains the old uncalibrated logistic regression and the rules baseline. Nothing in the app or the CLI imports it.
 
 ### `run_cli.py`
 
-HEAD (`748b9d7`) generates data when the train CSV is missing and computes a classification report on `evaluation["target"]`.
+Missing official files raise an error and no rows are generated. An evaluation file that contains `target` is refused. The classification report is fit on a past slice of the train file only. The full train is then fit and applied to the evaluation file. The top 10 lines come from those scores. No metric is computed on the evaluation file.
 
-The working tree (uncommitted) refuses missing files, refuses an evaluation file that contains `target`, and computes the classification report only on a 20% future slice of the train dates. It still fits `src.pipeline.fit_ml`, so the model is still the uncalibrated balanced logistic regression, not the notebook model.
+## Reports on disk
 
-## Reports already on disk
+`reports/cv_metrics_flat.csv` has one header row: `model`, `metric`, `mean`, `std`. `reports/oof_predictions.csv` has `fold`, `sample_id`, `segment`, `score`, `y` for `logistique_calibree`. `y` is the train target. `cv_metrics.csv` was not rewritten. `dummy` and `logistique_calibree` match it at 4 decimals. The `hist_gradient_boosting` differences are listed in `docs/_progress.md`.
 
-`reports/audit_dashboard_2026-11-05.html`, `reports/audit_dashboard_all.html`, `reports/devis_all.html`, `reports/devis_audit_all.pdf`. These are agent outputs. `reports/cv_metrics_flat.csv` and `reports/oof_predictions.csv` do not exist.
+Agent outputs already present: `reports/audit_dashboard_2026-11-05.html`, `reports/audit_dashboard_all.html`, `reports/devis_all.html`, `reports/devis_audit_all.pdf`.
 
 ## Not part of either stack yet
 

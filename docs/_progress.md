@@ -1,13 +1,11 @@
 # Progress
 
-Repo: `achrafS133/openaudit-hns-`. One commit on `main`: `748b9d7` (2026-11-28).
-
-Stage 0 did not create a branch, did not commit, and did not change model code or `submission.csv`.
+Repo: `achrafS133/openaudit-hns-`. Stage 1 is on `fix/consistency` and is not pushed.
 
 ## Checklist
 
 - [x] Stage 0 — Recon (read only). Facts, inventory, this file. 2026-11-30.
-- [ ] Stage 1 — Consistency and reproducibility. Branch `fix/consistency`.
+- [x] Stage 1 — Consistency and reproducibility. Branch `fix/consistency`. 2026-11-30. Not pushed, not merged.
 - [ ] Stage 2 — Insights and creative features. Branch `feat/insights`.
 - [ ] Stage 3 — NVIDIA provider. Branch `feat/nvidia-provider`.
 - [ ] Stage 4 — README, diagrams, bilingual docs, governance. Branch `docs/readme-revamp`. License choice still open.
@@ -54,6 +52,43 @@ Rounding only, not a different result:
 9. Author names exist in the master prompt and are not yet in `README.md`.
 10. Eraser availability was not checked. Stage 4 owns diagrams.
 
+## Stage 1 result
+
+Branch `fix/consistency`, not pushed, not merged.
+
+Commits:
+
+- `6b9df49` fix: refuse missing files and an evaluation target
+- `e2d3e80` feat: add the notebook calibrated logistic model
+- `1a1cff7` refactor: score the app, CLI, and agent from src.model
+- `9a8d82e` feat: export flat cross-validation metrics
+- `b5ebf23` feat: check the submission contract
+- `c8ad397` test: cover score equivalence and bad inputs
+- `856422a` chore: pin the installed package versions
+
+`submission.csv` sha256 before any edit and after the last commit: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`. Unchanged. `data/energy_shifts_train.csv` sha256 `30f318e5902091bf4105651524f926c251f2f21d0e94a96009f309b820a536fe` and `data/energy_shifts_evaluation.csv` sha256 `0433370738a04fd1cdc74fbc699fed41e9f2d0bbe6eb09996fbab15b237c03a5` were the same before and after `.gitattributes`. `git diff --stat` on those three files was empty. `.gitattributes` was not followed by `git add --renormalize`.
+
+The evaluation file matches HEAD. The accidental `ok ` cell is not in the working tree.
+
+Equivalence: refit of `src.model` on the full train, scored on the official evaluation, matches `submission.csv`. Max absolute score difference `5.551115123125783e-16`. Ranks are identical. `python scripts/validate_submission.py` exited 0.
+
+Pytest inside `.venv`: 30 collected, 30 passed. Command: `python -m pytest -q`.
+
+Ports printed by the processes: app `streamlit run app.py` bound `8501` (`http://localhost:8501`). The agent was then started with `--server.port 8502` because 8501 was taken, and the process printed `8502` (`http://localhost:8502`). Both pages rendered. The app showed the submission ranking and the manual form returned a probability in `[0, 1]` with the human-validation sentence. Servers were stopped afterwards.
+
+`cv_metrics.csv` was not rewritten. `dummy` and `logistique_calibree` in `reports/cv_metrics_flat.csv` match it at 4 decimals. `hist_gradient_boosting` differs (export minus file):
+
+- roc_auc mean -0.0004 (0.8683 vs 0.8687), std -0.0002 (0.0174 vs 0.0176)
+- pr_auc mean -0.0005 (0.8439 vs 0.8444), std +0.0008 (0.0131 vs 0.0123)
+- brier mean -0.0004 (0.1503 vs 0.1507), std -0.0008 (0.0132 vs 0.0140)
+- precision@20 mean +0.0033 (0.9033 vs 0.9000), std +0.0043 (0.0247 vs 0.0204)
+- recall@20 mean +0.0014 (0.3989 vs 0.3975), std -0.0008 (0.0163 vs 0.0171)
+- lift@20 mean +0.0070 (1.9945 vs 1.9875), std -0.0038 (0.0817 vs 0.0855)
+
+The notebook HTML links to scikit-learn 1.4. This environment installed scikit-learn 1.9.1. Whether that version gap is the only cause of the boosting difference was not re-checked under 1.4.
+
+`run_cli.py` printed a classification report on a train-only day split (1440 past / 360 future) and a top 10 from evaluation scores. No metric was computed on the evaluation file.
+
 ## Do not start
 
-Stage 1 waits for an explicit go. Do not merge or push.
+Stage 2 waits. Do not merge or push.

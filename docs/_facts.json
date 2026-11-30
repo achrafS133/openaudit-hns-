@@ -1,6 +1,6 @@
 {
-  "stage": 0,
-  "source": "Read from the repository on 2026-11-30. Numbers are copied from files, not recomputed by refitting.",
+  "stage": 1,
+  "source": "Stage 0 numbers were copied from files. Stage 1 refit src.model and checked it against submission.csv and cv_metrics.csv. The hist_gradient_boosting gap is the export minus the file, at 4 decimals.",
   "problem": {
     "challenge": "Dislog / DMD, Mission Control, detecting energy drifts",
     "statement": "A process owner cannot audit every shift. The retained model estimates a simulated target (yes = overconsumption on the next shift) and ranks shifts from highest score to lowest. A human decides. The score does not stop a line.",
@@ -27,19 +27,49 @@
   },
   "git": {
     "remote": "https://github.com/achrafS133/openaudit-hns-.git",
-    "branch": "main",
-    "tracks": "origin/main",
+    "branch": "fix/consistency",
+    "tracks": "no upstream; not pushed",
     "commits": [
       {
         "hash": "748b9d7",
         "date": "2026-11-28",
         "subject": "feat: Mission 04 energy-loss solution and OpenAudit agent"
+      },
+      {
+        "hash": "c351f8b",
+        "date": "2026-11-30",
+        "subject": "docs: add stage 0 audit facts, inventory and progress"
+      },
+      {
+        "hash": "6b9df49",
+        "subject": "fix: refuse missing files and an evaluation target"
+      },
+      {
+        "hash": "e2d3e80",
+        "subject": "feat: add the notebook calibrated logistic model"
+      },
+      {
+        "hash": "1a1cff7",
+        "subject": "refactor: score the app, CLI, and agent from src.model"
+      },
+      {
+        "hash": "9a8d82e",
+        "subject": "feat: export flat cross-validation metrics"
+      },
+      {
+        "hash": "b5ebf23",
+        "subject": "feat: check the submission contract"
+      },
+      {
+        "hash": "c8ad397",
+        "subject": "test: cover score equivalence and bad inputs"
+      },
+      {
+        "hash": "856422a",
+        "subject": "chore: pin the installed package versions"
       }
     ],
-    "uncommitted": [
-      "data/energy_shifts_evaluation.csv",
-      "run_cli.py"
-    ]
+    "uncommitted": []
   },
   "dataset": {
     "train": {
@@ -84,7 +114,7 @@
       "sample_id_unique": true,
       "id_overlap_with_train": 0,
       "committed_at_HEAD": "energy-loss-1802 consumption_gap_pct is the numeric string 27.8",
-      "working_tree": "uncommitted edit: energy-loss-1802 consumption_gap_pct is the string 'ok ' (trailing space). That is the only non-numeric cell. It is not in HEAD."
+      "working_tree": "Matches HEAD. The accidental non-numeric cell is not present."
     }
   },
   "submission": {
@@ -144,7 +174,10 @@
       "evaluation file not used for model choice or metrics",
       "interaction feature tested and dropped"
     ],
-    "legacy_app_model": "src/pipeline.py LogisticRegression(max_iter=500, class_weight=balanced, random_state=42), numeric passthrough, no calibration. Scores are probability times 100. This is not the retained notebook model."
+    "module": "src/model.py",
+    "score_definition": "predict_proba of yes, in [0, 1]. prediction is yes iff score >= 0.5.",
+    "load_versus_model": "Loaders in agent/data.py and app.py reject a non-numeric feature cell and name sample_id, column, value, and file. src.model still imputes NaN and ignores an unknown segment, so a frame that bypasses the loader returns a probability in [0, 1].",
+    "legacy_app_model": "src/pipeline.py is deprecated and is not imported by app.py or run_cli.py. It remains on disk. src/data_gen.py is not called by the app."
   },
   "cv_metrics": {
     "file": "cv_metrics.csv",
@@ -223,67 +256,78 @@
     "eval_last_run": "not run in stage 0"
   },
   "tests": {
-    "file": "tests/test_agent.py",
-    "function_count": 18,
+    "files": ["tests/test_agent.py", "tests/test_consistency.py"],
     "command": "python -m pytest -q",
-    "interpreter": "system CPython 3.11; no project virtualenv present",
-    "collected": 18,
-    "passed": 16,
-    "failed": 2,
-    "failed_names": [
-      "test_devis_quantities_are_grounded",
-      "test_official_submission_contract"
-    ],
-    "failure_error": "ValueError: Audit frame contains missing values after conversion.",
-    "failure_cause": "Working-tree cell energy-loss-1802 consumption_gap_pct is non-numeric, so prepare_frame coerces it to NaN. Not re-run against the HEAD file.",
+    "interpreter": ".venv CPython 3.11.9",
+    "collected": 30,
+    "passed": 30,
+    "failed": 0,
+    "equivalence_max_abs_score_diff": "5.551115123125783e-16",
+    "equivalence_ranks_identical": true,
     "network": "tests mock Ollama via monkeypatch; pytest does not call Ollama"
   },
   "commands": {
-    "documented": [
+    "run": [
       "python -m venv .venv",
       "pip install -r requirements.txt",
-      "python -m src.data_gen",
-      "streamlit run app.py",
+      "python -m streamlit run app.py --server.port 8501 --server.headless true",
+      "python -m streamlit run agent/dashboard.py --server.port 8502 --server.headless true",
       "python run_cli.py",
-      "ollama serve",
-      "ollama pull llama3.2",
-      "python -m agent.explain",
-      "python -m agent.cli",
-      "streamlit run agent/dashboard.py",
-      "pytest -q",
-      "python -m agent.eval_agent"
+      "python scripts/export_cv.py",
+      "python scripts/validate_submission.py",
+      "python -m pytest -q"
     ],
-    "executed_in_stage_0": ["python -m pytest -q"]
+    "make": ["make app", "make agent", "make test"]
   },
   "ports": {
     "stated_in_repo": {
       "ollama": 11434
     },
-    "streamlit": "not specified in the repo"
+    "app": 8501,
+    "agent_dashboard": 8502,
+    "how_observed": "streamlit run app.py printed Local URL http://localhost:8501. The agent was started with --server.port 8502 because 8501 was taken, and that process printed Local URL http://localhost:8502."
   },
   "requirements": {
     "file": "requirements.txt",
-    "pins": "lower bounds only, versions not pinned",
+    "pins": "exact versions from a clean .venv install",
     "packages": [
-      "numpy>=1.26",
-      "pandas>=2.0",
-      "scikit-learn>=1.3",
-      "matplotlib>=3.8",
-      "streamlit>=1.28",
-      "requests>=2.31",
-      "pytest>=8.0",
-      "fpdf2>=2.7"
-    ],
-    "jupyter_listed": false
+      "numpy==2.4.6",
+      "pandas==3.1.1",
+      "scikit-learn==1.9.1",
+      "matplotlib==3.11.2",
+      "streamlit==1.67.0",
+      "requests==2.34.2",
+      "pytest==9.2.0",
+      "fpdf2==2.9.0",
+      "jupyter==1.1.1",
+      "ipykernel==7.4.0"
+    ]
   },
+  "exports": {
+    "cv_metrics_flat": "reports/cv_metrics_flat.csv",
+    "cv_metrics_flat_header": ["model", "metric", "mean", "std"],
+    "oof_predictions": "reports/oof_predictions.csv",
+    "oof_columns": ["fold", "sample_id", "segment", "score", "y"],
+    "oof_model": "logistique_calibree",
+    "oof_y": "train target only",
+    "cv_metrics_csv_rewritten": false,
+    "models_matching_cv_metrics_at_4_decimals": ["dummy", "logistique_calibree"],
+    "hist_gradient_boosting_difference": {
+      "roc_auc": {"mean": -0.0004, "std": -0.0002},
+      "pr_auc": {"mean": -0.0005, "std": 0.0008},
+      "brier": {"mean": -0.0004, "std": -0.0008},
+      "precision@20": {"mean": 0.0033, "std": 0.0043},
+      "recall@20": {"mean": 0.0014, "std": -0.0008},
+      "lift@20": {"mean": 0.007, "std": -0.0038}
+    }
+  },
+  "submission_sha256_after_stage_1": "656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842",
   "not_in_repo": [
     "README.fr.md",
     "LICENSE",
     "CITATION.cff",
     "CONTRIBUTING.md",
     ".github/CODEOWNERS",
-    "reports/cv_metrics_flat.csv",
-    "reports/oof_predictions.csv",
     "docs/AUDIT_PLAYBOOK.md",
     "NVIDIA provider"
   ]
