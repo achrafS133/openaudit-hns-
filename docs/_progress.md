@@ -1,6 +1,6 @@
 # Progress
 
-Repo: `achrafS133/openaudit-hns-`. Stage 3 is on `feat/nvidia-provider` and is not pushed.
+Repo: `achrafS133/openaudit-hns-`. Stage 4 is on `docs/readme-revamp` and is not pushed.
 
 ## Checklist
 
@@ -8,7 +8,7 @@ Repo: `achrafS133/openaudit-hns-`. Stage 3 is on `feat/nvidia-provider` and is n
 - [x] Stage 1 — Consistency and reproducibility. Branch `fix/consistency`. 2026-11-30. Not pushed, not merged.
 - [x] Stage 2 — Insights and creative features. Branch `feat/insights`. 2026-11-30. Not pushed, not merged.
 - [x] Stage 3 — NVIDIA provider. Branch `feat/nvidia-provider`. 2026-11-30. Not pushed, not merged.
-- [ ] Stage 4 — README, diagrams, bilingual docs, governance. Branch `docs/readme-revamp`. License choice still open.
+- [x] Stage 4 — README, diagrams, bilingual docs, governance. Branch `docs/readme-revamp`. License MIT. 2026-11-30. Not pushed, not merged.
 - [ ] Stage 5 — Identity, cards, CI. Branch `chore/identity-ci`.
 - [ ] Stage 6 — Pitch pack. Branch `docs/pitch`.
 - [ ] Stage 7 — Final QA. Branch `chore/final-qa`. Do not push or tag.
@@ -157,6 +157,58 @@ The router id is `nvidia/nemotron-3.5-bolt-e4b`. The phrase id is `nvidia/nemotr
 
 Ports 8501 and 8502 were not listening at the end. No Streamlit process was left running.
 
+## Stage 4 result
+
+Branch `docs/readme-revamp`, created from `8d57b6b` (the tip of `feat/nvidia-provider`). Not pushed, not merged. License: MIT. The license file is its own commit.
+
+Commits:
+
+- `5dd629d` docs: regenerate verified project facts
+- `9f6796e` docs: add mermaid diagrams for the audit system
+- `a24f604` docs: add the GitHub copy deck
+- `9037b5a` docs: rewrite the English README
+- `4dfe093` docs: add the French README
+- `f5c27fd` docs: rewrite the agent guide and architecture note
+- `86e05d7` docs: add citation, contributing, and GitHub templates
+- `d7a207e` chore: add the MIT license
+
+`submission.csv` sha256 before any edit and after the last content commit: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`. Unchanged. The official data CSVs, `cv_metrics.csv`, and `.env` were not edited. `.env.example` still has an empty `NVIDIA_API_KEY`.
+
+Pytest inside `.venv`: 68 passed, 0 failed, 9.32 seconds. Command: `.\.venv\Scripts\python.exe -m pytest -q`. Interpreter: Python 3.11.9. The tests mock `requests` and do not open a socket.
+
+`python scripts/validate_submission.py` exited 0. `python run_cli.py` exited 0 and printed a train-only day split of 1440 past rows and 360 future rows, then a top 10 of evaluation scores. No metric was computed on the evaluation file. The classification-report floats from that single split are not copied into the README.
+
+Makefile ports, read from the file: app `8501`, agent dashboard `8502`. `make` is not installed in this Windows session, so `make test` was not run. Streamlit was not started. No process whose command line contained `streamlit` was found on 8501 or 8502, so nothing was stopped, and nothing was left running.
+
+Mermaid source of truth: `docs/diagrams/*.mmd` (architecture, agent sequence, schema, ML pipeline, human validation, provider chain). `mmdc` is not installed. Compile: not verified. `npm` is present. The Mermaid CLI was not installed.
+
+Eraser namespace `user-eraser` (`namespaceStatus` ready). Tool names returned by GetDynamicTools:
+
+`add_or_remove_template_or_reference`, `create_diagram`, `create_document`, `create_file`, `create_folder`, `create_map`, `create_preset`, `create_template_or_reference`, `delete_diagram`, `delete_document`, `delete_file`, `delete_folder`, `delete_map`, `delete_preset`, `export_diagram`, `export_document`, `export_map`, `get_diagram`, `get_document`, `get_file`, `get_folder`, `get_map`, `get_me`, `get_preset`, `get_template_or_reference`, `list_diagrams`, `list_files`, `list_folders`, `list_maps`, `list_presets`, `list_teams`, `manually_create_diagram`, `manually_create_document`, `manually_update_diagram`, `manually_update_document`, `manually_update_file`, `manually_update_map`, `mcp_auth`, `publish_template_or_reference`, `search`, `select_team`, `update_diagram`, `update_document`, `update_file`, `update_folder`, `update_map`, `update_preset`, `update_rules`, `update_template_or_reference`.
+
+`get_me` succeeded. `create_diagram` refused a private file (the plan has no private files), then refused a new shared file because the plan file limit is reached. `list_files` showed three existing files from other work. They were not modified. No `.eraser` file and no rendered image were committed. The README does not hotlink an Eraser URL.
+
+Screenshots the user must capture. The README links these paths and says the files are not captured:
+
+- `docs/img/app-ranking.png` — submission ranking, port 8501
+- `docs/img/app-drivers.png` — contribution bars
+- `docs/img/app-capacity.png` — capacity table and curve
+- `docs/img/app-lines.png` — line share
+- `docs/img/app-cv.png` — cross-validation table
+- `docs/img/app-manual.png` — manual shift form and the human-validation sentence
+- `docs/img/agent-chat.png` — agent dashboard, port 8502
+
+SOUBAI Zakaria still has to review:
+
+- `docs/AUDIT_PLAYBOOK.md` (the three signal checks)
+- the column meanings copied from that draft into the README data dictionary
+- whether 60 audits is a realistic Monday crew (the precision at 60 is a calculation on 1500 past OOF rows, not a plant trial)
+- the human words Scored, Flagged, Under review, Confirmed, and Dismissed (Confirmed and Dismissed are not columns)
+- the seven hypotheses in the Context and vision section, including the Build & Run reading of the H&S Group article
+- the recommended checks in `agent/tools.py` (`ACTIONS`)
+
+Not verified this stage: Mermaid compile, `make`, Linux and macOS commands, a fresh `pip install`, live Ollama, a new NVIDIA call, article figures, the unrounded interaction PR-AUC, and the screenshots above. The machine-local path was removed from `README.md`.
+
 ## Do not start
 
-Stage 4 waits. Do not merge or push. License stays a stage 4 choice. Do not build RAG or `playbook_search`.
+Stage 5 waits. Do not merge or push. Do not build RAG or `playbook_search`. Do not add a CI badge.
