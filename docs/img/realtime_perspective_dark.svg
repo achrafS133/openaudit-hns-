@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1040" viewBox="0 0 1280 1040" role="img" aria-label="OpenAudit real-time perspective (not shipped): a generic event source and stream ingestion feed a stream processor that builds the same feature row (consumption_gap_pct, idle_time_pct, load_variability_pct, segment); the existing calibrated scoring and ranking contract from src/model.py refreshes a submission.csv-style ranking; deterministic agent tools compute numbers while the LLM only routes and phrases; surfaces are the Streamlit app 8501, agent dashboard 8502 or a generic dashboard; a human confirms or dismisses with no automatic line shutdown. Perspective only, synthetic data, simulated target, none implemented today.">
+  <rect width="1280" height="1040" fill="#0a0a0b"/>
+  <line x1="0" y1="1" x2="1280" y2="1" stroke="#ffffff" stroke-width="1" opacity="0.12"/>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#525252"/>
+    </marker>
+    <style>
+      .box { fill:#141416; stroke:#2e2e31; stroke-width:1.5; }
+      .reuse { fill:#141416; stroke:#3a4a5e; stroke-width:1.5; }
+      .note { fill:#101014; stroke:#2e2e31; stroke-width:1.5; stroke-dasharray:5 5; }
+      .t   { fill:#ffffff; font-family:"Segoe UI", system-ui, -apple-system, sans-serif; font-size:21px; font-weight:600; }
+      .s   { fill:#a3a3a3; font-family:"Segoe UI", system-ui, -apple-system, sans-serif; font-size:14px; font-weight:400; }
+      .eye { fill:#737373; font-family:"Segoe UI", system-ui, -apple-system, sans-serif; font-size:12px; font-weight:600; letter-spacing:0.16em; }
+      .edge{ stroke:#525252; stroke-width:1.5; fill:none; }
+      .lbl { fill:#737373; font-family:"Segoe UI", system-ui, -apple-system, sans-serif; font-size:12px; }
+    </style>
+  </defs>
+
+  <!-- title -->
+  <text x="40" y="52" class="t" font-size="24">OpenAudit-HNS — Real-time perspective</text>
+  <text x="40" y="76" class="s">Perspective / not shipped — a generic real-time extension of the batch flow. The LLM routes and phrases; Python tools compute.</text>
+
+  <!-- band labels -->
+  <text x="40" y="136" class="eye">SOURCES · PERSPECTIVE</text>
+  <text x="40" y="272" class="eye">STREAM · PERSPECTIVE</text>
+  <text x="40" y="408" class="eye">SCORING · REUSED</text>
+  <text x="40" y="544" class="eye">RANKING · REUSED</text>
+  <text x="40" y="688" class="eye">SURFACES · SHIPPED</text>
+  <text x="40" y="864" class="eye">DECISION · HITL</text>
+
+  <!-- A event source -->
+  <rect class="box" x="230" y="104" width="340" height="64" rx="8"/>
+  <text x="400" y="132" class="t" text-anchor="middle">Event source</text>
+  <text x="400" y="154" class="s" text-anchor="middle">shift stream · new windows over time</text>
+
+  <!-- B stream ingestion -->
+  <rect class="box" x="710" y="104" width="340" height="64" rx="8"/>
+  <text x="880" y="132" class="t" text-anchor="middle">Stream ingestion</text>
+  <text x="880" y="154" class="s" text-anchor="middle">generic message queue · buffers events</text>
+
+  <!-- C stream processor -->
+  <rect class="box" x="230" y="240" width="340" height="64" rx="8"/>
+  <text x="400" y="268" class="t" text-anchor="middle">Stream processor</text>
+  <text x="400" y="290" class="s" text-anchor="middle">builds the same feature row schema</text>
+
+  <!-- D feature row -->
+  <rect class="box" x="640" y="240" width="410" height="64" rx="8"/>
+  <text x="845" y="268" class="t" text-anchor="middle" font-size="19">Feature row</text>
+  <text x="845" y="290" class="s" text-anchor="middle" font-size="13">consumption_gap_pct · idle_time_pct · load_variability_pct · segment</text>
+
+  <!-- E scoring service (reused) -->
+  <rect class="reuse" x="360" y="376" width="560" height="64" rx="8"/>
+  <text x="640" y="404" class="t" text-anchor="middle">Calibrated scoring + ranking</text>
+  <text x="640" y="426" class="s" text-anchor="middle">the same contract OpenAudit ships today · src/model.py</text>
+
+  <!-- F refreshed ranking (reused) -->
+  <rect class="reuse" x="340" y="508" width="600" height="72" rx="8"/>
+  <text x="640" y="540" class="t" text-anchor="middle">Refreshed submission.csv-style ranking</text>
+  <text x="640" y="564" class="s" text-anchor="middle">sample_id · score · rank · prediction (yes iff score &#8805; 0.5)</text>
+
+  <!-- K agent tools (reused) -->
+  <rect class="reuse" x="1000" y="472" width="250" height="56" rx="8"/>
+  <text x="1125" y="498" class="t" text-anchor="middle" font-size="18">Agent tools</text>
+  <text x="1125" y="518" class="s" text-anchor="middle" font-size="13">deterministic · compute numbers</text>
+
+  <!-- L llm router (reused) -->
+  <rect class="reuse" x="1000" y="552" width="250" height="56" rx="8"/>
+  <text x="1125" y="578" class="t" text-anchor="middle" font-size="18">LLM router</text>
+  <text x="1125" y="598" class="s" text-anchor="middle" font-size="13">routes &#38; phrases only — no numbers</text>
+
+  <!-- M cloud runtime note -->
+  <rect class="note" x="980" y="356" width="270" height="88" rx="8"/>
+  <text x="1115" y="384" class="s" text-anchor="middle" font-weight="600" fill="#cfd8e3">Cloud runtime (illustrative)</text>
+  <text x="1115" y="406" class="s" text-anchor="middle" font-size="12">managed container service</text>
+  <text x="1115" y="424" class="s" text-anchor="middle" font-size="12">+ object storage · GCP as example</text>
+
+  <!-- G streamlit -->
+  <rect class="box" x="160" y="656" width="280" height="64" rx="8"/>
+  <text x="300" y="684" class="t" text-anchor="middle">Streamlit app</text>
+  <text x="300" y="706" class="s" text-anchor="middle">port 8501</text>
+
+  <!-- H agent dashboard -->
+  <rect class="box" x="470" y="656" width="300" height="64" rx="8"/>
+  <text x="620" y="684" class="t" text-anchor="middle">Agent dashboard</text>
+  <text x="620" y="706" class="s" text-anchor="middle">port 8502</text>
+
+  <!-- I generic dashboard -->
+  <rect class="box" x="800" y="656" width="270" height="64" rx="8"/>
+  <text x="935" y="684" class="t" text-anchor="middle">Generic dashboard</text>
+  <text x="935" y="706" class="s" text-anchor="middle">or any review surface</text>
+
+  <!-- J human -->
+  <rect class="box" x="360" y="820" width="560" height="72" rx="8"/>
+  <text x="640" y="852" class="t" text-anchor="middle">Human validation (HITL)</text>
+  <text x="640" y="876" class="s" text-anchor="middle">a person confirms or dismisses — no automatic line shutdown</text>
+
+  <!-- footer not-shipped banner -->
+  <rect class="note" x="160" y="952" width="960" height="48" rx="8"/>
+  <text x="640" y="982" class="s" text-anchor="middle" fill="#cfd8e3">Perspective / not shipped — synthetic data, simulated target, no plant integration, none implemented today.</text>
+
+  <!-- edges -->
+  <!-- A -> B -->
+  <path class="edge" d="M570 136 L710 136" marker-end="url(#arrow)"/>
+  <text x="582" y="128" class="lbl">events over time</text>
+
+  <!-- B -> C -->
+  <path class="edge" d="M880 168 L880 208 Q880 240 820 240 L580 240" marker-end="url(#arrow)"/>
+  <text x="660" y="232" class="lbl">buffered windows</text>
+
+  <!-- C -> D -->
+  <path class="edge" d="M570 272 L640 272" marker-end="url(#arrow)"/>
+  <text x="578" y="264" class="lbl">build schema</text>
+
+  <!-- D -> E -->
+  <path class="edge" d="M845 304 L845 344 Q845 376 790 376 L770 376" marker-end="url(#arrow)"/>
+  <text x="792" y="340" class="lbl">one window at a time</text>
+
+  <!-- E -> F -->
+  <path class="edge" d="M640 440 L640 508" marker-end="url(#arrow)"/>
+  <text x="652" y="480" class="lbl">score &#38; rank</text>
+
+  <!-- F -> K (read scores) -->
+  <path class="edge" d="M940 528 Q990 516 1000 505" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+  <text x="946" y="508" class="lbl">read scores</text>
+
+  <!-- K <-> L -->
+  <path class="edge" d="M1125 528 L1125 552" marker-end="url(#arrow)"/>
+  <path class="edge" d="M1150 552 L1150 528" marker-end="url(#arrow)"/>
+
+  <!-- M -> E (optional hosting) -->
+  <path class="edge" d="M980 408 Q950 404 920 404" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+  <text x="928" y="396" class="lbl">optional hosting</text>
+
+  <!-- F -> surfaces -->
+  <path class="edge" d="M500 580 L320 656" marker-end="url(#arrow)"/>
+  <path class="edge" d="M620 580 L620 656" marker-end="url(#arrow)"/>
+  <path class="edge" d="M800 580 L930 656" marker-end="url(#arrow)"/>
+  <text x="350" y="624" class="lbl">refreshed priorities</text>
+
+  <!-- surfaces -> human -->
+  <path class="edge" d="M320 720 L520 820" marker-end="url(#arrow)"/>
+  <path class="edge" d="M620 720 L640 820" marker-end="url(#arrow)"/>
+  <text x="648" y="772" class="lbl">grounded explanation</text>
+  <path class="edge" d="M935 720 L780 820" marker-end="url(#arrow)"/>
+
+  <!-- human -> streamlit feedback -->
+  <path class="edge" d="M360 856 Q210 856 210 790 L210 720" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+  <text x="120" y="792" class="lbl">confirm / dismiss</text>
+</svg>

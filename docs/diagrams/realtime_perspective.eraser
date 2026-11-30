@@ -1,0 +1,60 @@
+// OpenAudit — Real-time Perspective (NOT SHIPPED).
+// Generic, vendor-neutral extension of the existing batch flow. Perspective only.
+// No real plant integration. Synthetic data, simulated target. A person decides.
+// The LLM routes & phrases only; deterministic Python tools compute every number.
+// Mermaid source: docs/diagrams/realtime-perspective.mmd
+// Dark SVG render: docs/img/realtime_perspective_dark.svg
+// Palette: primary #1f4e79, accent #c47b2b.
+
+title OpenAudit — Real-time Perspective (not shipped)
+
+direction right
+
+Live signals (perspective) [color: #1f4e79] {
+  Event source [icon: activity, label: "Shift stream · new windows over time"]
+  Stream ingestion [icon: inbox, label: "Generic message queue · buffers events"]
+}
+
+Stream processing (perspective) [color: #c47b2b] {
+  Feature builder [icon: settings, label: "Same feature row schema"]
+  Feature row [icon: file-text, label: "consumption_gap_pct · idle_time_pct · load_variability_pct · segment"]
+}
+
+Scoring contract (shipped today, reused) [color: #1f4e79] {
+  Scoring service [icon: scikit-learn, label: "Calibrated scoring + ranking (src/model.py)"]
+  Refreshed ranking [icon: pandas, label: "submission.csv-style ranking · score · rank · prediction"]
+}
+
+Explanation (shipped today, reused) [color: #c47b2b] {
+  Agent tools [icon: python, label: "Deterministic explanation tools"]
+  LLM router [icon: message-square, label: "LLM routes & phrases only — no numbers"]
+}
+
+Surfaces (shipped today) [color: #1f4e79] {
+  Streamlit app [icon: streamlit, label: ":8501 audit list"]
+  Agent dashboard [icon: streamlit, label: ":8502 Q&A"]
+  Generic dashboard [icon: layout, label: "or any review surface"]
+}
+
+Human validation [color: #c47b2b, icon: clipboard-check, label: "Person confirms or dismisses (HITL) — NO automatic line shutdown"]
+
+Cloud runtime (perspective, illustrative) [color: #e8eef4, icon: cloud, label: "Optional managed container service + object storage (GCP as a generic example)"]
+
+Not shipped note [color: #e8eef4, icon: shield, label: "Perspective / not shipped — synthetic data, simulated target, none implemented today"]
+
+Event source > Stream ingestion: events arrive over time
+Stream ingestion > Feature builder: buffered windows
+Feature builder > Feature row: build same schema
+Feature row > Scoring service: one window at a time
+Scoring service > Refreshed ranking: score & rank
+Refreshed ranking > Agent tools: read ranks & scores
+Agent tools > LLM router: JSON facts
+LLM router > Agent tools: tool + args
+Refreshed ranking > Streamlit app: refreshed priorities
+Refreshed ranking > Agent dashboard: refreshed priorities
+Refreshed ranking > Generic dashboard: refreshed priorities
+Streamlit app > Human validation: ranked exceptions
+Agent dashboard > Human validation: grounded explanation
+Generic dashboard > Human validation: ranked exceptions
+Human validation > Streamlit app: confirm / dismiss
+Cloud runtime > Scoring service: optional hosting
