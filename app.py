@@ -7,6 +7,8 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
+from agent.explain import load_params
+from src.capacity import capacity_curve, load_oof, metrics_for_audit_count, oof_denominator
 from src.model import (
     fit_calibrated_logistic,
     load_shift_tables,
@@ -15,9 +17,28 @@ from src.model import (
     predict_scores,
     project_root,
 )
+from src.ranking import cutoff_k
+from src.segments import segment_reading, segment_shares
+from src.shift_explain import explain_ranked_head
 
 DATA_DIR = Path(__file__).resolve().parent / "data"
 ROOT = project_root()
+HEAD_LIMIT = 10
+
+
+def _signal_chart(drivers: list[dict]) -> pd.DataFrame:
+    labels = []
+    for driver in drivers:
+        if driver["feature"] == "segment":
+            labels.append(f"segment ({driver['segment']})")
+        else:
+            labels.append(str(driver["feature"]))
+    return pd.DataFrame(
+        {
+            "signal": labels,
+            "contribution": [float(driver["contribution"]) for driver in drivers],
+        }
+    )
 
 
 def main() -> None:
@@ -32,7 +53,7 @@ def main() -> None:
         st.error(message)
         st.stop()
     try:
-        train, _evaluation = load_shift_tables(DATA_DIR)
+        train, evaluation = load_shift_tables(DATA_DIR)
     except (FileNotFoundError, ValueError) as exc:
         st.error(str(exc))
         st.stop()
@@ -49,6 +70,112 @@ def main() -> None:
         width="stretch",
         hide_index=True,
     )
+
+    st.subheader("Pourquoi ce shift ?")
+    st.caption(
+        "Dix premiers rangs au plus. Score et rang lus dans submission.csv. "
+        "Chaque barre est coefficient × valeur standardisée, plus l'effet segment. "
+        "Les paramètres gelés sont lus ; le modèle n'est pas réajusté."
+    )
+    try:
+        params = load_params()
+        limit = int(
+            st.number_input(
+                "Shifts en tête",
+                min_value=1,
+                max_value=min(HEAD_LIMIT, len(submission)),
+                value=min(HEAD_LIMIT, len(submission)),
+            )
+        )
+        explained = explain_ranked_head(submission, evaluation, params, limit=limit)
+    except FileNotFoundError as exc:
+        st.error(str(exc))
+    except ValueError as exc:
+        st.error(str(exc))
+    else:
+        for item in explained:
+            st.markdown(
+                f"**Rang {item['rank']}** · `{item['sample_id']}` · score {item['score']}"
+            )
+            chart = _signal_chart(item["contributions"])
+            st.bar_chart(
+                chart,
+                x="signal",
+                y="contribution",
+                horizontal=True,
+                sort=False,
+            )
+
+    oof_path = ROOT / "reports" / "oof_predictions.csv"
+    st.subheader("Capacité d'audit")
+    try:
+        oof = load_oof(oof_path)
+        n_shifts = oof_denominator(oof)
+        if n_shifts < 1:
+            raise ValueError("The OOF file has no shifts, so the capacity denominator is 0.")
+    except (FileNotFoundError, ValueError) as exc:
+        st.error(str(exc))
+        oof = None
+        n_shifts = 0
+    if oof is not None:
+        default_audits = min(n_shifts, cutoff_k(n_shifts, 0.10))
+        audits = int(
+            st.slider(
+                "audits per day",
+                min_value=1,
+                max_value=n_shifts,
+                value=default_audits,
+            )
+        )
+        point = metrics_for_audit_count(oof, audits)
+        st.caption(
+            "These values are cross-validated on past data, not on the evaluation set. "
+            f"Denominator: {int(point['denominator'])} rows in reports/oof_predictions.csv. "
+            "The chosen count is divided by that denominator. "
+            "A shift with no row in this file is absent because TimeSeriesSplit "
+            "does not score the earliest training days."
+        )
+        shown = pd.DataFrame(
+            {
+                "audit": [point["precision"], point["recall"], point["lift"]],
+                "random_baseline": [
+                    point["baseline_precision"],
+                    point["baseline_recall"],
+                    point["baseline_lift"],
+                ],
+            },
+            index=["precision", "recall", "lift"],
+        )
+        st.caption(
+            f"audits {int(point['audits'])} / denominator {int(point['denominator'])} "
+            f"= percent {point['percent']} (k = {int(point['k'])})."
+        )
+        st.dataframe(shown, width="stretch")
+        curve = capacity_curve(oof).set_index("percent")
+        st.line_chart(
+            curve[
+                [
+                    "precision",
+                    "recall",
+                    "lift",
+                    "baseline_precision",
+                    "baseline_recall",
+                    "baseline_lift",
+                ]
+            ]
+        )
+
+        st.subheader("Charge d'audit par ligne")
+        st.caption(
+            "Frame: mean of per-fold shares in reports/oof_predictions.csv "
+            "(retained model, day-blocked folds). Not the last fold only. "
+            "Not one pooled ranking. Not the evaluation set. "
+            "part_du_top_10 est la part moyenne de chaque ligne dans la liste auditée. "
+            "precision_dans_le_top est le taux de yes de cette ligne à l'intérieur du top 10 %."
+        )
+        shares = segment_shares(oof)
+        st.dataframe(shares, width="stretch")
+        st.write(segment_reading(shares))
 
     cv_path = ROOT / "reports" / "cv_metrics_flat.csv"
     st.subheader("Validation croisée (jours bloqués, 5 plis)")
