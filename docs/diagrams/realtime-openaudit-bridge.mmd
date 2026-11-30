@@ -1,0 +1,46 @@
+flowchart LR
+    classDef prior fill:#1f4e79,color:#ffffff,stroke:#163a5c
+    classDef oa fill:#c47b2b,color:#ffffff,stroke:#8d5a1e
+    classDef hitl fill:#4a7c59,color:#ffffff,stroke:#2d4a36
+
+    subgraph priorPath [Prior work real-time path - not in this repo]
+        edge["Edge IoT: MQTT simulateur"]
+        emqx["EMQX broker"]
+        kafka["Apache Kafka"]
+        medallion["Medallion Bronze Silver Gold PySpark Parquet MinIO"]
+        ml["LightGBM forecast Isolation Forest anomalies"]
+        mlops["MLflow MLOps"]
+        api["FastAPI serving"]
+        obs["Prometheus Grafana"]
+        bi["Power BI React portail LangGraph RAG assistant"]
+        edge --> emqx --> kafka --> medallion --> ml
+        ml --> mlops --> api
+        api --> obs
+        api --> bi
+    end
+
+    subgraph oaPath [OpenAudit batch path - shipped]
+        train["energy_shifts_train.csv"]
+        eval["energy_shifts_evaluation.csv"]
+        model["Calibrated logistic regression"]
+        sub["submission.csv rank and prediction"]
+        app["Streamlit app port 8501"]
+        agent["Agent dashboard port 8502 deterministic tools"]
+        train --> model
+        eval --> model --> sub
+        sub --> app
+        sub --> agent
+    end
+
+    gate["Human in the loop audit confirm dismiss"]
+    bridge["Future integration event bus score refresh alert routing"]
+
+    priorPath --> bridge
+    bridge --> oaPath
+    bridge --> gate
+    app --> gate
+    agent --> gate
+
+    class edge,emqx,kafka,medallion,ml,mlops,api,obs,bi prior
+    class train,eval,model,sub,app,agent oa
+    class gate,bridge hitl

@@ -50,7 +50,23 @@ Branch `chore/readme-badges` from `main` at `8f98d28`. Local commit only; not pu
 
 ## README batch-to-real-time perspective (`chore/readme-perspective`, 2026-11-30)
 
-`chore/readme-badges` fast-forward merged into `main` (`02b6131`). Perspective section added to `README.md` and `README.fr.md` after Context and vision. Labels **Perspective (not shipped)** / **non livré**. No PFE or plant streaming stack in repo (search: no `PFE`; no Kafka/OPC/MQTT/SCADA docs). Roadmap row: streaming ingestion + HITL as **Planned**, perspective only. Soubai GitHub already in Built by, authors, References. `submission.csv` sha256 unchanged. pytest not run. Streamlit not started. Stage 5 not started.
+`chore/readme-badges` fast-forward merged into `main` (`02b6131`). Perspective section added to `README.md` and `README.fr.md` after Context and vision. Labels **Perspective (not shipped)** / **non livré**. No prior-work streaming stack in repo (no Kafka/OPC/MQTT/SCADA docs in tree). Roadmap row: streaming ingestion + HITL as **Planned**, perspective only. Soubai GitHub already in Built by, authors, References. `submission.csv` sha256 unchanged. pytest not run. Streamlit not started. Stage 5 not started.
+
+## Real-time architecture bridge (`chore/pfe-perspective`, 2026-11-30)
+
+Branch `chore/pfe-perspective` from `main` at `acfb02a`. Documents prior work by ER-RAHOUTI Achraf (smart campus platform); named image-only PDF has no machine-readable text layer (**not verified**).
+
+- PDF: 78-page image-only export; `pypdf`, `pdfminer`, `pdftotext` empty. Architecture narrative grounded in readable sibling `main.pdf` (77 pages) with **sameness not verified** — see `docs/REALTIME_ARCHITECTURE_BRIDGE.md` and `docs/_facts.json` `prior_work_reference`.
+- README.md / README.fr.md: subsection **Reference architecture (prior work — real-time campus platform)** under Perspective (not shipped).
+- New: `docs/REALTIME_ARCHITECTURE_BRIDGE.md`, `docs/diagrams/realtime-openaudit-bridge.mmd` (neutral filenames for user-facing docs).
+- `.gitignore`: `.tmp_prior_work*` for local extraction temp files.
+- Eraser `create_diagram`: refused — plan file limit. Mermaid only; no `docs/img/realtime_openaudit_bridge.png`.
+- `submission.csv` sha256 unchanged: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`.
+- pytest not run (docs-only). Streamlit not started. Stage 5 not started.
+
+## Neutral prior-work labeling (`chore/pfe-perspective`, 2026-11-30)
+
+User-facing docs use neutral prior-work wording. Bridge artifacts: `docs/REALTIME_ARCHITECTURE_BRIDGE.md`, `docs/diagrams/realtime-openaudit-bridge.mmd`. `docs/_facts.json` key `prior_work_reference`. README EN/FR subsection **Reference architecture (prior work — real-time campus platform)**. Merged to `main` and pushed per author OK. `submission.csv` sha256 unchanged.
 
 ## Open questions
 

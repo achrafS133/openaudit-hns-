@@ -306,13 +306,48 @@
       "note": "Prints a classification report on that train-only day split, then a top 10 of evaluation scores. No metric is computed on the evaluation file. The classification-report floats are not copied here."
     }
   },
+  "prior_work_reference": {
+    "report_label": "ER-RAHOUTI Achraf — smart campus real-time platform (Master SDIA)",
+    "author": "ER-RAHOUTI Achraf",
+    "title_not_verified_from_named_pdf": "Plateforme Intelligente et Temps Réel de Supervision et d'Optimisation Énergétique d'un Smart Campus basée sur le Jumeau Numérique et le MLOps",
+    "named_pdf_extraction": "not verified — 78-page image-only Print To PDF; pypdf, pdfminer, pdftotext returned no body text",
+    "architecture_summary_source": "not verified from named image-only PDF; docs/REALTIME_ARCHITECTURE_BRIDGE.md cites readable sibling main.pdf (77 pages) — byte identity not verified",
+    "institutions_not_verified_from_named_pdf": "UM6P DEO AIDA stage; Master SDIA; Faculté des Sciences Moulay Ismail",
+    "technologies_mentioned_in_report_text": [
+      "MQTT",
+      "EMQX",
+      "Apache Kafka",
+      "Medallion architecture",
+      "PySpark",
+      "Parquet",
+      "MinIO",
+      "LightGBM",
+      "Isolation Forest",
+      "MLflow",
+      "FastAPI",
+      "Prometheus",
+      "Grafana",
+      "Power BI",
+      "BigQuery",
+      "React",
+      "LangGraph",
+      "Docker Compose",
+      "Google Cloud Pub/Sub",
+      "Cloud Storage",
+      "Cloud Run"
+    ],
+    "technologies_not_found_in_extracted_text": "OPC, SCADA, Modbus — not verified in extracted text",
+    "in_openaudit_requirements_txt": false,
+    "bridge_doc": "docs/REALTIME_ARCHITECTURE_BRIDGE.md",
+    "bridge_mermaid": "docs/diagrams/realtime-openaudit-bridge.mmd"
+  },
   "diagrams": {
     "source_of_truth": "docs/diagrams/*.mmd",
     "mmdc": "not installed",
     "compile": "not verified",
     "eraser_namespace": "user-eraser",
     "eraser_images_committed": false,
-    "eraser_note": "get_me succeeded. create_diagram refused private files, then refused a new shared file because the plan file limit is reached. No diagram was created and no image was downloaded."
+    "eraser_note": "Real-time bridge 2026-11-30: create_diagram refused — plan file limit. Mermaid only (realtime-openaudit-bridge.mmd). Prior stage: get_me succeeded; no Eraser PNG committed."
   },
   "screenshots": "not captured",
   "license": "MIT"

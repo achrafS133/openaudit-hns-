@@ -643,6 +643,19 @@ Industrial monitoring often moves from **periodic shift review** toward **event-
 
 That path carries risks this challenge already names: the CSVs are **synthetic**, the target is **simulated**, and model drift on real plant data is **not verified** here. Faster alerts only help if domain checks stay trustworthy. **SOUBAI Zakaria** frames energy drifts, audit priorities, and the words of the human path; the playbook in `docs/AUDIT_PLAYBOOK.md` remains **heuristics to validate with him**, not model output. Pairing batch ranking with real-time automation is complementary: ML narrows where to look; process engineering decides what to stop, fix, or dismiss on the shop floor.
 
+### Reference architecture (prior work — real-time campus platform, ER-RAHOUTI Achraf)
+
+**Not shipped in [openaudit-hns-](https://github.com/achrafS133/openaudit-hns-).** A separate **smart campus energy** platform from prior work (Master SDIA, UM6P / UMI): digital twin, end-to-end MLOps, and **real-time IoT ingestion**. Machine text from the named image-only PDF alone is **not verified** here; architecture terms below are documented in `docs/REALTIME_ARCHITECTURE_BRIDGE.md` from a readable sibling export (`main.pdf`) with **sameness to the named file not verified**—cross-checked section names (*Introduction Générale*, *Chapitre 2 — État de l’Art*, *Chapitre 3 — Architecture*).
+
+| Prior work real-time stack (report) | In this repository today |
+| --- | --- |
+| MQTT, EMQX, Apache Kafka, Medallion (Bronze/Silver/Gold), PySpark, MinIO | Absent (`requirements.txt` has no streaming stack) |
+| LightGBM forecast, Isolation Forest, MLflow, FastAPI serving | Absent (calibrated **logistic regression** on shift CSVs) |
+| Prometheus, Grafana, Power BI, React portail, LangGraph RAG assistant | Absent (Streamlit 8501, agent 8502, Ollama/NVIDIA/rules) |
+| Décideurs and ops users via BI / Command Center | Human auditor on ranked `submission.csv` |
+
+A plausible complement—not a merge today—would wire **event-driven ingestion** (Kafka/MQTT in that prior design) to the **same ranking and explanation contract** OpenAudit already ships: refresh scores on each new shift window, route exceptions through **human-in-the-loop** confirm/dismiss, and keep **SOUBAI Zakaria** as validator for any shop-floor wording. Diagram: `docs/diagrams/realtime-openaudit-bridge.mmd`.
+
 ## Design inspirations
 
 Only techniques that are implemented:

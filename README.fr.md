@@ -632,6 +632,19 @@ Le suivi industriel évolue souvent d'une **revue périodique des shifts** vers 
 
 Cette trajectoire reprend les risques déjà nommés dans le challenge : CSV **synthétiques**, cible **simulée**, dérive du modèle sur données usine **not verified** ici. Des alertes plus rapides n'aident que si les contrôles métier restent fiables. **SOUBAI Zakaria** cadre les dérives, les priorités d'audit et le vocabulaire du chemin humain ; le playbook `docs/AUDIT_PLAYBOOK.md` reste des **heuristiques à valider avec lui**, pas une sortie du modèle. Associer classement batch et automatisation temps réel est complémentaire : le ML cible où regarder ; l'ingénierie process décide quoi arrêter, corriger ou écarter en atelier.
 
+### Architecture de référence (travail antérieur — plateforme campus temps réel, ER-RAHOUTI Achraf)
+
+**Non livré dans [openaudit-hns-](https://github.com/achrafS133/openaudit-hns-).** Une plateforme **smart campus** distincte issue du travail antérieur (Master SDIA, UM6P / UMI) : jumeau numérique, chaîne MLOps bout en bout et **ingestion IoT temps réel**. Le texte machine du seul PDF nommé (export image) est **not verified** ici ; les termes d'architecture ci-dessous sont détaillés dans `docs/REALTIME_ARCHITECTURE_BRIDGE.md` à partir d'un export texte lisible (`main.pdf`), **identité byte à byte avec le PDF nommé non vérifiée**, et intitulés de sections (*Introduction Générale*, *Chapitre 2 — État de l'Art*, *Chapitre 3 — Architecture*).
+
+| Stack temps réel (rapport antérieur) | Dans ce dépôt aujourd'hui |
+| --- | --- |
+| MQTT, EMQX, Apache Kafka, Medallion (Bronze/Silver/Gold), PySpark, MinIO | Absent (pas de stack streaming dans `requirements.txt`) |
+| LightGBM, Isolation Forest, MLflow, serving FastAPI | Absent (régression logistique **calibrée** sur CSV de shifts) |
+| Prometheus, Grafana, Power BI, portail React, assistant RAG LangGraph | Absent (Streamlit 8501, agent 8502, Ollama/NVIDIA/règles) |
+| Décideurs et équipes ops via BI / Command Center | Auditeur humain sur `submission.csv` classé |
+
+Un complément plausible — pas une fusion aujourd'hui — raccorderait l'**ingestion événementielle** (Kafka/MQTT dans ce design antérieur) au **même contrat de classement et d'explication** qu'OpenAudit livre déjà : rafraîchir les scores à chaque fenêtre de shift, router les exceptions via un **humain dans la boucle** (confirmer/écarter), et garder **SOUBAI Zakaria** comme valideur du langage atelier. Schéma : `docs/diagrams/realtime-openaudit-bridge.mmd`.
+
 ## Inspirations de conception
 
 Seules les techniques réellement implémentées :
