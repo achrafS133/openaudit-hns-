@@ -8,6 +8,8 @@ Default artwork is **dark mode**: near-black canvas, white typography, gray acce
 |-------|--------|----------|
 | [`banner.svg`](banner.svg) | **Default** — minimal dark hero | README hero, juror PDFs, print |
 | [`social_preview.svg`](social_preview.svg) | **Default** — centered dark card | GitHub / Open Graph preview |
+| [`architecture_dark.svg`](architecture_dark.svg) | **Default** — minimal dark architecture figure (near-black, white text, gray edges) matching the hero. Flow: train/eval CSVs → TimeSeriesSplit → calibrated logistic → submission.csv → app 8501 / agent 8502 / run_cli.py → human | README Architecture section |
+| [`openaudit_architecture.png`](openaudit_architecture.png) | Navy/amber Eraser render (`#1f4e79`, `#c47b2b`) | Alternate / reference; linked from README |
 | [`archive/banner_tech_temple.svg`](archive/banner_tech_temple.svg) | **Deprecated** — ornate tech-temple (navy/orange, Drift Radar) | History only; never use in README hero or OG |
 | [`archive/social_preview_tech_temple.svg`](archive/social_preview_tech_temple.svg) | **Deprecated** — temple social variant | History only; do not use for OG tags |
 
