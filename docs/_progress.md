@@ -304,7 +304,8 @@ Branch `docs/pitch` from `main` at `9d3727e`. Documentation only.
 
 - Added `docs/pitch/`: `README.md`, `pitch_2min.md`, `demo_script.md`, `slides_outline.md`, `jury_qa.md`. Numbers and ports from `docs/_facts.json` / Makefile (`8501`, `8502`).
 - `submission.csv` sha256 unchanged. pytest recorded on merge branch (68 passed).
-- Not merged to `main` until user **GO**. Push branch optional.
+- `pytest -q`: **68 passed** (12.60s). `submission.csv` sha256 unchanged.
+- Branch **pushed** to `origin/docs/pitch` (tip `76cf746`). Not merged to `main` until user **GO**.
 
 ## Do not start
 
