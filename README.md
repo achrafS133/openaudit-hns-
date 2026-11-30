@@ -4,19 +4,26 @@
 
 <!-- Hero: docs/img/banner.svg (dark minimal). Social: docs/img/social_preview.svg. See docs/img/README.md. -->
 
+> **Rank every shift by audit priority, so a limited crew opens the few that matter.**
+
 **Calibrated scoring · Rank-based audit · Explainable agent · Human-in-the-loop**
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/) [![pandas 3.1.1](https://img.shields.io/badge/pandas-3.1.1-150458?style=flat-square&logo=pandas&logoColor=white)](https://pandas.pydata.org/) [![scikit-learn 1.9.1](https://img.shields.io/badge/scikit--learn-1.9.1-F7931E?style=flat-square&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/) [![Streamlit 1.67.0](https://img.shields.io/badge/Streamlit-1.67.0-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](https://streamlit.io/) [![pytest 9.2.0](https://img.shields.io/badge/pytest-9.2.0-0A9EDC?style=flat-square&logo=pytest&logoColor=white)](https://docs.pytest.org/) [![Jupyter 1.1.1](https://img.shields.io/badge/Jupyter-1.1.1-F37626?style=flat-square&logo=jupyter&logoColor=white)](https://jupyter.org/) [![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE) [![Ollama](https://img.shields.io/badge/LLM-Ollama-black?style=flat-square)](https://ollama.com/) [![NVIDIA NIM](https://img.shields.io/badge/LLM-NVIDIA%20NIM%20(optional)-76B900?style=flat-square&logo=nvidia&logoColor=white)](https://build.nvidia.com/)
 
-Dislog / DMD, Mission Control: detecting energy drifts. The shift files are synthetic. The target is simulated.
+Dislog / DMD, Mission Control: detecting energy drifts. The shift files are synthetic. The target is simulated. Built by [ER-RAHOUTI Achraf](https://www.linkedin.com/in/achraf-errahouti/) ([GitHub](https://github.com/achrafS133)) and [SOUBAI Zakaria](https://www.linkedin.com/in/soubai-zakaria/) ([GitHub](https://github.com/zsoubai-eng)).
 
-Built by [ER-RAHOUTI Achraf](https://www.linkedin.com/in/achraf-errahouti/) ([GitHub](https://github.com/achrafS133)) and [SOUBAI Zakaria](https://www.linkedin.com/in/soubai-zakaria/) ([GitHub](https://github.com/zsoubai-eng)).
+`KEY RESULTS` — day-blocked cross-validation (`cv_metrics.csv`). `@10` means the top 10% of each test window, not 10 rows.
+
+| Rank the top 10% by | precision@10 | recall@10 | lift@10 |
+| --- | --- | --- | --- |
+| Calibrated logistic — retained | **0.98** (std 0.0298) | 0.2164 (std 0.0097) | **2.1639** (std 0.0965) |
+| Prior dummy baseline | 0.4667 (std 0.0471) | 0.1031 (std 0.0119) | 1.0313 (std 0.1195) |
+
+Every number on this page is copied from [docs/_facts.json](docs/_facts.json), rebuilt from the repo files on 2026-11-30. These are cross-validation figures on past training days, not a plant trial.
 
 [Overview](#overview) · [Why](#why-openaudit) · [Use cases](#use-cases) · [Architecture](#architecture) · [Agent](#agent) · [Data](#data-schema) · [Model](#model-and-evaluation) · [Quick start](#quick-start) · [Authors](#authors-and-roles)
 
-Français: [README.fr.md](README.fr.md). Agent guide: [README_agent.md](README_agent.md). Diagrams: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-
-Continuous integration runs on `main` via [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (pytest and `validate_submission`). No shields.io CI badge in the hero row.
+Français: [README.fr.md](README.fr.md). Agent guide: [README_agent.md](README_agent.md). Diagrams: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). CI on `main`: [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs pytest and `validate_submission`; no shields.io CI badge in the hero.
 
 ## Contents
 
@@ -43,6 +50,8 @@ Continuous integration runs on `main` via [`.github/workflows/ci.yml`](.github/w
 - [Contributing and license](#contributing-and-license)
 - [References](#references)
 
+`MISSION`
+
 ## Overview
 
 A process owner cannot audit every shift. OpenAudit-HNS fits a calibrated logistic regression on the training file, scores each evaluation shift with the probability of `yes`, and writes `submission.csv` in rank order. Python tools explain a row. The language model only chooses a tool and phrases the tool JSON. A person decides. The score does not stop a line.
@@ -58,7 +67,7 @@ A process owner cannot audit every shift. OpenAudit-HNS fits a calibrated logist
 | Human flag on a devis | `agent/tools.py` | A user choice overrides the stored prediction for that PDF |
 | Language providers | `agent/providers.py` | Ollama by default, optional NVIDIA, rules mode if both fail |
 
-Every number on this page is copied from [docs/_facts.json](docs/_facts.json), which was rebuilt from those files on 2026-11-30.
+`RATIONALE`
 
 ## Why OpenAudit?
 
@@ -72,6 +81,8 @@ The notebook states the operating constraint: the industrial owner cannot audit 
 | A shallower boosted tree, kept only as a challenger | precision@10 **0.96** (std 0.0435). Mean PR-AUC 0.8444, against 0.8683 for the logistic model |
 
 The retained model is `logistique_calibree` because its mean PR-AUC stays within `0.01` of the best model (`PR_AUC_TOLERANCE`). These figures are cross-validation on past training days. They are not a plant trial.
+
+`OPERATIONS`
 
 ## Use cases
 
@@ -103,13 +114,17 @@ Whether 60 audits is a realistic Monday crew is a hypothesis for SOUBAI Zakaria.
 
 The checks a person would run on the three signals are drafted in [docs/AUDIT_PLAYBOOK.md](docs/AUDIT_PLAYBOOK.md). That note is heuristics to validate with SOUBAI Zakaria. It is not model output.
 
+`SYSTEM`
+
 ## Architecture
 
-Palette: `#1f4e79` and `#c47b2b`. Eraser renders (PNG) and DSL live under `docs/img/` and `docs/diagrams/openaudit_*.eraser`; tool logos clarify the OpenAudit stack. Mermaid in [docs/diagrams/](docs/diagrams/) remains editable source.
+`train.csv` feeds day-blocked cross-validation; the calibrated logistic scores the evaluation file (no metric) and writes `submission.csv`. The app (8501), the agent dashboard (8502), and `run_cli.py` read that file and never rewrite it. The LLM routes and phrases; Python tools compute. A person decides.
 
-![Batch ranking, submission, surfaces, agent, and human validation (Eraser tool logos for stack clarity)](docs/img/openaudit_architecture.png)
+![OpenAudit-HNS architecture: official files, day-blocked scoring, submission.csv, surfaces on ports 8501 and 8502, agent tools, and the human auditor](docs/img/architecture_dark.svg)
 
-Mermaid source: [docs/diagrams/architecture.mmd](docs/diagrams/architecture.mmd) · Eraser: [workspace](https://app.eraser.io/workspace/h2NknFh4Wf4ofFw8TxvK?diagram=wjj3pfYit66H_RJy8x8P) · DSL: [docs/diagrams/openaudit_architecture.eraser](docs/diagrams/openaudit_architecture.eraser). Full diagram set: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+Mermaid source of truth: [docs/diagrams/architecture.mmd](docs/diagrams/architecture.mmd). Full diagram set (sequence, entity, pipeline, provider chain, human validation): [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). The navy/amber Eraser render (`#1f4e79`, `#c47b2b`) and DSL also live under `docs/img/openaudit_architecture.png` and `docs/diagrams/openaudit_*.eraser` ([Eraser workspace](https://app.eraser.io/workspace/h2NknFh4Wf4ofFw8TxvK?diagram=wjj3pfYit66H_RJy8x8P)).
+
+`EXPLAINABILITY`
 
 ## Agent
 
@@ -145,6 +160,8 @@ Ollama was not run: nothing accepted connections at `localhost:11434`. That NVID
 
 Longer operator notes: [README_agent.md](README_agent.md).
 
+`DATA`
+
 ## Data schema
 
 Full card: [docs/DATA_CARD.md](docs/DATA_CARD.md) (counts and hashes from [docs/_facts.json](docs/_facts.json)).
@@ -171,6 +188,8 @@ Train dates run from 2026-09-01 to 2026-10-30 (60 days): ligne_A 609, ligne_B 59
 Evaluation dates run from 2026-10-31 to 2026-11-19 (20 days): ligne_A 204, ligne_B 206, ligne_C 190. There is no `target` column. Zero missing cells. Entity diagram: [docs/diagrams/schema.mmd](docs/diagrams/schema.mmd).
 
 `submission.csv` sha256: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842` (26849 bytes). `python scripts/validate_submission.py` checks the four columns, 600 rows, unique ids equal to the evaluation ids, a finite score in `[0, 1]`, the 0.5 rule, and rank order. It does not modify the file.
+
+`MODEL`
 
 ## Model and evaluation
 
@@ -224,6 +243,8 @@ The notebook states these choices. The code keeps them.
 Human validation states: [docs/diagrams/human-validation.mmd](docs/diagrams/human-validation.mmd).
 
 `Scored` and `Flagged` match what the software stores: a score, a rank, a prediction at 0.5, and, on a devis, an audit flag whose source is `submission` or `demande`. `Under review`, `Confirmed`, and `Dismissed` are the human path. They are not columns. SOUBAI Zakaria validates those words.
+
+`RUN IT`
 
 ## Quick start
 
@@ -384,6 +405,8 @@ The writing shape of this page follows [SECOND_BRAIN](https://github.com/achrafS
 | Streaming ingestion, rule gates, HITL on live signals (complement batch ranking) | Planned. Perspective only. Not in the repository. |
 | Pitch pack | Shipped under `docs/pitch/`. Stage 6 |
 | Final QA, tag | Planned. Stage 7. Not started |
+
+`TEAM`
 
 ## Authors and roles
 
