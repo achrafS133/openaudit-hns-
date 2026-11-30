@@ -32,6 +32,8 @@ from sklearn.model_selection import TimeSeriesSplit
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
+from src.ranking import cutoff_k, ndcg_at, rank_order
+
 RANDOM_STATE = 42
 N_SPLITS = 5
 RANK_FRACTIONS = (0.05, 0.10, 0.20)
@@ -148,8 +150,10 @@ def chronological_folds(dates: pd.Series, n_splits: int = N_SPLITS):
 
 
 def ranking_at(y_true: np.ndarray, y_score: np.ndarray, fraction: float) -> dict[str, float]:
-    k = max(1, int(round(len(y_true) * fraction)))
-    order = np.argsort(-y_score, kind="mergesort")
+    """Precision, recall, and lift at ``cutoff_k``. Same population as NDCG."""
+    y_true = np.asarray(y_true)
+    k = cutoff_k(len(y_true), fraction)
+    order = rank_order(y_score)
     hits = float(y_true[order[:k]].sum())
     precision = hits / k
     positives = float(y_true.sum())
@@ -173,6 +177,9 @@ def evaluate_scores(y_true: np.ndarray, y_score: np.ndarray) -> dict[str, float]
     metrics["brier"] = float(brier_score_loss(y_true, y_score))
     for fraction in RANK_FRACTIONS:
         metrics.update(ranking_at(y_true, y_score, fraction))
+    for fraction in RANK_FRACTIONS:
+        percent = int(round(fraction * 100))
+        metrics[f"ndcg@{percent}"] = ndcg_at(y_true, y_score, fraction)
     return metrics
 
 

@@ -32,18 +32,22 @@ OOF_COLUMNS = ["fold", "sample_id", "segment", "score", "y"]
 
 
 def flatten_summary(summary: pd.DataFrame) -> pd.DataFrame:
+    """One row per model and metric. NDCG rows are appended after the others."""
     metrics = list(dict.fromkeys(summary.columns.get_level_values(0)))
+    ndcg_metrics = [metric for metric in metrics if str(metric).startswith("ndcg@")]
+    base_metrics = [metric for metric in metrics if metric not in ndcg_metrics]
     rows: list[dict[str, object]] = []
-    for model in summary.index:
-        for metric in metrics:
-            rows.append(
-                {
-                    "model": model,
-                    "metric": metric,
-                    "mean": float(summary.loc[model, (metric, "mean")]),
-                    "std": float(summary.loc[model, (metric, "std")]),
-                }
-            )
+    for metric_group in (base_metrics, ndcg_metrics):
+        for model in summary.index:
+            for metric in metric_group:
+                rows.append(
+                    {
+                        "model": model,
+                        "metric": metric,
+                        "mean": float(summary.loc[model, (metric, "mean")]),
+                        "std": float(summary.loc[model, (metric, "std")]),
+                    }
+                )
     return pd.DataFrame(rows, columns=FLAT_COLUMNS)
 
 

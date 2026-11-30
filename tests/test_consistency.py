@@ -161,7 +161,8 @@ def test_flat_cv_matches_notebook_csv() -> None:
     """dummy and logistique_calibree match cv_metrics.csv at 4 decimals.
 
     hist_gradient_boosting does not. That gap is recorded in docs and
-    cv_metrics.csv is left unchanged.
+    cv_metrics.csv is left unchanged. ndcg rows are new and are not in
+    cv_metrics.csv, so they are not compared here.
     """
     flat = pd.read_csv(ROOT / "reports" / "cv_metrics_flat.csv")
     assert list(flat.columns) == ["model", "metric", "mean", "std"]
@@ -169,6 +170,8 @@ def test_flat_cv_matches_notebook_csv() -> None:
     stored = pd.read_csv(ROOT / "cv_metrics.csv", header=[0, 1], index_col=0)
     for row in flat.itertuples(index=False):
         if row.model == "hist_gradient_boosting":
+            continue
+        if row.metric not in stored.columns.get_level_values(0):
             continue
         for stat in ("mean", "std"):
             fresh = float(getattr(row, stat))
