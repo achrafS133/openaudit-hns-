@@ -2,7 +2,7 @@
 // Rendered in Eraser: https://app.eraser.io/workspace/DKdlhXlOXkj3hHQAjADt?diagram=DLA0ejHMTj1pCc1wW7u3
 // Palette: actors #1f4e79, signals #c47b2b. PNG: docs/img/openaudit_agent_sequence.png
 // Tool logos: streamlit, ollama, python; compact deterministic-tool legend in notes.
-// Mermaid source: docs/diagrams/agent-sequence.mmd
+// Mermaid source: docs/architecture/diagrams/agent-sequence.mmd
 
 title OpenAudit — Agent sequence (grounded answers)
 

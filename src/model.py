@@ -1,4 +1,4 @@
-"""Calibrated logistic regression and challengers (see SPEC.md).
+"""Calibrated logistic regression and challengers (see docs/product/SPEC.md).
 
 Scores are probabilities of ``yes`` in ``[0, 1]``. ``prediction`` is ``yes`` iff ``score >= 0.5``.
 Loaders reject non-numeric cells; the sklearn pipeline imputes NaN and ignores unknown segments.

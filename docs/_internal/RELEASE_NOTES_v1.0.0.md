@@ -20,9 +20,9 @@ Repository: [achrafS133/openaudit-hns-](https://github.com/achrafS133/openaudit-
 
 - **Ranking quality:** NDCG at 5%, 10%, and 20% cutoffs (`reports/cv_metrics_flat.csv`). **Capacity curve** and **line share** views via `src/capacity.py` on pooled OOF scores (1500 rows).
 - **Agent:** Eight Python tools (`top_k`, `explain_row`, `segment_summary`, `compare_segments`, `compare_days`, `daily_audit_plan`, `audit_dashboard`, `audit_devis_pdf`). **LLM routes and phrases only;** tools compute numbers; ungrounded figures are dropped. Default **Ollama** (`LLM_PROVIDER` unset); optional **NVIDIA**; **rules fallback** if providers fail.
-- **Documentation:** English **README**, dark minimal hero (`docs/img/banner.svg`), primary architecture figure (`docs/img/architecture_dark.svg`), Eraser renders, six Mermaid diagrams under `docs/diagrams/`. French perspective notes: `docs/PERSPECTIVE.fr.md`.
+- **Documentation:** English **README**, dark minimal hero (`docs/img/banner.svg`), primary architecture figure (`docs/img/architecture_dark.svg`), Eraser renders, six Mermaid diagrams under `docs/architecture/diagrams/`. French perspective notes: `docs/product/PERSPECTIVE.fr.md`.
 - **Pitch pack:** `docs/pitch/` (2-minute pitch, slides outline, demo script, jury Q&A).
-- **Cards:** `docs/MODEL_CARD.md`, `docs/DATA_CARD.md` — grounded in `cv_metrics.csv` and `docs/_facts.json`.
+- **Cards:** `docs/cards/MODEL_CARD.md`, `docs/cards/DATA_CARD.md` — grounded in `cv_metrics.csv` and `docs/_internal/_facts.json`.
 - **License:** MIT (both authors). **CI:** GitHub Actions — `pytest` + `scripts/validate_submission.py` on push/PR to `main`.
 
 ---
@@ -35,7 +35,7 @@ Repository: [achrafS133/openaudit-hns-](https://github.com/achrafS133/openaudit-
 | `validate_submission.py` | exit **0** — 600 rows; ranks and predictions match the score rule |
 | `submission.csv` sha256 | `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842` |
 
-Ground-truth index: `docs/_facts.json` (regenerated 2026-11-30). Release checklist: `docs/RELEASE_CHECKLIST.md`.
+Ground-truth index: `docs/_internal/_facts.json` (regenerated 2026-11-30). Release checklist: `docs/_internal/RELEASE_CHECKLIST.md`.
 
 ---
 
@@ -43,13 +43,13 @@ Ground-truth index: `docs/_facts.json` (regenerated 2026-11-30). Release checkli
 
 - The **score does not stop a line** — a **person decides** what to audit.
 - The **evaluation file has no target** and was **never** used for fitting, tuning, or reported metrics.
-- `docs/AUDIT_PLAYBOOK.md`, Monday crew-size examples, and column meanings are **heuristics to validate with SOUBAI Zakaria** — not model output.
+- `docs/product/AUDIT_PLAYBOOK.md`, Monday crew-size examples, and column meanings are **heuristics to validate with SOUBAI Zakaria** — not model output.
 
 ---
 
 ## Perspective (not shipped)
 
-Forward-looking local automation and illustrative cloud deployment (e.g. GCP) are described in [docs/PERSPECTIVE.md](PERSPECTIVE.md) ([fr](PERSPECTIVE.fr.md)). No confidential prior-report architecture is reproduced in public docs.
+Forward-looking local automation and illustrative cloud deployment (e.g. GCP) are described in [docs/product/PERSPECTIVE.md](../product/PERSPECTIVE.md) ([fr](../product/PERSPECTIVE.fr.md)). No confidential prior-report architecture is reproduced in public docs.
 
 ---
 

@@ -29,7 +29,7 @@
 
 1. Table sorted like `submission.csv` (read-only).
 2. Contribution bars for top ranks (frozen coefficients in `agent/logistic_params.json`).
-3. Capacity slider — default 150 audits on 1500 OOF rows; mention **60 audits** as a Monday scenario computed on past OOF data (precision 1.0, recall 0.088…, lift 2.206… in `docs/_facts.json`) — crew size is a hypothesis for SOUBAI Zakaria.
+3. Capacity slider — default 150 audits on 1500 OOF rows; mention **60 audits** as a Monday scenario computed on past OOF data (precision 1.0, recall 0.088…, lift 2.206… in `docs/_internal/_facts.json`) — crew size is a hypothesis for SOUBAI Zakaria.
 4. Optional: manual shift form — probability in `[0, 1]`, prediction at 0.5.
 
 **Say:** “The score is audit priority, not an automatic stop.”
@@ -66,7 +66,7 @@ Stop dashboard when done.
 
 ## 5. What we do not demo as product
 
-- Real-time ingestion, rule gates, HITL on live signals — perspective only: [docs/PERSPECTIVE.md](../PERSPECTIVE.md).
+- Real-time ingestion, rule gates, HITL on live signals — perspective only: [docs/product/PERSPECTIVE.md](../product/PERSPECTIVE.md).
 - Plant shutdown or OPC/SCADA integration — not in repo.
 
 ## Fallback if Streamlit fails

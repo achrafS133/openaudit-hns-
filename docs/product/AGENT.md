@@ -2,7 +2,7 @@
 
 The language model routes and phrases. Python computes every number from `submission.csv`. The score does not stop a line. The shift files are synthetic and the target is simulated.
 
-English project page: [README.md](README.md#agent). Diagrams: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Provider chain source: [docs/diagrams/provider-chain.mmd](docs/diagrams/provider-chain.mmd). Sequence source: [docs/diagrams/agent-sequence.mmd](docs/diagrams/agent-sequence.mmd).
+English project page: [README.md](../../README.md#agent). Diagrams: [docs/architecture/ARCHITECTURE.md](../architecture/ARCHITECTURE.md). Provider chain source: [docs/architecture/diagrams/provider-chain.mmd](../architecture/diagrams/provider-chain.mmd). Sequence source: [docs/architecture/diagrams/agent-sequence.mmd](../architecture/diagrams/agent-sequence.mmd).
 
 ## Run
 

@@ -17,7 +17,7 @@ A **calibrated logistic** model scores each evaluation shift, writes `submission
 Streamlit on port **8501** shows the ranked list, capacity curve, and contributions. Port **8502** is an agent that **routes** Python tools and **phrases** JSON answers — the LLM does not compute scores or ranks. A person confirms or dismisses; the score does not stop a line.
 
 **Process angle (15 s)**  
-SOUBAI Zakaria frames drifts, audit priorities, and shop-floor language. The three-signal checklist in `docs/AUDIT_PLAYBOOK.md` is a draft for him to validate — not model output.
+SOUBAI Zakaria frames drifts, audit priorities, and shop-floor language. The three-signal checklist in `docs/product/AUDIT_PLAYBOOK.md` is a draft for him to validate — not model output.
 
 **Close (10 s)**  
 OpenAudit-HNS is operate-and-optimize on the list: ML narrows where to look; engineering decides what to do on the floor. Repo: [openaudit-hns-](https://github.com/achrafS133/openaudit-hns-). Built by a data/AI engineer and a process engineer: where ML meets the shop floor.

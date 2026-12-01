@@ -1,6 +1,6 @@
 # Architecture
 
-Mermaid files in [docs/diagrams/](diagrams/) are the source of truth. The same diagrams are embedded in [README.md](../README.md#architecture).
+Mermaid files in [diagrams/](diagrams/) are the source of truth. The same diagrams are embedded in [README.md](../README.md#architecture).
 
 Palette: navy `#1f4e79`, amber `#c47b2b`, white text, labeled arrows. Flowcharts use `classDef`. The sequence, the entity diagram, and the provider flowchart also set Mermaid theme variables to those colors.
 
@@ -14,7 +14,7 @@ The app on port 8501 and the agent dashboard on port 8502 read `submission.csv`.
 
 Ports are `APP_PORT=8501` and `AGENT_PORT=8502` in the Makefile. Stage 4 did not start Streamlit.
 
-The state diagram is the human path. `Confirmed` and `Dismissed` are not columns. SOUBAI Zakaria validates those words. See [AUDIT_PLAYBOOK.md](AUDIT_PLAYBOOK.md).
+The state diagram is the human path. `Confirmed` and `Dismissed` are not columns. SOUBAI Zakaria validates those words. See [AUDIT_PLAYBOOK.md](../product/AUDIT_PLAYBOOK.md).
 
 ## architecture.mmd
 

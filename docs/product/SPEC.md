@@ -24,7 +24,7 @@ Dislog / DMD Mission Control: **prioritize daily energy shift audits** across `l
 | `sample_id` | yes | yes | Unique per file |
 | `observation_date` | yes | yes | Calendar day |
 | `segment` | yes | yes | `ligne_A` / `ligne_B` / `ligne_C` |
-| `consumption_gap_pct`, `idle_time_pct`, `load_variability_pct` | yes | yes | Process signals (draft semantics in `docs/AUDIT_PLAYBOOK.md`) |
+| `consumption_gap_pct`, `idle_time_pct`, `load_variability_pct` | yes | yes | Process signals (draft semantics in `docs/product/AUDIT_PLAYBOOK.md`) |
 | `target` | yes | **no** | yes = simulated overconsumption |
 
 ## Zero leakage
@@ -67,7 +67,7 @@ No LightGBM in this repo. No automatic line shutdown. **No fabricated DH / MAD /
 
 - **8501** — `app.py` (ranked list, capacity, explanations)
 - **8502** — `agent/dashboard.py` (tools compute; LLM routes/phrases only)
-- See `README_agent.md`
+- See [docs/product/AGENT.md](AGENT.md)
 
 ## Verification
 

@@ -1,6 +1,6 @@
 # Model card — OpenAudit-HNS
 
-Metrics below are **mean and sample std across 5 day-blocked folds** on the training file only, as stored in `cv_metrics.csv`. Source: [docs/_facts.json](_facts.json). The evaluation file is not used for fit or metrics.
+Metrics below are **mean and sample std across 5 day-blocked folds** on the training file only, as stored in `cv_metrics.csv`. Source: [docs/_internal/_facts.json](../_internal/_facts.json). The evaluation file is not used for fit or metrics.
 
 ## Task
 

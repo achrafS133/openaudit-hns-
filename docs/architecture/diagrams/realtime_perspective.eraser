@@ -1,6 +1,6 @@
 // OpenAudit — Real-time Perspective (NOT SHIPPED). Light canvas.
 // Illustrations: Kafka, Medallion, GitHub Actions, MLflow, Power BI — examples only.
-// Mermaid: docs/diagrams/realtime-perspective.mmd · Light SVG: docs/img/realtime_perspective_light.svg
+// Mermaid: docs/architecture/diagrams/realtime-perspective.mmd · Light SVG: docs/img/realtime_perspective_light.svg
 // Eraser workspace: https://app.eraser.io/workspace/NZV89msO10kMmA21q9g1
 // The LLM routes & phrases only; Python tools compute every number.
 

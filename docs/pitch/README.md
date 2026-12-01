@@ -9,6 +9,6 @@ OpenAudit-HNS — Dislog / DMD Mission Control, detecting energy drifts.
 | [slides_outline.md](slides_outline.md) | Deck structure (build slides separately) |
 | [jury_qa.md](jury_qa.md) | Anticipated questions and grounded answers |
 
-Numbers cited here match [docs/_facts.json](../_facts.json). Synthetic data; simulated target. Playbook wording is heuristics to validate with SOUBAI Zakaria.
+Numbers cited here match [docs/_internal/_facts.json](../_internal/_facts.json). Synthetic data; simulated target. Playbook wording is heuristics to validate with SOUBAI Zakaria.
 
 Authors: ER-RAHOUTI Achraf (AI / Data) · SOUBAI Zakaria (process).

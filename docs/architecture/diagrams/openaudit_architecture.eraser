@@ -2,7 +2,7 @@
 // Rendered in Eraser: https://app.eraser.io/workspace/h2NknFh4Wf4ofFw8TxvK?diagram=wjj3pfYit66H_RJy8x8P
 // Palette: primary #1f4e79, accent #c47b2b. PNG: docs/img/openaudit_architecture.png
 // Tool logos: python, pandas, scikit-learn, streamlit, ollama, nvidia (optional), CSV/HITL icons.
-// Mermaid source: docs/diagrams/architecture.mmd
+// Mermaid source: docs/architecture/diagrams/architecture.mmd
 
 title OpenAudit — Mission Control (drift radar)
 

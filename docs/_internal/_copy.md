@@ -1,6 +1,6 @@
 # Copy deck
 
-Numbers in the public pages come from `docs/_facts.json`. This file is the GitHub-facing wording.
+Numbers in the public pages come from `docs/_internal/_facts.json`. This file is the GitHub-facing wording.
 
 ## GitHub About
 

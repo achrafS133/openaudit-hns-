@@ -1,6 +1,6 @@
 # Data card — OpenAudit-HNS
 
-Facts are taken from [docs/_facts.json](_facts.json) (`generated`: 2026-11-30). This card does not invent columns or counts.
+Facts are taken from [docs/_internal/_facts.json](../_internal/_facts.json) (`generated`: 2026-11-30). This card does not invent columns or counts.
 
 ## Challenge context
 
@@ -23,7 +23,7 @@ Facts are taken from [docs/_facts.json](_facts.json) (`generated`: 2026-11-30). 
 | Missing cells | 0 |
 | `sample_id` | Unique |
 
-**Column meanings (draft)** — from [AUDIT_PLAYBOOK.md](AUDIT_PLAYBOOK.md), to validate with SOUBAI Zakaria; not model output.
+**Column meanings (draft)** — from [AUDIT_PLAYBOOK.md](../product/AUDIT_PLAYBOOK.md), to validate with SOUBAI Zakaria; not model output.
 
 | Column | Meaning |
 | --- | --- |

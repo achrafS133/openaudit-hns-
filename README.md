@@ -19,11 +19,11 @@ Dislog / DMD, Mission Control: detecting energy drifts. The shift files are synt
 | Calibrated logistic — retained | **0.98** (std 0.0298) | 0.2164 (std 0.0097) | **2.1639** (std 0.0965) |
 | Prior dummy baseline | 0.4667 (std 0.0471) | 0.1031 (std 0.0119) | 1.0313 (std 0.1195) |
 
-Every number on this page is copied from [docs/_facts.json](docs/_facts.json), rebuilt from the repo files on 2026-11-30. These are cross-validation figures on past training days, not a plant trial.
+Every number on this page is copied from [docs/_internal/_facts.json](docs/_internal/_facts.json), rebuilt from the repo files on 2026-11-30. These are cross-validation figures on past training days, not a plant trial.
 
 [Overview](#overview) · [Why](#why-openaudit) · [Use cases](#use-cases) · [Architecture](#architecture) · [Agent](#agent) · [Data](#data-schema) · [Model](#model-and-evaluation) · [Quick start](#quick-start) · [Authors](#authors-and-roles)
 
-Agent guide: [README_agent.md](README_agent.md). Diagrams: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). French perspective notes: [docs/PERSPECTIVE.fr.md](docs/PERSPECTIVE.fr.md). CI on `main`: [GitHub Actions](https://github.com/achrafS133/openaudit-hns-/actions/workflows/ci.yml) ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs pytest and `validate_submission`.
+Agent guide: [docs/product/AGENT.md](docs/product/AGENT.md). Diagrams: [docs/architecture/ARCHITECTURE.md](docs/architecture/ARCHITECTURE.md). French perspective notes: [docs/product/PERSPECTIVE.fr.md](docs/product/PERSPECTIVE.fr.md). CI on `main`: [GitHub Actions](https://github.com/achrafS133/openaudit-hns-/actions/workflows/ci.yml) ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs pytest and `validate_submission`.
 
 ## Contents
 
@@ -112,7 +112,7 @@ The same function draws the capacity curve in the app. The slider default is 150
 
 Whether 60 audits is a realistic Monday crew is a hypothesis for SOUBAI Zakaria. The module can compute the budget. The repository does not record a timed shop-floor trial of 60 audits.
 
-The checks a person would run on the three signals are drafted in [docs/AUDIT_PLAYBOOK.md](docs/AUDIT_PLAYBOOK.md). That note is heuristics to validate with SOUBAI Zakaria. It is not model output.
+The checks a person would run on the three signals are drafted in [docs/product/AUDIT_PLAYBOOK.md](docs/product/AUDIT_PLAYBOOK.md). That note is heuristics to validate with SOUBAI Zakaria. It is not model output.
 
 `SYSTEM`
 
@@ -122,11 +122,11 @@ The checks a person would run on the three signals are drafted in [docs/AUDIT_PL
 
 ![OpenAudit-HNS architecture: official files, day-blocked scoring, submission.csv, surfaces on ports 8501 and 8502, agent tools, and the human auditor](docs/img/architecture_dark.svg)
 
-*Primary figure — Mermaid source of truth: [docs/diagrams/architecture.mmd](docs/diagrams/architecture.mmd).*
+*Primary figure — Mermaid source of truth: [docs/architecture/diagrams/architecture.mmd](docs/architecture/diagrams/architecture.mmd).*
 
 ![Eraser render of the OpenAudit batch architecture (navy/amber `#1f4e79`/`#c47b2b`): official files, day-blocked scoring, submission.csv, surfaces on ports 8501/8502, agent tools, and the human auditor; tool logos used for stack clarity only, no partnership or endorsement](docs/img/openaudit_architecture.png)
 
-*Eraser render — [Eraser workspace](https://app.eraser.io/workspace/h2NknFh4Wf4ofFw8TxvK?diagram=wjj3pfYit66H_RJy8x8P) · DSL [docs/diagrams/openaudit_architecture.eraser](docs/diagrams/openaudit_architecture.eraser). Full diagram set (sequence, entity, pipeline, provider chain, human validation): [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).*
+*Eraser render — [Eraser workspace](https://app.eraser.io/workspace/h2NknFh4Wf4ofFw8TxvK?diagram=wjj3pfYit66H_RJy8x8P) · DSL [docs/architecture/diagrams/openaudit_architecture.eraser](docs/architecture/diagrams/openaudit_architecture.eraser). Full diagram set (sequence, entity, pipeline, provider chain, human validation): [docs/architecture/ARCHITECTURE.md](docs/architecture/ARCHITECTURE.md).*
 
 `EXPLAINABILITY`
 
@@ -148,7 +148,7 @@ Routing and phrasing use temperature 0, one system message, and no stream. Insid
 
 ![Eraser render of the agent question-to-answer sequence: user question, keyword or LLM routing, Python tool call, grounded JSON, and phrased answer; tool logos used for stack clarity only, no partnership or endorsement](docs/img/openaudit_agent_sequence.png)
 
-Mermaid source: [docs/diagrams/agent-sequence.mmd](docs/diagrams/agent-sequence.mmd) and [docs/diagrams/provider-chain.mmd](docs/diagrams/provider-chain.mmd) · Eraser: [workspace](https://app.eraser.io/workspace/DKdlhXlOXkj3hHQAjADt?diagram=DLA0ejHMTj1pCc1wW7u3) · DSL: [docs/diagrams/openaudit_agent_sequence.eraser](docs/diagrams/openaudit_agent_sequence.eraser).
+Mermaid source: [docs/architecture/diagrams/agent-sequence.mmd](docs/architecture/diagrams/agent-sequence.mmd) and [docs/architecture/diagrams/provider-chain.mmd](docs/architecture/diagrams/provider-chain.mmd) · Eraser: [workspace](https://app.eraser.io/workspace/DKdlhXlOXkj3hHQAjADt?diagram=DLA0ejHMTj1pCc1wW7u3) · DSL: [docs/architecture/diagrams/openaudit_agent_sequence.eraser](docs/architecture/diagrams/openaudit_agent_sequence.eraser).
 
 Privacy: the NVIDIA client sends the question, the system instruction, and the tool JSON. A payload that contains the raw CSV header is refused (`Refusing to send raw CSV content to NVIDIA.`). The key stays in `.env`, which is gitignored. Model ids are read from the environment. They are not written in Python.
 
@@ -162,15 +162,15 @@ The fixed 10-question comparison, fallback off, is in `reports/agent_eval_provid
 
 Ollama was not run: nothing accepted connections at `localhost:11434`. That NVIDIA run set `NVIDIA_TIMEOUT` to 120 seconds. The code default is 60. Rate limits depend on the account and the model. They are not fixed in this repository.
 
-Longer operator notes: [README_agent.md](README_agent.md).
+Longer operator notes: [docs/product/AGENT.md](docs/product/AGENT.md).
 
 `DATA`
 
 ## Data schema
 
-Full card: [docs/DATA_CARD.md](docs/DATA_CARD.md) (counts and hashes from [docs/_facts.json](docs/_facts.json)).
+Full card: [docs/cards/DATA_CARD.md](docs/cards/DATA_CARD.md) (counts and hashes from [docs/_internal/_facts.json](docs/_internal/_facts.json)).
 
-Column meanings for the three signals are the draft in [docs/AUDIT_PLAYBOOK.md](docs/AUDIT_PLAYBOOK.md), for SOUBAI Zakaria to validate. They are not coefficients.
+Column meanings for the three signals are the draft in [docs/product/AUDIT_PLAYBOOK.md](docs/product/AUDIT_PLAYBOOK.md), for SOUBAI Zakaria to validate. They are not coefficients.
 
 | Column | Files | Meaning in this repository |
 | --- | --- | --- |
@@ -189,7 +189,7 @@ Column meanings for the three signals are the draft in [docs/AUDIT_PLAYBOOK.md](
 
 Train dates run from 2026-09-01 to 2026-10-30 (60 days): ligne_A 609, ligne_B 598, ligne_C 593. Zero missing cells.
 
-Evaluation dates run from 2026-10-31 to 2026-11-19 (20 days): ligne_A 204, ligne_B 206, ligne_C 190. There is no `target` column. Zero missing cells. Entity diagram: [docs/diagrams/schema.mmd](docs/diagrams/schema.mmd).
+Evaluation dates run from 2026-10-31 to 2026-11-19 (20 days): ligne_A 204, ligne_B 206, ligne_C 190. There is no `target` column. Zero missing cells. Entity diagram: [docs/architecture/diagrams/schema.mmd](docs/architecture/diagrams/schema.mmd).
 
 `submission.csv` sha256: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842` (26849 bytes). `python scripts/validate_submission.py` checks the four columns, 600 rows, unique ids equal to the evaluation ids, a finite score in `[0, 1]`, the 0.5 rule, and rank order. It does not modify the file.
 
@@ -197,9 +197,9 @@ Evaluation dates run from 2026-10-31 to 2026-11-19 (20 days): ligne_A 204, ligne
 
 ## Model and evaluation
 
-Full card: [docs/MODEL_CARD.md](docs/MODEL_CARD.md) (metrics from `cv_metrics.csv` only).
+Full card: [docs/cards/MODEL_CARD.md](docs/cards/MODEL_CARD.md) (metrics from `cv_metrics.csv` only).
 
-Cross-validation is `TimeSeriesSplit` on calendar days, 5 folds. A day stays on one side of the cut. Each test window is after its train window. Calibration is fit only inside the past window. The evaluation file is never used to fit, tune, or compute a metric. Pipeline diagram: [docs/diagrams/ml-pipeline.mmd](docs/diagrams/ml-pipeline.mmd).
+Cross-validation is `TimeSeriesSplit` on calendar days, 5 folds. A day stays on one side of the cut. Each test window is after its train window. Calibration is fit only inside the past window. The evaluation file is never used to fit, tune, or compute a metric. Pipeline diagram: [docs/architecture/diagrams/ml-pipeline.mmd](docs/architecture/diagrams/ml-pipeline.mmd).
 
 Estimators, all with `random_state` 42:
 
@@ -209,7 +209,7 @@ Estimators, all with `random_state` 42:
 | `logistique_calibree` | Median impute, `StandardScaler`, most-frequent impute and `OneHotEncoder(handle_unknown="ignore")` on `segment`, `LogisticRegression(max_iter=1000)` with no `class_weight`, then `CalibratedClassifierCV(method="sigmoid", cv=3, ensemble=False)` |
 | `hist_gradient_boosting` | Same preprocessor, `HistGradientBoostingClassifier(max_depth=3, learning_rate=0.08, max_iter=150, l2_regularization=1.0)` |
 
-The table below copies mean and std from `cv_metrics.csv`, plus NDCG from `reports/cv_metrics_flat.csv`. NDCG is not in `cv_metrics.csv`. On the shared metrics, the flat file matches `dummy` and `logistique_calibree` at 4 decimals. `hist_gradient_boosting` in the flat file differs; the gap is listed in [docs/_progress.md](docs/_progress.md) and `cv_metrics.csv` was left unchanged. Cells are `mean (std)`.
+The table below copies mean and std from `cv_metrics.csv`, plus NDCG from `reports/cv_metrics_flat.csv`. NDCG is not in `cv_metrics.csv`. On the shared metrics, the flat file matches `dummy` and `logistique_calibree` at 4 decimals. `hist_gradient_boosting` in the flat file differs; the gap is listed in [docs/_internal/_progress.md](docs/_internal/_progress.md) and `cv_metrics.csv` was left unchanged. Cells are `mean (std)`.
 
 | Metric | dummy | logistique_calibree | hist_gradient_boosting |
 | --- | --- | --- | --- |
@@ -244,7 +244,7 @@ The notebook states these choices. The code keeps them.
 - The interaction `gap_x_idle` (`consumption_gap_pct * idle_time_pct`) was tested. It is kept only if the mean PR-AUC gain is at least `0.01`. The notebook displays the gain as `-0.000` after rounding to 3 decimals, and drops the feature. The unrounded gain is only what the notebook displays at that precision.
 - No automatic line shutdown. The score is an audit priority. A person decides.
 
-Human validation states: [docs/diagrams/human-validation.mmd](docs/diagrams/human-validation.mmd).
+Human validation states: [docs/architecture/diagrams/human-validation.mmd](docs/architecture/diagrams/human-validation.mmd).
 
 `Scored` and `Flagged` match what the software stores: a score, a rank, a prediction at 0.5, and, on a devis, an audit flag whose source is `submission` or `demande`. `Under review`, `Confirmed`, and `Dismissed` are the human path. They are not columns. SOUBAI Zakaria validates those words.
 
@@ -344,16 +344,29 @@ On `main`, GitHub Actions runs the same pytest and validator ([`.github/workflow
 
 ## Project structure
 
-| Area | Paths |
-| --- | --- |
-| Deliverable | `submission.csv`, `cv_metrics.csv`, `solution.ipynb` |
-| Runtime | `app.py` (8501), `agent/dashboard.py` (8502), `run_cli.py`, `src/model.py`, `agent/tools.py` |
-| Data | `data/raw/energy_shifts_*.csv` |
-| Reports | `reports/cv_metrics_flat.csv`, `reports/oof_predictions.csv`, `reports/agent_eval_providers.md` |
-| Docs | `docs/ARCHITECTURE.md`, `docs/PERSPECTIVE.md`, `docs/_facts.json`, `docs/diagrams/*.mmd` |
-| Quality | `scripts/validate_submission.py`, `tests/`, `.github/workflows/ci.yml` |
+Annotated tree (tracked at this commit; see [docs/README.md](docs/README.md) for doc links):
 
-Full inventory: [docs/_inventory.md](docs/_inventory.md).
+```text
+openaudit-hns-/
+├── README.md, LICENSE, CITATION.cff, CONTRIBUTING.md
+├── Makefile, requirements.txt, .env.example, .gitignore, .gitattributes
+├── solution.ipynb, submission.csv, cv_metrics.csv   # deliverable + protected pins
+├── app.py, run_cli.py                                 # Streamlit 8501 / CLI entry
+├── src/                     # ML: model, features, CV, audit queue
+├── agent/                   # LLM agent tools, providers, dashboard (8502)
+├── data/raw/                # official CSVs (no target on evaluation)
+├── reports/                 # versioned metrics/OOF; reports/generated/ gitignored
+├── scripts/, tests/, .github/
+└── docs/
+    ├── README.md            # documentation index
+    ├── architecture/        # ARCHITECTURE.md, diagrams/
+    ├── cards/               # DATA_CARD, MODEL_CARD
+    ├── product/             # SPEC, PLAN, AGENT, playbook, PERSPECTIVE*
+    ├── pitch/, img/
+    └── _internal/           # _facts, _progress, release notes
+```
+
+Full inventory: [docs/_internal/_inventory.md](docs/_internal/_inventory.md).
 
 ## Tech stack
 
@@ -367,7 +380,7 @@ The CSVs in this repository are synthetic. The target is simulated. They are not
 
 ### Hypotheses to validate with SOUBAI Zakaria
 
-1. The three signal checks in `docs/AUDIT_PLAYBOOK.md` match how a process engineer opens a shift.
+1. The three signal checks in `docs/product/AUDIT_PLAYBOOK.md` match how a process engineer opens a shift.
 2. A Monday budget of 60 audits is a realistic crew size. The 60-audit precision on this page is a calculation on past out-of-fold rows.
 3. The words Scored, Flagged, Under review, Confirmed, and Dismissed match the shop floor. Confirmed and Dismissed are not stored.
 4. Ranking the head of the list is the right use of a limited crew. The 0.5 rule is the submission contract. It was not searched.
@@ -379,13 +392,13 @@ The CSVs in this repository are synthetic. The target is simulated. They are not
 
 **Streaming ingestion**, **rule gates**, and **HITL on live signals** are **not shipped** in this repository (batch ranking, ports 8501/8502 only). The following is a **perspective only**, not a commitment to build.
 
-**Future perspectives (not shipped):** *local automation* — a scheduled job (Makefile/cron/Task Scheduler) that re-runs scoring + `validate_submission`, and a one-command Docker run of the app/agent; *cloud deployment* — the same batch pipeline and Streamlit surfaces on a generic managed container runtime with CSVs and `submission.csv` in object storage (GCP Cloud Run / Cloud Storage named only as illustrations). Synthetic data, simulated target, no plant integration, no automatic line shutdown — a person decides; the LLM only routes/phrases, Python tools compute. *Local automation* and *cloud deployment* are text-only in [docs/PERSPECTIVE.md](docs/PERSPECTIVE.md) ([fr](docs/PERSPECTIVE.fr.md)) (no diagram assets). A generic *real-time data* extension (event source → stream processor → same scoring/ranking contract → HITL) is sketched below — [full narrative](docs/PERSPECTIVE.md#real-time-data-perspective-not-shipped).
+**Future perspectives (not shipped):** *local automation* — a scheduled job (Makefile/cron/Task Scheduler) that re-runs scoring + `validate_submission`, and a one-command Docker run of the app/agent; *cloud deployment* — the same batch pipeline and Streamlit surfaces on a generic managed container runtime with CSVs and `submission.csv` in object storage (GCP Cloud Run / Cloud Storage named only as illustrations). Synthetic data, simulated target, no plant integration, no automatic line shutdown — a person decides; the LLM only routes/phrases, Python tools compute. *Local automation* and *cloud deployment* are text-only in [docs/product/PERSPECTIVE.md](docs/product/PERSPECTIVE.md) ([fr](docs/product/PERSPECTIVE.fr.md)) (no diagram assets). A generic *real-time data* extension (event source → stream processor → same scoring/ranking contract → HITL) is sketched below — [full narrative](docs/product/PERSPECTIVE.md#real-time-data-perspective-not-shipped).
 
 ![OpenAudit real-time perspective — light mode, not shipped (Kafka, Medallion, GitHub Actions, MLflow, Power BI as illustrations)](docs/img/realtime_perspective_light.svg)
 
 ![Eraser render — light mode with Kafka, Medallion, GitHub Actions, MLflow, Power BI logos (illustration)](docs/img/realtime_perspective_eraser.png)
 
-*[Eraser workspace](https://app.eraser.io/workspace/NZV89msO10kMmA21q9g1) · DSL [docs/diagrams/realtime_perspective.eraser](docs/diagrams/realtime_perspective.eraser) · Mermaid [docs/diagrams/realtime-perspective.mmd](docs/diagrams/realtime-perspective.mmd). Dark SVG: [docs/img/realtime_perspective_dark.svg](docs/img/realtime_perspective_dark.svg). Logos = examples, not partnerships.*
+*[Eraser workspace](https://app.eraser.io/workspace/NZV89msO10kMmA21q9g1) · DSL [docs/architecture/diagrams/realtime_perspective.eraser](docs/architecture/diagrams/realtime_perspective.eraser) · Mermaid [docs/architecture/diagrams/realtime-perspective.mmd](docs/architecture/diagrams/realtime-perspective.mmd). Dark SVG: [docs/img/realtime_perspective_dark.svg](docs/img/realtime_perspective_dark.svg). Logos = examples, not partnerships.*
 
 ## Design inspirations
 
@@ -407,9 +420,9 @@ The writing shape of this page follows [SECOND_BRAIN](https://github.com/achrafS
 | Streamlit app (8501) and agent dashboard (8502) | Shipped |
 | Ollama, optional NVIDIA, rules fallback | Shipped |
 | Tests that do not call the network (68 passed) | Shipped |
-| English README, MIT license, citation, code owners (`docs/PERSPECTIVE.fr.md` for French perspective notes) | Shipped |
+| English README, MIT license, citation, code owners (`docs/product/PERSPECTIVE.fr.md` for French perspective notes) | Shipped |
 | Banner, social preview, architecture SVGs under `docs/img/` | Shipped (stage 5) |
-| `docs/MODEL_CARD.md`, `docs/DATA_CARD.md` | Shipped |
+| `docs/cards/MODEL_CARD.md`, `docs/cards/DATA_CARD.md` | Shipped |
 | GitHub Actions CI on `main` | Shipped (hero badge → workflow) |
 | App and agent screenshots under `docs/img/` | Not captured |
 | Mermaid compile with `mmdc` | Optional local step |
@@ -418,7 +431,7 @@ The writing shape of this page follows [SECOND_BRAIN](https://github.com/achrafS
 | Local automation (scheduled re-scoring, one-command Docker run) | Planned. Perspective only. Not in the repository. |
 | Cloud deployment (managed container runtime, object storage; GCP as illustration) | Planned. Perspective only. Not in the repository. |
 | Pitch pack | Shipped under `docs/pitch/`. Stage 6 |
-| Final QA, tag `v1.0.0` | Shipped (Stage 7; see `docs/RELEASE_CHECKLIST.md`) |
+| Final QA, tag `v1.0.0` | Shipped (Stage 7; see `docs/_internal/RELEASE_CHECKLIST.md`) |
 
 `TEAM`
 

@@ -12,7 +12,7 @@ Le suivi industriel évolue souvent d'une **revue périodique des shifts** vers 
 
 Une étape plausible — hors de ce dépôt — inclut l'**ingestion temps réel**, des **portes de règles** et des **points HITL sur signaux live**. Ces points réutiliseraient les mêmes outils de score et d'explication sur chaque nouvelle fenêtre, sans retirer la personne de la décision.
 
-Les CSV de ce challenge sont **synthétiques** et la cible est **simulée**. Le comportement du modèle sur des données usine réelles est hors périmètre ici. Des alertes plus rapides n'aident que si les contrôles métier restent fiables. **SOUBAI Zakaria** cadre les dérives, les priorités d'audit et le vocabulaire du chemin humain ; `docs/AUDIT_PLAYBOOK.md` reste des **heuristiques à valider avec lui**, pas une sortie du modèle. Associer classement batch et automatisation temps réel est complémentaire : le ML cible où regarder ; l'ingénierie process décide quoi arrêter, corriger ou écarter en atelier.
+Les CSV de ce challenge sont **synthétiques** et la cible est **simulée**. Le comportement du modèle sur des données usine réelles est hors périmètre ici. Des alertes plus rapides n'aident que si les contrôles métier restent fiables. **SOUBAI Zakaria** cadre les dérives, les priorités d'audit et le vocabulaire du chemin humain ; `docs/product/AUDIT_PLAYBOOK.md` reste des **heuristiques à valider avec lui**, pas une sortie du modèle. Associer classement batch et automatisation temps réel est complémentaire : le ML cible où regarder ; l'ingénierie process décide quoi arrêter, corriger ou écarter en atelier.
 
 ## Automatisation locale (non livré)
 
@@ -38,9 +38,9 @@ Ce qui ne changerait **pas** :
 
 Également une **perspective seulement**, et **non livré**. Extension **batch** → flux : **Kafka, Medallion (bronze/silver/gold), GitHub Actions, MLflow et Power BI** sont cités **comme illustrations familières** — pas un engagement usine ni un partenariat.
 
-Figure principale (clair) : [`docs/img/realtime_perspective_light.svg`](img/realtime_perspective_light.svg). Mermaid : [`docs/diagrams/realtime-perspective.mmd`](diagrams/realtime-perspective.mmd).
+Figure principale (clair) : [`docs/img/realtime_perspective_light.svg`](../img/realtime_perspective_light.svg). Mermaid : [`docs/architecture/diagrams/realtime-perspective.mmd`](../architecture/diagrams/realtime-perspective.mmd).
 
-![Perspective temps réel OpenAudit — mode clair (non livré)](img/realtime_perspective_light.svg)
+![Perspective temps réel OpenAudit — mode clair (non livré)](../img/realtime_perspective_light.svg)
 
 - **Ingestion (illustration) :** source d'événements → **Apache Kafka**.
 - **Medallion (illustration) :** bronze → silver → or ; même schéma de features que le batch.
@@ -50,7 +50,7 @@ Figure principale (clair) : [`docs/img/realtime_perspective_light.svg`](img/real
 - **Surfaces :** **Power BI** (illustration) ; **Streamlit 8501** / **agent 8502** (livrés) ; piste chatbot qui **lit modèle + métriques dans MLflow** — les outils calculent ; le LLM reformule seulement.
 - **HITL** — confirmer / écarter ; **pas d'arrêt de ligne automatique**.
 
-![Rendu Eraser — mode clair avec logos (illustration)](img/realtime_perspective_eraser.png)
+![Rendu Eraser — mode clair avec logos (illustration)](../img/realtime_perspective_eraser.png)
 
 *[Workspace Eraser](https://app.eraser.io/workspace/NZV89msO10kMmA21q9g1) · Kafka, GitHub Actions, MLflow, Power BI, etc. — exemples seulement.*
 

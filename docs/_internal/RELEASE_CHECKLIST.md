@@ -24,13 +24,13 @@ Every item below was verified against the files on disk on 2026-11-30 (branch `c
 | 12 | CONTRIBUTING.md | PASS | Owners table with both authors and approved LinkedIn URLs; ground rules, checks, Conventional Commits; sha256 noted. |
 | 13 | `.env` gitignored; no committed secrets | PASS | `.gitignore` lists `.env`; `.env` not tracked. Secret scan across tracked files: 0 hits (no `nvapi-` keys, no inline API keys). |
 | 14 | `.env.example` has empty `NVIDIA_API_KEY` | PASS | `NVIDIA_API_KEY=` (empty). Provider defaults to `ollama`. |
-| 15 | `docs/_facts.json` consistent with `cv_metrics.csv` | PASS | README key-results (logistic precision@10 0.98 ±0.0298, recall@10 0.2164 ±0.0097, lift@10 2.1639 ±0.0965; dummy 0.4667 / 0.1031 / 1.0313) match `_facts.json` and `cv_metrics.csv` exactly. |
+| 15 | `docs/_internal/_facts.json` consistent with `cv_metrics.csv` | PASS | README key-results (logistic precision@10 0.98 ±0.0298, recall@10 0.2164 ±0.0097, lift@10 2.1639 ±0.0965; dummy 0.4667 / 0.1031 / 1.0313) match `_facts.json` and `cv_metrics.csv` exactly. |
 | 16 | CI workflow runs pytest + validator | PASS | `.github/workflows/ci.yml` on push/PR to `main`: setup Python 3.11, install `requirements.txt`, run `python -m pytest -q`, then `python scripts/validate_submission.py`. |
 | 17 | No absolute local paths in tracked files | PASS | `git grep` for `c:\Users\MSI` across tracked files (excluding `.cursor/`): 0 hits. |
 | 18 | Confidentiality — no prior-report architecture in public docs | PASS | Scan of tracked docs for prior smart-campus terms (EMQX, MinIO, Medallion, digital twin, OPC/SCADA, UM6P, SDIA, LangGraph, BigQuery, MLflow, …): only generic "not in this repo / not shipped" denials in `docs/PERSPECTIVE*.md` and `docs/pitch/*`; notebook source cells have 0 hits (earlier matches were base64 plot data). |
 | 19 | `docs/_private` gitignored | PASS | `.gitignore` lists `docs/_private/`; `REALTIME_ARCHITECTURE_BRIDGE.md` and `realtime-openaudit-bridge.mmd` are untracked. |
-| 20 | `docs/PERSPECTIVE.md` generic only | PASS | Forward-view, not-shipped framing; prior work described without reproducing architecture, figures, or report text. |
-| 21 | Mermaid diagrams present | PASS | 6 tracked `.mmd` under `docs/diagrams/`: architecture, agent-sequence, ml-pipeline, provider-chain, human-validation, schema. |
+| 20 | `docs/product/PERSPECTIVE.md` generic only | PASS | Forward-view, not-shipped framing; prior work described without reproducing architecture, figures, or report text. |
+| 21 | Mermaid diagrams present | PASS | 6 tracked `.mmd` under `docs/architecture/diagrams/`: architecture, agent-sequence, ml-pipeline, provider-chain, human-validation, schema. |
 | 22 | Architecture figures linked | PASS | `docs/img/architecture_dark.svg` (default, minimal dark) and `docs/img/openaudit_architecture.png` (Eraser render) linked from both READMEs; agent-sequence PNG linked. |
 | 23 | `banner.svg` minimal dark bilingual | PASS | Near-black `#0a0a0b`, white title "OpenAudit-HNS", EN + FR subtitles ("Mission Control · Energy drift ranking" / "Classement des dérives énergétiques"). |
 | 24 | LLM-never-computes framing intact | PASS | README, PERSPECTIVE, `_facts.json`, CONTRIBUTING all state the LLM routes/phrases only; Python computes scores, ranks, metrics. |
@@ -38,7 +38,7 @@ Every item below was verified against the files on disk on 2026-11-30 (branch `c
 
 ## Notes for the user to confirm
 
-- **Author GitHub URL for SOUBAI Zakaria.** `README.md` links SOUBAI Zakaria to `https://github.com/zsoubai-eng` alongside the approved LinkedIn URL. `.cursor/rules/openaudit.mdc` lists only a LinkedIn URL for SOUBAI Zakaria. This GitHub handle was a deliberate, recorded decision in a prior stage (`docs/_progress.md`: "GitHub links for both authors; Soubai `https://github.com/zsoubai-eng`") and is already on `main`. It was left unchanged in this QA pass to avoid undoing an approved prior change without a GO. Please confirm this handle is correct, or say the word and it will be removed from the public docs. `LICENSE`, `CITATION.cff`, `CODEOWNERS`, and `CONTRIBUTING.md` use only the rule-approved URLs.
+- **Author GitHub URL for SOUBAI Zakaria.** `README.md` links SOUBAI Zakaria to `https://github.com/zsoubai-eng` alongside the approved LinkedIn URL. `.cursor/rules/openaudit.mdc` lists only a LinkedIn URL for SOUBAI Zakaria. This GitHub handle was a deliberate, recorded decision in a prior stage (`docs/_internal/_progress.md`: "GitHub links for both authors; Soubai `https://github.com/zsoubai-eng`") and is already on `main`. It was left unchanged in this QA pass to avoid undoing an approved prior change without a GO. Please confirm this handle is correct, or say the word and it will be removed from the public docs. `LICENSE`, `CITATION.cff`, `CODEOWNERS`, and `CONTRIBUTING.md` use only the rule-approved URLs.
 
 ## Known limitations / open items
 
@@ -46,7 +46,7 @@ Every item below was verified against the files on disk on 2026-11-30 (branch `c
 - **Mermaid compile optional.** `mmdc` is not installed; the `.mmd` sources are the source of truth and render on GitHub. Pre-compiling to SVG/PNG is optional.
 - **Ollama live run not executed.** The local LLM run was not performed; the agent eval on record uses the rules provider and a prior NVIDIA run. No network calls in tests.
 - **SOUBAI Zakaria email absent by design.** No email address is published for either author; only approved LinkedIn (and, pending confirmation, the GitHub handle above) are used.
-- **Crew-size and audit playbook are heuristics.** `docs/AUDIT_PLAYBOOK.md` and any crew-size figures are heuristics to validate with SOUBAI Zakaria, not model results.
+- **Crew-size and audit playbook are heuristics.** `docs/product/AUDIT_PLAYBOOK.md` and any crew-size figures are heuristics to validate with SOUBAI Zakaria, not model results.
 
 ## Release gate
 

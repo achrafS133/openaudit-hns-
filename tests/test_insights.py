@@ -303,7 +303,7 @@ def test_app_copy_and_playbook_banner() -> None:
     assert "export_logistic_params" not in app_source
     assert 'evaluation["target"]' not in app_source
     assert "src.pipeline" not in app_source
-    playbook = (ROOT / "docs" / "AUDIT_PLAYBOOK.md").read_text(encoding="utf-8")
+    playbook = (ROOT / "docs" / "product" / "AUDIT_PLAYBOOK.md").read_text(encoding="utf-8")
     assert playbook.splitlines()[0] == (
         "DRAFT: domain heuristics to validate with SOUBAI Zakaria. Not model output."
     )

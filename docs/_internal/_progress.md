@@ -15,7 +15,7 @@ Repo: `achrafS133/openaudit-hns-`. Stage 4 is on `docs/readme-revamp` and is not
 
 ## Stage 0 result
 
-- `docs/_facts.json` written from the files on disk and from `cv_metrics.csv`.
+- `docs/_internal/_facts.json` written from the files on disk and from `cv_metrics.csv`.
 - `submission.csv` sha256 `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842` (26849 bytes). Unmodified versus HEAD.
 - `python -m pytest -q`: 18 collected, 16 passed, 2 failed. Interpreter: system CPython 3.11. No project virtualenv.
 - Failures: `test_devis_quantities_are_grounded`, `test_official_submission_contract`. Both raise `ValueError: Audit frame contains missing values after conversion.`
@@ -56,9 +56,9 @@ Branch `chore/readme-badges` from `main` at `8f98d28`. Local commit only; not pu
 
 Branch `chore/pfe-perspective` from `main` at `acfb02a`. Documents prior work by ER-RAHOUTI Achraf (smart campus platform); named image-only PDF has no machine-readable text layer (**not verified**).
 
-- PDF: 78-page image-only export; `pypdf`, `pdfminer`, `pdftotext` empty. Architecture narrative grounded in readable sibling `main.pdf` (77 pages) with **sameness not verified** — see `docs/REALTIME_ARCHITECTURE_BRIDGE.md` and `docs/_facts.json` `prior_work_reference`.
+- PDF: 78-page image-only export; `pypdf`, `pdfminer`, `pdftotext` empty. Architecture narrative grounded in readable sibling `main.pdf` (77 pages) with **sameness not verified** — see `docs/REALTIME_ARCHITECTURE_BRIDGE.md` and `docs/_internal/_facts.json` `prior_work_reference`.
 - README.md / README.fr.md: subsection **Reference architecture (prior work — real-time campus platform)** under Perspective (not shipped).
-- New: `docs/REALTIME_ARCHITECTURE_BRIDGE.md`, `docs/diagrams/realtime-openaudit-bridge.mmd` (neutral filenames for user-facing docs).
+- New: `docs/REALTIME_ARCHITECTURE_BRIDGE.md`, `docs/architecture/diagrams/realtime-openaudit-bridge.mmd` (neutral filenames for user-facing docs).
 - `.gitignore`: `.tmp_prior_work*` for local extraction temp files.
 - Eraser `create_diagram`: refused — plan file limit. Mermaid only; no `docs/img/realtime_openaudit_bridge.png`.
 - `submission.csv` sha256 unchanged: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`.
@@ -66,7 +66,7 @@ Branch `chore/pfe-perspective` from `main` at `acfb02a`. Documents prior work by
 
 ## Neutral prior-work labeling (`chore/pfe-perspective`, 2026-11-30)
 
-User-facing docs use neutral prior-work wording. Bridge artifacts: `docs/REALTIME_ARCHITECTURE_BRIDGE.md`, `docs/diagrams/realtime-openaudit-bridge.mmd`. `docs/_facts.json` key `prior_work_reference`. README EN/FR subsection **Reference architecture (prior work — real-time campus platform)**. Merged to `main` and pushed per author OK. `submission.csv` sha256 unchanged.
+User-facing docs use neutral prior-work wording. Bridge artifacts: `docs/REALTIME_ARCHITECTURE_BRIDGE.md`, `docs/architecture/diagrams/realtime-openaudit-bridge.mmd`. `docs/_internal/_facts.json` key `prior_work_reference`. README EN/FR subsection **Reference architecture (prior work — real-time campus platform)**. Merged to `main` and pushed per author OK. `submission.csv` sha256 unchanged.
 
 ## README SpaceX-style redesign + schema (`main`, 2026-11-30)
 
@@ -74,7 +74,7 @@ Documentation/graphics only on `main`. No code, data, or `submission.csv` touche
 
 - **Design principles applied** (high-level sources: SpaceX.com visual language studied via Firecrawl — page is JS-rendered so no proprietary text/image was copied; structural patterns from the curated [matiassingers/awesome-readme](https://github.com/matiassingers/awesome-readme) list surfaced by Firecrawl search): near-black/white/gray high-contrast palette carried from the hero into the body; uppercase monospace eyebrow labels above major section headings for section rhythm; one-line value proposition in the first screen; key-results table (precision@10 0.98 vs dummy 0.4667, lift@10 2.1639, recall@10 0.2164) moved above the fold; sentence economy (merged intro/attribution/CI lines, tables over prose).
 - **Files changed**: `README.md`, `README.fr.md` (equivalent bilingual redesign, hero banner `banner.svg?v=2` kept, all ground-truth numbers preserved, all section anchors preserved); new `docs/img/architecture_dark.svg` (minimal dark architecture figure matching the banner: near-black `#0a0a0b`, white text, gray edges; flow train/eval → TimeSeriesSplit → calibrated logistic → submission.csv → app 8501 / agent 8502 / run_cli.py → human; LLM routes and phrases, Python tools compute) embedded in the Architecture section; `docs/img/README.md` documents the new asset; this file.
-- **Schema approach**: hand-authored dark SVG as the primary README figure; Mermaid `docs/diagrams/architecture.mmd` kept as source of truth (unchanged, still linked), and the navy/amber Eraser PNG kept as a linked reference. SVG validated as well-formed XML.
+- **Schema approach**: hand-authored dark SVG as the primary README figure; Mermaid `docs/architecture/diagrams/architecture.mmd` kept as source of truth (unchanged, still linked), and the navy/amber Eraser PNG kept as a linked reference. SVG validated as well-formed XML.
 - **Line counts**: `README.md` 412 → 435; `README.fr.md` 412 → 433. Both under the ~450 cap.
 - **Verification**: `python -m pytest -q` → 68 passed in 9.13s. Relative markdown link/image check across 18 markdown files → all resolve. `submission.csv` sha256 `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842` unchanged before and after.
 
@@ -166,7 +166,7 @@ Rounded to 3 decimals, that is the notebook table (0.320/0.341, 0.253/0.333, 0.4
 
 The app was opened on port 8501. Rank 1 showed submission score 0.9964011418664943. The capacity table showed the 150-audit example, including baseline lift 1. The manual form returned a probability in [0, 1] with the human-validation sentence. Streamlit was stopped afterwards. Nothing is listening on 8501 or 8502.
 
-`docs/AUDIT_PLAYBOOK.md` starts with the draft banner for SOUBAI Zakaria. It is heuristics, not model output.
+`docs/product/AUDIT_PLAYBOOK.md` starts with the draft banner for SOUBAI Zakaria. It is heuristics, not model output.
 
 ## Stage 3 result
 
@@ -221,7 +221,7 @@ Pytest inside `.venv`: 68 passed, 0 failed, 9.32 seconds. Command: `.\.venv\Scri
 
 Makefile ports, read from the file: app `8501`, agent dashboard `8502`. `make` is not installed in this Windows session, so `make test` was not run. Streamlit was not started. No process whose command line contained `streamlit` was found on 8501 or 8502, so nothing was stopped, and nothing was left running.
 
-Mermaid source of truth: `docs/diagrams/*.mmd` (architecture, agent sequence, schema, ML pipeline, human validation, provider chain). `mmdc` is not installed. Compile: not verified. `npm` is present. The Mermaid CLI was not installed.
+Mermaid source of truth: `docs/architecture/diagrams/*.mmd` (architecture, agent sequence, schema, ML pipeline, human validation, provider chain). `mmdc` is not installed. Compile: not verified. `npm` is present. The Mermaid CLI was not installed.
 
 Eraser namespace `user-eraser` (`namespaceStatus` ready). Tool names returned by GetDynamicTools:
 
@@ -241,7 +241,7 @@ Screenshots the user must capture. The README links these paths and says the fil
 
 SOUBAI Zakaria still has to review:
 
-- `docs/AUDIT_PLAYBOOK.md` (the three signal checks)
+- `docs/product/AUDIT_PLAYBOOK.md` (the three signal checks)
 - the column meanings copied from that draft into the README data dictionary
 - whether 60 audits is a realistic Monday crew (the precision at 60 is a calculation on 1500 past OOF rows, not a plant trial)
 - the human words Scored, Flagged, Under review, Confirmed, and Dismissed (Confirmed and Dismissed are not columns)
@@ -254,11 +254,11 @@ Not verified this stage: Mermaid compile, `make`, Linux and macOS commands, a fr
 
 Branch `chore/identity-ci`, from `origin/main` at `d76298e`. Commits `b33d6f0` … `d1fa3de`. Fast-forward merged to `main` and pushed to `origin/main` (`d76298e` → `d1fa3de`, 2026-11-30).
 
-Eraser (`user-eraser` MCP): **failure** for cloud workspace export. `get_me` and `list_files` succeeded after `mcp_auth`. `create_file` and `create_diagram` refused with **plan file limit** (three existing campus files untouched). Committed local Eraser-style DSL: `docs/diagrams/openaudit_architecture.eraser`, `docs/diagrams/openaudit_agent_sequence.eraser`. Rendered **SVG** (not PNG): `docs/img/openaudit_architecture.svg`, `docs/img/openaudit_agent_sequence.svg` — `mmdc` / `npx` failed earlier (disk space on device during install).
+Eraser (`user-eraser` MCP): **failure** for cloud workspace export. `get_me` and `list_files` succeeded after `mcp_auth`. `create_file` and `create_diagram` refused with **plan file limit** (three existing campus files untouched). Committed local Eraser-style DSL: `docs/architecture/diagrams/openaudit_architecture.eraser`, `docs/architecture/diagrams/openaudit_agent_sequence.eraser`. Rendered **SVG** (not PNG): `docs/img/openaudit_architecture.svg`, `docs/img/openaudit_agent_sequence.svg` — `mmdc` / `npx` failed earlier (disk space on device during install).
 
 Identity art (hand-written SVG, 1280×640 palette `#1f4e79` `#c47b2b`, both author names): `docs/img/banner.svg`, `docs/img/social_preview.svg`.
 
-Cards: `docs/MODEL_CARD.md`, `docs/DATA_CARD.md` from `docs/_facts.json` and `cv_metrics.csv` only.
+Cards: `docs/cards/MODEL_CARD.md`, `docs/cards/DATA_CARD.md` from `docs/_internal/_facts.json` and `cv_metrics.csv` only.
 
 CI: `.github/workflows/ci.yml` — Python 3.11, `pip install -r requirements.txt`, `pytest -q`, `scripts/validate_submission.py`. **No shields.io badge** in README.
 
@@ -274,7 +274,7 @@ Streamlit not started. Nothing left on 8501 or 8502.
 
 Branch `chore/eraser-diagrams`, from `main` at `5f1b833`.
 
-Eraser (`user-eraser` MCP): **success**. Archived three unrelated campus workspace files (`Smart Campus Energy — Global Pipeline (CAMPUS Ω)`, `CAMPUS Ω — Pipeline V2`, `Smart Campus Energy — Real-Time MLOps Digital Twin (UM6P)`). Created team files [OpenAudit — Mission Control Architecture](https://app.eraser.io/workspace/h2NknFh4Wf4ofFw8TxvK?diagram=wjj3pfYit66H_RJy8x8P) and [OpenAudit — Agent Sequence](https://app.eraser.io/workspace/DKdlhXlOXkj3hHQAjADt?diagram=DLA0ejHMTj1pCc1wW7u3). Exported PNG to `docs/img/openaudit_architecture.png` (893763 bytes), `docs/img/openaudit_agent_sequence.png` (505497 bytes). Replaced hand SVG (4386 / 3793 bytes removed). Updated `docs/diagrams/openaudit_*.eraser`, `README.md`, `README.fr.md`.
+Eraser (`user-eraser` MCP): **success**. Archived three unrelated campus workspace files (`Smart Campus Energy — Global Pipeline (CAMPUS Ω)`, `CAMPUS Ω — Pipeline V2`, `Smart Campus Energy — Real-Time MLOps Digital Twin (UM6P)`). Created team files [OpenAudit — Mission Control Architecture](https://app.eraser.io/workspace/h2NknFh4Wf4ofFw8TxvK?diagram=wjj3pfYit66H_RJy8x8P) and [OpenAudit — Agent Sequence](https://app.eraser.io/workspace/DKdlhXlOXkj3hHQAjADt?diagram=DLA0ejHMTj1pCc1wW7u3). Exported PNG to `docs/img/openaudit_architecture.png` (893763 bytes), `docs/img/openaudit_agent_sequence.png` (505497 bytes). Replaced hand SVG (4386 / 3793 bytes removed). Updated `docs/architecture/diagrams/openaudit_*.eraser`, `README.md`, `README.fr.md`.
 
 `submission.csv` sha256: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`. Unchanged.
 
@@ -282,7 +282,7 @@ Eraser (`user-eraser` MCP): **success**. Archived three unrelated campus workspa
 
 Branch `main` at `b141c4c`.
 
-Eraser (`user-eraser` MCP): `update_diagram` refused — **plan AI credit limit**. Applied logos via `manually_update_diagram` (DSL `icon` names from docs.eraser.io/icons: `python`, `pandas`, `scikit-learn`, `streamlit`, `ollama`, `nvidia`, `file-spreadsheet`, `clipboard-check`). No Kafka, Neo4j, or LangGraph. Workspaces unchanged: [Architecture](https://app.eraser.io/workspace/h2NknFh4Wf4ofFw8TxvK?diagram=wjj3pfYit66H_RJy8x8P), [Agent sequence](https://app.eraser.io/workspace/DKdlhXlOXkj3hHQAjADt?diagram=DLA0ejHMTj1pCc1wW7u3). Exported PNG: `docs/img/openaudit_architecture.png` (568014 bytes), `docs/img/openaudit_agent_sequence.png` (299260 bytes). Synced `docs/diagrams/openaudit_*.eraser`; README captions note stack logos.
+Eraser (`user-eraser` MCP): `update_diagram` refused — **plan AI credit limit**. Applied logos via `manually_update_diagram` (DSL `icon` names from docs.eraser.io/icons: `python`, `pandas`, `scikit-learn`, `streamlit`, `ollama`, `nvidia`, `file-spreadsheet`, `clipboard-check`). No Kafka, Neo4j, or LangGraph. Workspaces unchanged: [Architecture](https://app.eraser.io/workspace/h2NknFh4Wf4ofFw8TxvK?diagram=wjj3pfYit66H_RJy8x8P), [Agent sequence](https://app.eraser.io/workspace/DKdlhXlOXkj3hHQAjADt?diagram=DLA0ejHMTj1pCc1wW7u3). Exported PNG: `docs/img/openaudit_architecture.png` (568014 bytes), `docs/img/openaudit_agent_sequence.png` (299260 bytes). Synced `docs/architecture/diagrams/openaudit_*.eraser`; README captions note stack logos.
 
 `submission.csv` sha256: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`. Unchanged.
 
@@ -301,18 +301,18 @@ New assets (1280×640, palette `#1f4e79` `#c47b2b`, both author names, truthful 
 Documentation only. Branch `docs/readme-trim` from current `main` tip. Not merged, not pushed.
 
 - **Line counts (after trim):** `README.md` **412**, `README.fr.md` **412** (from 743 / 728 at branch start).
-- **Perspective:** Full narrative moved to `docs/PERSPECTIVE.md` and `docs/PERSPECTIVE.fr.md`. READMEs keep a ≤8-line stub: streaming ingestion, rule gates, HITL on live signals **not shipped**; perspective only; links to PERSPECTIVE files.
-- **Confidentiality:** Report-derived bridge removed from the public tree. `docs/REALTIME_ARCHITECTURE_BRIDGE.md` and `docs/diagrams/realtime-openaudit-bridge.mmd` moved to **`docs/_private/`** (listed in `.gitignore`; files kept on disk, not deleted). Public docs use one generic sentence on a separate smart-campus prior work by ER-RAHOUTI Achraf — no stack table, no `main.pdf`, no chapter titles in README or PERSPECTIVE.
-- **Audit phrasing:** Removed `not verified`, byte-identity, export-image, and PDF references from READMEs and PERSPECTIVE; retained in `docs/_progress.md` and `docs/_facts.json` `prior_work_reference`.
-- **README trim:** Inline Mermaid blocks replaced with links to `docs/diagrams/*.mmd` and `docs/ARCHITECTURE.md`; condensed dashboard screenshots, testing table, project structure, tech stack.
-- **Checks:** `pytest -q` → **68 passed** (9.06s, `.venv`); markdown relative links OK for files (directory link `docs/diagrams/` in READMEs only); `submission.csv` sha256 **`656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`** unchanged.
+- **Perspective:** Full narrative moved to `docs/product/PERSPECTIVE.md` and `docs/product/PERSPECTIVE.fr.md`. READMEs keep a ≤8-line stub: streaming ingestion, rule gates, HITL on live signals **not shipped**; perspective only; links to PERSPECTIVE files.
+- **Confidentiality:** Report-derived bridge removed from the public tree. `docs/REALTIME_ARCHITECTURE_BRIDGE.md` and `docs/architecture/diagrams/realtime-openaudit-bridge.mmd` moved to **`docs/_private/`** (listed in `.gitignore`; files kept on disk, not deleted). Public docs use one generic sentence on a separate smart-campus prior work by ER-RAHOUTI Achraf — no stack table, no `main.pdf`, no chapter titles in README or PERSPECTIVE.
+- **Audit phrasing:** Removed `not verified`, byte-identity, export-image, and PDF references from READMEs and PERSPECTIVE; retained in `docs/_internal/_progress.md` and `docs/_internal/_facts.json` `prior_work_reference`.
+- **README trim:** Inline Mermaid blocks replaced with links to `docs/architecture/diagrams/*.mmd` and `docs/architecture/ARCHITECTURE.md`; condensed dashboard screenshots, testing table, project structure, tech stack.
+- **Checks:** `pytest -q` → **68 passed** (9.06s, `.venv`); markdown relative links OK for files (directory link `docs/architecture/diagrams/` in READMEs only); `submission.csv` sha256 **`656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`** unchanged.
 - **Merge:** `docs/readme-trim` fast-forward into `main` at `9d3727e`; **pushed** to `origin/main` (user **GO**).
 
 ## Stage 6 — Pitch pack (`docs/pitch`, 2026-11-30)
 
 Branch `docs/pitch` from `main` at `9d3727e`. Documentation only.
 
-- Added `docs/pitch/`: `README.md`, `pitch_2min.md`, `demo_script.md`, `slides_outline.md`, `jury_qa.md`. Numbers and ports from `docs/_facts.json` / Makefile (`8501`, `8502`).
+- Added `docs/pitch/`: `README.md`, `pitch_2min.md`, `demo_script.md`, `slides_outline.md`, `jury_qa.md`. Numbers and ports from `docs/_internal/_facts.json` / Makefile (`8501`, `8502`).
 - `submission.csv` sha256 unchanged. pytest recorded on merge branch (68 passed).
 - `pytest -q`: **68 passed** (12.60s). `submission.csv` sha256 unchanged.
 - Branch **pushed** to `origin/docs/pitch`; merged to `main` (user **GO**, 2026-11-30).
@@ -349,7 +349,7 @@ Investigation on `main`: `docs/img/banner.svg` and `docs/img/social_preview.svg`
 
 ## Stage 7 — Final QA (`chore/final-qa`, from `main` tip `5b3fc1f`, 2026-11-30)
 
-Documentation and verification only. No code, data, or `submission.csv` change. Release-readiness checklist: `docs/RELEASE_CHECKLIST.md` (25 items, 24 PASS, 1 OPEN).
+Documentation and verification only. No code, data, or `submission.csv` change. Release-readiness checklist: `docs/_internal/RELEASE_CHECKLIST.md` (25 items, 24 PASS, 1 OPEN).
 
 - `.venv\Scripts\python.exe -m pytest -q` → **68 passed** in 18.67s. Tests mock the network.
 - `.venv\Scripts\python.exe scripts\validate_submission.py` → exit **0**: `submission.csv: 600 rows, ranks and predictions match the score rule.`
@@ -366,7 +366,7 @@ Documentation and verification only. No code, data, or `submission.csv` change. 
 
 User gave explicit **GO** to merge and tag a release.
 
-- **Merge:** `chore/final-qa` **fast-forward** into `main`: `5b3fc1f` → `8e2ad8b`. Files: `docs/RELEASE_CHECKLIST.md` (new), `docs/_progress.md`. No merge commit needed. `main` tip after merge: **`8e2ad8b`**.
+- **Merge:** `chore/final-qa` **fast-forward** into `main`: `5b3fc1f` → `8e2ad8b`. Files: `docs/_internal/RELEASE_CHECKLIST.md` (new), `docs/_internal/_progress.md`. No merge commit needed. `main` tip after merge: **`8e2ad8b`**.
 - **Tag:** annotated **`v1.0.0`** (first public release) created on `main`, pointing to commit **`8e2ad8b12acd34d3402c159ecc4cb1d7e97442ba`** (the QA state). Message summarizes: calibrated logistic submission, rank-based audit, explainable agent (Ollama / NVIDIA / rules), bilingual README, pitch pack, MIT, authors ER-RAHOUTI Achraf and SOUBAI Zakaria. No GitHub Release object created via API; the git tag is the deliverable.
 - **Verification on merged `main`:** `.venv\Scripts\python.exe -m pytest -q` → **68 passed** (10.86s; tests mock the network). `.venv\Scripts\python.exe scripts\validate_submission.py` → exit **0** (`submission.csv: 600 rows, ranks and predictions match the score rule.`). A pytest-regenerated `reports/audit_dashboard_2026-11-05.html` was reverted to keep the tree clean before tagging.
 - **`submission.csv` sha256 unchanged**, before and after merge/tag: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`.
@@ -378,9 +378,9 @@ User gave explicit **GO** to merge and tag a release.
 
 Documentation only. No code, data, or `submission.csv` change.
 
-- **Future perspectives (not shipped):** expanded `docs/PERSPECTIVE.md` (EN) and `docs/PERSPECTIVE.fr.md` (FR) with two new subsections each — **Local automation (not shipped)** (scheduled re-scoring via Makefile/cron/Task Scheduler running scoring + `validate_submission`; one-command Docker run of app 8501 / agent 8502; still human-in-the-loop; LLM only routes/phrases) and **Cloud deployment (not shipped, illustrative)** (same batch pipeline + Streamlit on a generic managed container runtime, CSVs and `submission.csv` in object storage, scheduled re-scoring; GCP Cloud Run / Cloud Storage named only as generic illustrations, **not** a report-derived architecture; synthetic data, simulated target, no plant integration, no automatic line shutdown, person decides). Bilingual parity EN/FR.
-- **README:** kept the short "Perspective (not shipped)" stub, added a few-line "Future perspectives (not shipped)" summary (local + cloud) linking `docs/PERSPECTIVE.md`. Roadmap tables (EN/FR) gained two truthful rows: *Local automation* and *Cloud deployment* — both **Planned. Perspective only. Not in the repository.**
-- **Confidentiality:** no private smart-campus PFE report stack reproduced; cloud framed generically. Existing one-sentence prior-work note in `docs/PERSPECTIVE.md` unchanged; no new technical specifics from the report.
+- **Future perspectives (not shipped):** expanded `docs/product/PERSPECTIVE.md` (EN) and `docs/product/PERSPECTIVE.fr.md` (FR) with two new subsections each — **Local automation (not shipped)** (scheduled re-scoring via Makefile/cron/Task Scheduler running scoring + `validate_submission`; one-command Docker run of app 8501 / agent 8502; still human-in-the-loop; LLM only routes/phrases) and **Cloud deployment (not shipped, illustrative)** (same batch pipeline + Streamlit on a generic managed container runtime, CSVs and `submission.csv` in object storage, scheduled re-scoring; GCP Cloud Run / Cloud Storage named only as generic illustrations, **not** a report-derived architecture; synthetic data, simulated target, no plant integration, no automatic line shutdown, person decides). Bilingual parity EN/FR.
+- **README:** kept the short "Perspective (not shipped)" stub, added a few-line "Future perspectives (not shipped)" summary (local + cloud) linking `docs/product/PERSPECTIVE.md`. Roadmap tables (EN/FR) gained two truthful rows: *Local automation* and *Cloud deployment* — both **Planned. Perspective only. Not in the repository.**
+- **Confidentiality:** no private smart-campus PFE report stack reproduced; cloud framed generically. Existing one-sentence prior-work note in `docs/product/PERSPECTIVE.md` unchanged; no new technical specifics from the report.
 - **Line counts:** `README.md` 435 → **439**; `README.fr.md` 433 → **437**. Both under the ~450 cap.
 - **Checks:** `.venv\Scripts\python.exe -m pytest -q` → **68 passed** (14.50s). Markdown relative-link check → all resolve (only the intentional `docs/img/banner.svg?v=2` cache-bust query flagged; file exists). A pytest-regenerated `reports/audit_dashboard_2026-11-05.html` was reverted to keep the tree clean.
 - **`submission.csv` sha256 unchanged**, before and after: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`.
@@ -390,17 +390,17 @@ Documentation only. No code, data, or `submission.csv` change.
 
 Documentation only. No code, data, or `submission.csv` change.
 
-- **`docs/RELEASE_NOTES_v1.0.0.md`** added (ground-truth release body for tag `v1.0.0` at commit `8e2ad8b`).
+- **`docs/_internal/RELEASE_NOTES_v1.0.0.md`** added (ground-truth release body for tag `v1.0.0` at commit `8e2ad8b`).
 - **Checks:** `.venv\Scripts\python.exe -m pytest -q` → **68 passed**. `validate_submission.py` → exit **0**. `submission.csv` sha256 unchanged: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`. Pytest-regenerated `reports/audit_dashboard_2026-11-05.html` reverted.
-- **GitHub Release:** still **manual** — `gh` CLI not on PATH in this session; no release object created. Use: `gh release create v1.0.0 --repo achrafS133/openaudit-hns- --title "OpenAudit-HNS v1.0.0" --notes-file docs/RELEASE_NOTES_v1.0.0.md` (reuse existing tag only).
+- **GitHub Release:** still **manual** — `gh` CLI not on PATH in this session; no release object created. Use: `gh release create v1.0.0 --repo achrafS133/openaudit-hns- --title "OpenAudit-HNS v1.0.0" --notes-file docs/_internal/RELEASE_NOTES_v1.0.0.md` (reuse existing tag only).
 
 ## Real-time perspective diagram (`main`, 2026-11-30)
 
 Documentation / graphics only. No code, data, or `submission.csv` change.
 
 - **Generic real-time perspective diagram added.** Depicts the shipped **batch** flow extended conceptually to event-driven data using only **generic, vendor-neutral** components: *event source / shift stream* → *stream ingestion (generic message queue)* → *stream processor* building the same feature row (`consumption_gap_pct`, `idle_time_pct`, `load_variability_pct`, `segment`) → the **same calibrated scoring + ranking contract** OpenAudit ships (`src/model.py`) → refreshed `submission.csv`-style ranking → deterministic agent tools + LLM-routes/phrases-only → surfaces (Streamlit 8501 / agent 8502 / generic dashboard) → **HITL** (person confirms/dismisses, **no automatic line shutdown**); optional generic cloud runtime (managed container service + object storage, GCP as illustration).
-- **Eraser status: fallback used.** `user-eraser` MCP `create_file` returned the plan **file limit** again, so no new Eraser cloud diagram/PNG was created. Fallback shipped and version-controlled: Eraser DSL `docs/diagrams/realtime_perspective.eraser`, Mermaid source `docs/diagrams/realtime-perspective.mmd`, and a hand-authored dark SVG `docs/img/realtime_perspective_dark.svg` (near-black `#0a0a0b`, white text, gray edges — matching the banner aesthetic). `docs/img/README.md` index updated.
-- **Embed:** new **Real-time data (perspective, not shipped)** subsection in `docs/PERSPECTIVE.md` (EN) and `docs/PERSPECTIVE.fr.md` (FR), bilingual parity, linking the SVG + Mermaid + Eraser DSL. One-line pointer added to the Perspective stub in `README.md` and `README.fr.md`.
+- **Eraser status: fallback used.** `user-eraser` MCP `create_file` returned the plan **file limit** again, so no new Eraser cloud diagram/PNG was created. Fallback shipped and version-controlled: Eraser DSL `docs/architecture/diagrams/realtime_perspective.eraser`, Mermaid source `docs/architecture/diagrams/realtime-perspective.mmd`, and a hand-authored dark SVG `docs/img/realtime_perspective_dark.svg` (near-black `#0a0a0b`, white text, gray edges — matching the banner aesthetic). `docs/img/README.md` index updated.
+- **Embed:** new **Real-time data (perspective, not shipped)** subsection in `docs/product/PERSPECTIVE.md` (EN) and `docs/product/PERSPECTIVE.fr.md` (FR), bilingual parity, linking the SVG + Mermaid + Eraser DSL. One-line pointer added to the Perspective stub in `README.md` and `README.fr.md`.
 - **Confidentiality preserved.** No confidential smart-campus report architecture, figures, stack, or topology reproduced. The report's specific components (Kafka, EMQX, MinIO, MLflow, LightGBM, Medallion, LangGraph, Pub/Sub, Command Center) are **not named as the plan**; only generic vendor-neutral names are used. GCP named only as an everyday illustration, consistent with the existing *Cloud deployment* section.
 - **Line counts:** `README.md` 439 → **441**; `README.fr.md` 437 → **439**. Both under the ~450 cap.
 - **Checks:** `.venv\Scripts\python.exe -m pytest -q` → **68 passed**. Markdown relative-link check → all new links resolve. Pytest-regenerated `reports/*.html` reverted. **`submission.csv` sha256 unchanged**: `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`.
@@ -411,19 +411,19 @@ Docs/graphics only. No code, data, or `submission.csv` change. Embedded the two 
 
 ## Eraser added to real-time perspective (`main`, 2026-11-30)
 
-Docs/graphics only. Eraser creation **succeeded** this time: freed the plan file slot by archiving the clearly-unrelated smart-campus workspace `CAMPUS Ω — Pipeline Temps Réel (Futur)` (id `SO6TaC5T8GQNcq6dak10`) — the two OpenAudit workspaces (architecture `h2NknFh4Wf4ofFw8TxvK`, agent sequence `DKdlhXlOXkj3hHQAjADt`) were untouched — then created the generic cloud-architecture diagram from `docs/diagrams/realtime_perspective.eraser`. Workspace: https://app.eraser.io/workspace/NZV89msO10kMmA21q9g1 . Exported PNG → `docs/img/realtime_perspective_eraser.png` and embedded it as a captioned figure in the **Real-time data (perspective, not shipped)** subsection of `docs/PERSPECTIVE.md` (EN) and `docs/PERSPECTIVE.fr.md` (FR), keeping the dark SVG + Mermaid + Eraser DSL links. Inline README/README.fr pointer updated to the Eraser render (no new lines: `README.md` stays **445**, `README.fr.md` **443**). Confidentiality preserved: generic vendor-neutral components only, no confidential smart-campus report stack/architecture reproduced; GCP named only as illustration. Checks: `.venv\Scripts\python.exe -m pytest -q` → **68 passed**; markdown image/link check → new PNG + links resolve; pytest-regenerated `reports/*.html` reverted; `submission.csv` sha256 unchanged `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`.
+Docs/graphics only. Eraser creation **succeeded** this time: freed the plan file slot by archiving the clearly-unrelated smart-campus workspace `CAMPUS Ω — Pipeline Temps Réel (Futur)` (id `SO6TaC5T8GQNcq6dak10`) — the two OpenAudit workspaces (architecture `h2NknFh4Wf4ofFw8TxvK`, agent sequence `DKdlhXlOXkj3hHQAjADt`) were untouched — then created the generic cloud-architecture diagram from `docs/architecture/diagrams/realtime_perspective.eraser`. Workspace: https://app.eraser.io/workspace/NZV89msO10kMmA21q9g1 . Exported PNG → `docs/img/realtime_perspective_eraser.png` and embedded it as a captioned figure in the **Real-time data (perspective, not shipped)** subsection of `docs/product/PERSPECTIVE.md` (EN) and `docs/product/PERSPECTIVE.fr.md` (FR), keeping the dark SVG + Mermaid + Eraser DSL links. Inline README/README.fr pointer updated to the Eraser render (no new lines: `README.md` stays **445**, `README.fr.md` **443**). Confidentiality preserved: generic vendor-neutral components only, no confidential smart-campus report stack/architecture reproduced; GCP named only as illustration. Checks: `.venv\Scripts\python.exe -m pytest -q` → **68 passed**; markdown image/link check → new PNG + links resolve; pytest-regenerated `reports/*.html` reverted; `submission.csv` sha256 unchanged `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`.
 
 ## Single English README + doc alignment (`main`, 2026-11-30)
 
-Owner override: one public entry `README.md` (English). Removed root `README.fr.md`; French narrative lives in `docs/PERSPECTIVE.fr.md` only. Updated `README.md` nav, `README_agent.md`, `docs/ARCHITECTURE.md`, `docs/RELEASE_NOTES_v1.0.0.md`, `docs/RELEASE_CHECKLIST.md`, `docs/_inventory.md`, and README Roadmap row. Subagent `9cb0f7be-9c10-4d77-bc9b-26688f733ea8` hit model limit; completion done in foreground. `.cursor/rules/openaudit.mdc` still mentions bilingual README — treat this stage as documented override here until the rule is edited. No model/data/`submission.csv` change.
+Owner override: one public entry `README.md` (English). Removed root `README.fr.md`; French narrative lives in `docs/product/PERSPECTIVE.fr.md` only. Updated `README.md` nav, `docs/product/AGENT.md`, `docs/architecture/ARCHITECTURE.md`, `docs/_internal/RELEASE_NOTES_v1.0.0.md`, `docs/_internal/RELEASE_CHECKLIST.md`, `docs/_internal/_inventory.md`, and README Roadmap row. Subagent `9cb0f7be-9c10-4d77-bc9b-26688f733ea8` hit model limit; completion done in foreground. `.cursor/rules/openaudit.mdc` still mentions bilingual README — treat this stage as documented override here until the rule is edited. No model/data/`submission.csv` change.
 
 ## README perspective figures embedded (`main`, 2026-11-30)
 
-Docs only. **Perspective (not shipped)** in `README.md` now renders visible figures (like Architecture/Agent): `docs/img/realtime_perspective_dark.svg` (primary) and `docs/img/realtime_perspective_eraser.png` (Eraser workspace `NZV89msO10kMmA21q9g1`, DSL `docs/diagrams/realtime_perspective.eraser`). Before: inline text links only to those paths. *Local automation* and *cloud deployment* remain narrative-only — no `local`/`cloud` perspective image files in repo (`docs/PERSPECTIVE.md` already has Eraser embed for real-time only; unchanged). `README.md` **451** lines (~450 cap). `.venv\Scripts\python.exe -m pytest -q` → **68 passed**. `submission.csv` sha256 unchanged `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`. **Pushed to `origin/main`** (`bfcb1ee`) per user GO 2026-11-30.
+Docs only. **Perspective (not shipped)** in `README.md` now renders visible figures (like Architecture/Agent): `docs/img/realtime_perspective_dark.svg` (primary) and `docs/img/realtime_perspective_eraser.png` (Eraser workspace `NZV89msO10kMmA21q9g1`, DSL `docs/architecture/diagrams/realtime_perspective.eraser`). Before: inline text links only to those paths. *Local automation* and *cloud deployment* remain narrative-only — no `local`/`cloud` perspective image files in repo (`docs/product/PERSPECTIVE.md` already has Eraser embed for real-time only; unchanged). `README.md` **451** lines (~450 cap). `.venv\Scripts\python.exe -m pytest -q` → **68 passed**. `submission.csv` sha256 unchanged `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`. **Pushed to `origin/main`** (`bfcb1ee`) per user GO 2026-11-30.
 
 ## ML package structure (`feat/ml-package-structure`, 2026-11-30)
 
-Refactor only: `SPEC.md`, `PLAN.md`; data → `data/raw/` (+ `data/processed/README.md`); split `src/` into `config.py`, `features.py`, `data_loader.py`, `evaluate.py`, `audit_queue.py`, slim `model.py` (facade re-exports). Added `rule_baseline` CV comparator; `precision@k15` on labeled folds. Scripts: `generate_audit_queue.py`, `generate_dossier.py`; Makefile `dossier` target. Reports: `audit_queue_top15.*`, `dossier.md`; refreshed `cv_metrics_flat.csv` (rule_baseline rows). Tests: `test_leakage`, `test_degraded`, `test_audit_queue` → **75 passed**. `make reproduce` equivalent: export_cv exit 0 (hist challenger drift only) + validate exit 0. `submission.csv` sha256 unchanged `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`. **Not merged** — await GO.
+Refactor only: `docs/product/SPEC.md`, `docs/product/PLAN.md`; data → `data/raw/` (+ `data/processed/README.md`); split `src/` into `config.py`, `features.py`, `data_loader.py`, `evaluate.py`, `audit_queue.py`, slim `model.py` (facade re-exports). Added `rule_baseline` CV comparator; `precision@k15` on labeled folds. Scripts: `generate_audit_queue.py`, `generate_dossier.py`; Makefile `dossier` target. Reports: `audit_queue_top15.*`, `dossier.md`; refreshed `cv_metrics_flat.csv` (rule_baseline rows). Tests: `test_leakage`, `test_degraded`, `test_audit_queue` → **75 passed**. `make reproduce` equivalent: export_cv exit 0 (hist challenger drift only) + validate exit 0. `submission.csv` sha256 unchanged `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`. **Not merged** — await GO.
 
 ## CI fix: protected CSV byte pins (2026-12-01)
 
@@ -433,6 +433,10 @@ CI #31 failed on `main` at `a1d8792`: `test_protected_bytes_unchanged` passed lo
 
 User **GO merge**. Merged ML package layout (`data/raw/`, split `src/`), SPEC/PLAN, audit queue/dossier, Eraser **light** perspective (Kafka, Medallion, GitHub Actions, MLflow, Power BI logos — illustrations), CI badge in README. Resolved README conflict (badge order). Fixed `test_protected_bytes_unchanged` hashes (submission + `cv_metrics.csv` ground truth; reverted erroneous Copilot hash on `submission.csv`). **pytest 75 passed**. `submission.csv` sha256 unchanged `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`. Pushed `origin/main`.
 
+## Repo structure (`chore/repo-structure`, 2026-12-01)
+
+User **GO** phase B. Reorganized docs only (no ML logic changes): `docs/product/` (SPEC, PLAN, AGENT, playbook, PERSPECTIVE*), `docs/architecture/` (+ `diagrams/`), `docs/cards/`, `docs/_internal/` (_facts, _progress, inventory, release notes), new `docs/README.md`, README project-structure tree, `.gitignore` → `reports/generated/`. Updated links across README, CONTRIBUTING, tests (`test_insights` playbook path), `src/model.py` docstring, `.cursor/rules/openaudit.mdc`, pitch, cards. **Verify:** `submission.csv` sha256 `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`; `cv_metrics.csv` pin unchanged; `python -m pytest -q` → **75 passed**; markdown relative-link script → OK; `make test` / `make reproduce` → exit 0. **Not merged or pushed** — await GO.
+
 ## Do not start
 
-No new stage. Do not build RAG or `playbook_search`. Do not tag or merge to `main` without the user's explicit GO.
+No new stage. Do not build RAG or `playbook_search`. Do not merge `chore/repo-structure` or push without the user's explicit GO. Binôme PR #5 may need rebase after merge (touches playbook + DATA_CARD paths).

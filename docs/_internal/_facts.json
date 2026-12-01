@@ -59,7 +59,7 @@
     }
   },
   "column_meanings_draft": {
-    "source": "docs/AUDIT_PLAYBOOK.md. Draft for SOUBAI Zakaria. Not model output.",
+    "source": "docs/product/AUDIT_PLAYBOOK.md. Draft for SOUBAI Zakaria. Not model output.",
     "consumption_gap_pct": "The shift's consumption compared with the reference for that line, as a percent.",
     "idle_time_pct": "The share of the shift spent idle or in standby, as a percent.",
     "load_variability_pct": "The variation of the load during the shift, as a percent.",
@@ -343,7 +343,7 @@
     "bridge_visibility": "gitignored — report-derived detail; not in public docs after docs/readme-trim"
   },
   "diagrams": {
-    "source_of_truth": "docs/diagrams/*.mmd",
+    "source_of_truth": "docs/architecture/diagrams/*.mmd",
     "mmdc": "not installed",
     "compile": "not verified",
     "eraser_namespace": "user-eraser",

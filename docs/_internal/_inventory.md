@@ -21,8 +21,8 @@ These files are the challenge deliverable and the audit agent.
 | `agent/cli.py` | `python -m agent.cli` |
 | `agent/eval_agent.py` | 10 fixed questions. Not executed in stage 0. |
 | `tests/test_agent.py` | Agent tests. No network. With `tests/test_consistency.py`, pytest collected 30 and passed 30. |
-| `README_agent.md` | How to run the agent. |
-| `SPEC.md`, `PLAN.md` | Challenge spec and implementation checklist. |
+| `docs/product/AGENT.md` | How to run the agent. |
+| `docs/product/SPEC.md`, `docs/product/PLAN.md` | Challenge spec and implementation checklist. |
 | `data/raw/energy_shifts_train.csv` | 1800 labeled rows. Fit and CV only. |
 | `data/raw/energy_shifts_evaluation.csv` | 600 rows, no `target`. At HEAD the features are numeric. |
 
@@ -40,7 +40,7 @@ The notebook model is calibrated logistic regression: median impute, `StandardSc
 | `src/capacity.py` | Precision, recall, lift, and the random baseline from pooled OOF rows. |
 | `src/segments.py` | Mean, across folds, of each line's share of the top 10%. |
 | `src/shift_explain.py` | Head of `submission.csv` with frozen contributions. Score and rank stay the file values. |
-| `docs/AUDIT_PLAYBOOK.md` | Draft process checks for the three signals. Not model output. |
+| `docs/product/AUDIT_PLAYBOOK.md` | Draft process checks for the three signals. Not model output. |
 | `src/pipeline.py` | Deprecated. Old uncalibrated baseline. Not used by the app or the CLI. |
 | `src/data_gen.py` | Synthetic generator. Not called by the app. Not the official CSVs. |
 | `src/__init__.py` | Empty. |
@@ -59,10 +59,10 @@ Missing official files raise an error and no rows are generated. An evaluation f
 
 ## Reports on disk
 
-`reports/cv_metrics_flat.csv` has one header row: `model`, `metric`, `mean`, `std`. NDCG rows (`ndcg@5`, `ndcg@10`, `ndcg@20`) are appended for all three models. They are not in `cv_metrics.csv`. `reports/oof_predictions.csv` still has `fold`, `sample_id`, `segment`, `score`, `y` for `logistique_calibree` only, and that file was not rewritten in stage 2. `y` is the train target. `cv_metrics.csv` was not rewritten. `dummy` and `logistique_calibree` match it at 4 decimals on the metrics it already contained. The `hist_gradient_boosting` differences are listed in `docs/_progress.md`.
+`reports/cv_metrics_flat.csv` has one header row: `model`, `metric`, `mean`, `std`. NDCG rows (`ndcg@5`, `ndcg@10`, `ndcg@20`) are appended for all three models. They are not in `cv_metrics.csv`. `reports/oof_predictions.csv` still has `fold`, `sample_id`, `segment`, `score`, `y` for `logistique_calibree` only, and that file was not rewritten in stage 2. `y` is the train target. `cv_metrics.csv` was not rewritten. `dummy` and `logistique_calibree` match it at 4 decimals on the metrics it already contained. The `hist_gradient_boosting` differences are listed in `docs/_internal/_progress.md`.
 
 Agent outputs already present: `reports/audit_dashboard_2026-11-05.html`, `reports/audit_dashboard_all.html`, `reports/devis_all.html`, `reports/devis_audit_all.pdf`.
 
 ## Stage 4
 
-English `README.md` (root), `LICENSE` (MIT), `CITATION.cff`, and `CONTRIBUTING.md` are on `main`. Optional French: `docs/PERSPECTIVE.fr.md` (not a root README). The NVIDIA provider is in `agent/providers.py`. CI is still stage 5 and is not in the repository. The machine-local path was removed from `README.md`.
+English `README.md` (root), `LICENSE` (MIT), `CITATION.cff`, and `CONTRIBUTING.md` are on `main`. Optional French: `docs/product/PERSPECTIVE.fr.md` (not a root README). The NVIDIA provider is in `agent/providers.py`. CI is still stage 5 and is not in the repository. The machine-local path was removed from `README.md`.

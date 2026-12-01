@@ -11,3 +11,4 @@ venv/
 .tmp_prior_work*
 .tmp_pfe*
 docs/_private/
+reports/generated/

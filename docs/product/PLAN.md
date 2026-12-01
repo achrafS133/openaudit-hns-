@@ -4,9 +4,9 @@ Branch: `feat/ml-package-structure`. Do not push without **GO**.
 
 ## Phase 0 — Spec
 
-- [x] `SPEC.md` at repo root
-- [x] `PLAN.md` (this file)
-- [ ] One-line pointers in `docs/_inventory.md`
+- [x] `docs/product/SPEC.md`
+- [x] `docs/product/PLAN.md` (this file)
+- [ ] One-line pointers in `docs/_internal/_inventory.md`
 
 ## Phase 1 — Data paths
 
@@ -40,8 +40,8 @@ Branch: `feat/ml-package-structure`. Do not push without **GO**.
 ## Phase 5 — Docs and verify
 
 - [ ] `README.md`, `DATA_CARD.md`, `CONTRIBUTING.md`, `_inventory.md` paths → `data/raw/`
-- [ ] `docs/_facts.json` file paths if needed
-- [ ] `docs/_progress.md` entry + command outputs below
+- [ ] `docs/_internal/_facts.json` file paths if needed
+- [ ] `docs/_internal/_progress.md` entry + command outputs below
 
 ## Acceptance
 

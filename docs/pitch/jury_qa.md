@@ -1,6 +1,6 @@
 # Jury Q&A (grounded answers)
 
-Sources: `docs/_facts.json`, `README.md`, `solution.ipynb`, `tests/`. If a fact is not in those files, the answer says so.
+Sources: `docs/_internal/_facts.json`, `README.md`, `solution.ipynb`, `tests/`. If a fact is not in those files, the answer says so.
 
 ## Data & leakage
 
@@ -49,7 +49,7 @@ NVIDIA client refuses payloads that look like raw CSV headers.
 No. Stated in the notebook and README. Human path states (Confirmed / Dismissed) are not stored columns — workflow language for SOUBAI Zakaria to validate.
 
 **Q: Playbook — are those model features?**  
-No. `docs/AUDIT_PLAYBOOK.md` drafts checks on the three signals; heuristics to validate with SOUBAI Zakaria.
+No. `docs/product/AUDIT_PLAYBOOK.md` drafts checks on the three signals; heuristics to validate with SOUBAI Zakaria.
 
 ## Engineering
 
@@ -62,7 +62,7 @@ Sha256 `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842` (26849
 ## Scope & roadmap
 
 **Q: Real-time Kafka / digital twin in the repo?**  
-Not shipped. Batch pipeline only. Forward view: [docs/PERSPECTIVE.md](../PERSPECTIVE.md).
+Not shipped. Batch pipeline only. Forward view: [docs/product/PERSPECTIVE.md](../product/PERSPECTIVE.md).
 
 **Q: Separate smart-campus prior work?**  
 ER-RAHOUTI Achraf’s academic prior project is **not part of this repository**; no report architecture reproduced in public docs.
