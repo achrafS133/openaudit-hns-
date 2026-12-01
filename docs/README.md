@@ -4,6 +4,7 @@
 | --- | --- |
 | [architecture/ARCHITECTURE.md](architecture/ARCHITECTURE.md) | System architecture narrative and embedded Mermaid diagrams |
 | [architecture/diagrams/](architecture/diagrams/) | Mermaid and Eraser source files for figures |
+| [architecture/diagrams/repo-structure.mmd](architecture/diagrams/repo-structure.mmd) | Repository folder layout (not the CSV entity schema) |
 | [cards/DATA_CARD.md](cards/DATA_CARD.md) | Official CSV and submission facts (hashes, counts) |
 | [cards/MODEL_CARD.md](cards/MODEL_CARD.md) | Retained model and cross-validation metrics |
 | [product/SPEC.md](product/SPEC.md) | Challenge spec, metrics rules, protected-file pins |

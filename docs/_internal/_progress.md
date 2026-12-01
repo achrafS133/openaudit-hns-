@@ -439,4 +439,10 @@ User **GO** phase B. Reorganized docs only (no ML logic changes): `docs/product/
 
 ## Do not start
 
-No new stage. Do not build RAG or `playbook_search`. Binôme PR **#5** needs **rebase** onto `main` (`ef44cc5`) — playbook + DATA_CARD paths moved under `docs/product/` and `docs/cards/`.
+## Docs: repo-structure diagram (2026-12-01)
+
+Added `docs/architecture/diagrams/repo-structure.mmd` + README / `docs/README.md` links so the **folder layout** is visible separately from CSV entity `schema.mmd`. Pushed to `origin/main` with commit below.
+
+## Do not start
+
+No new stage. Binôme PR **#5** needs **rebase** onto current `main` — playbook + DATA_CARD under `docs/product/` and `docs/cards/`.

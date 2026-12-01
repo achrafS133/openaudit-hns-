@@ -1,0 +1,40 @@
+%% Repository layout after chore/repo-structure (2026-12-01). Source of truth for folder names.
+flowchart TB
+    classDef root fill:#1f4e79,color:#ffffff,stroke:#163a5c
+    classDef code fill:#c47b2b,color:#ffffff,stroke:#8d5a1e
+    classDef docs fill:#4a5568,color:#ffffff,stroke:#2d3748
+    classDef pin fill:#2d3748,color:#ffffff,stroke:#1a202c
+
+    subgraph root [Repository root]
+        readme["README.md"]
+        deliver["solution.ipynb"]
+        sub["submission.csv (protected)"]
+        cv["cv_metrics.csv (protected)"]
+        app["app.py · run_cli.py"]
+    end
+
+    subgraph ml [Runtime packages]
+        src["src/"]
+        agent["agent/"]
+        data["data/raw/"]
+        scripts["scripts/"]
+        tests["tests/"]
+    end
+
+    subgraph docTree [docs/]
+        dIdx["README.md index"]
+        dArch["architecture/ + diagrams/"]
+        dCards["cards/ DATA + MODEL"]
+        dProd["product/ SPEC PLAN AGENT playbook PERSPECTIVE"]
+        dPitch["pitch/"]
+        dImg["img/"]
+        dInt["_internal/ facts progress"]
+    end
+
+    root --> ml
+    root --> docTree
+
+    class readme,deliver,app root
+    class sub,cv pin
+    class src,agent,data,scripts,tests code
+    class dIdx,dArch,dCards,dProd,dPitch,dImg,dInt docs

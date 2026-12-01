@@ -368,6 +368,8 @@ openaudit-hns-/
 
 Full inventory: [docs/_internal/_inventory.md](docs/_internal/_inventory.md).
 
+Mermaid layout (same tree as above): [docs/architecture/diagrams/repo-structure.mmd](docs/architecture/diagrams/repo-structure.mmd).
+
 ## Tech stack
 
 Pinned in `requirements.txt`: numpy 2.4.6, pandas 3.1.1, scikit-learn 1.9.1, matplotlib 3.11.2, streamlit 1.67.0, requests 2.34.2, pytest 9.2.0, fpdf2 2.9.0, jupyter 1.1.1, ipykernel 7.4.0. The notebook HTML mentions scikit-learn 1.4; this repo installs 1.9.1. NVIDIA uses `requests`; `openai` is not a dependency.
