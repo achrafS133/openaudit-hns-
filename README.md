@@ -383,7 +383,9 @@ The CSVs in this repository are synthetic. The target is simulated. They are not
 
 ![OpenAudit real-time perspective — light mode, not shipped (Kafka, Medallion, GitHub Actions, MLflow, Power BI as illustrations)](docs/img/realtime_perspective_light.svg)
 
-*Primary figure (light) — Mermaid [docs/diagrams/realtime-perspective.mmd](docs/diagrams/realtime-perspective.mmd). Dark variant: [docs/img/realtime_perspective_dark.svg](docs/img/realtime_perspective_dark.svg). Earlier Eraser PNG: [docs/img/realtime_perspective_eraser.png](docs/img/realtime_perspective_eraser.png).*
+![Eraser render — light mode with Kafka, Medallion, GitHub Actions, MLflow, Power BI logos (illustration)](docs/img/realtime_perspective_eraser.png)
+
+*[Eraser workspace](https://app.eraser.io/workspace/NZV89msO10kMmA21q9g1) · DSL [docs/diagrams/realtime_perspective.eraser](docs/diagrams/realtime_perspective.eraser) · Mermaid [docs/diagrams/realtime-perspective.mmd](docs/diagrams/realtime-perspective.mmd). Dark SVG: [docs/img/realtime_perspective_dark.svg](docs/img/realtime_perspective_dark.svg). Logos = examples, not partnerships.*
 
 ## Design inspirations
 

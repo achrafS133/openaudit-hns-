@@ -50,7 +50,9 @@ Figure principale (clair) : [`docs/img/realtime_perspective_light.svg`](img/real
 - **Surfaces :** **Power BI** (illustration) ; **Streamlit 8501** / **agent 8502** (livrés) ; piste chatbot qui **lit modèle + métriques dans MLflow** — les outils calculent ; le LLM reformule seulement.
 - **HITL** — confirmer / écarter ; **pas d'arrêt de ligne automatique**.
 
-*Ancien rendu Eraser (sombre) : [`docs/img/realtime_perspective_eraser.png`](img/realtime_perspective_eraser.png).*
+![Rendu Eraser — mode clair avec logos (illustration)](img/realtime_perspective_eraser.png)
+
+*[Workspace Eraser](https://app.eraser.io/workspace/NZV89msO10kMmA21q9g1) · Kafka, GitHub Actions, MLflow, Power BI, etc. — exemples seulement.*
 
 Comme dans le reste de ce document, les données sont **synthétiques**, la cible est **simulée**, il n'y a **aucune intégration usine réelle**, et **rien de tout cela n'est implémenté aujourd'hui**.
 

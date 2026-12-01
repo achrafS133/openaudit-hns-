@@ -50,7 +50,9 @@ Primary figure (light): [`docs/img/realtime_perspective_light.svg`](img/realtime
 - **Surfaces:** **Power BI** (illustration) for KPI views; **Streamlit 8501** and **agent 8502** (shipped today); chatbot path **reads model + metrics from MLflow** in this perspective sketch — tools still compute live numbers from ranked data; the **LLM only routes and phrases**.
 - **Human-in-the-loop:** confirm / dismiss — **no automatic line shutdown**.
 
-*Earlier Eraser render (dark, generic queue): [`docs/img/realtime_perspective_eraser.png`](img/realtime_perspective_eraser.png) — [workspace](https://app.eraser.io/workspace/NZV89msO10kMmA21q9g1).*
+![Eraser render — light mode with product logos (illustration only)](img/realtime_perspective_eraser.png)
+
+*Eraser: [workspace](https://app.eraser.io/workspace/NZV89msO10kMmA21q9g1) · DSL [`docs/diagrams/realtime_perspective.eraser`](diagrams/realtime_perspective.eraser). Official icons: Apache Kafka, GitHub Actions, MLflow, Power BI, scikit-learn, pandas, Streamlit, Python.*
 
 As with the rest of this document, the data is **synthetic**, the target is **simulated**, there is **no real plant integration**, and **none of this is implemented today**.
 
