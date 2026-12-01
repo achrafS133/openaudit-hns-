@@ -347,7 +347,7 @@ class RapportPDF:
         self._draw_page_accent()
 
     def h2(self, title: str) -> None:
-        self._y_guard(20)
+        self._y_guard(45)
         p = self.pdf
         p.set_fill_color(*NAVY)
         p.set_text_color(*WHITE)
@@ -359,7 +359,7 @@ class RapportPDF:
         p.set_font(self.font, size=11)
 
     def h3(self, title: str) -> None:
-        self._y_guard(30)
+        self._y_guard(50)
         p = self.pdf
         p.set_text_color(*BLUE)
         p.set_font(self.font, size=12)
