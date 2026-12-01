@@ -47,7 +47,6 @@ REPO_QR = "qr_github.png"
 GITHUB_LOGO = "github_logo.png"
 COVER_REPO_Y = 120
 COVER_REPO_QR = 26
-COVER_BG_URL = "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1600&q=85"
 
 AUTHORS = (
     {
@@ -205,20 +204,8 @@ class RapportPDF:
         self.pdf.set_fill_color(*NAVY)
         self.pdf.rect(0, 0, 210, 4, style="F")
 
-    def _ensure_cover_bg(self) -> None:
-        if COVER_BG.is_file():
-            return
-        import urllib.request
-
-        ASSETS.mkdir(parents=True, exist_ok=True)
-        try:
-            urllib.request.urlretrieve(COVER_BG_URL, str(COVER_BG))
-        except OSError:
-            pass
-
     def _cover_background(self) -> None:
         p = self.pdf
-        self._ensure_cover_bg()
         if COVER_BG.is_file():
             p.image(str(COVER_BG), x=0, y=0, w=PAGE_W, h=PAGE_H)
         else:
