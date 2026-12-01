@@ -295,7 +295,7 @@ def test_app_copy_and_playbook_banner() -> None:
     assert "src.pipeline" not in app_source
     playbook = (ROOT / "docs" / "AUDIT_PLAYBOOK.md").read_text(encoding="utf-8")
     assert playbook.splitlines()[0] == (
-        "DRAFT: domain heuristics to validate with SOUBAI Zakaria. Not model output."
+        "Validated by SOUBAI Zakaria (process engineer, fertilizer production line). Field heuristics for a human audit, not model output."
     )
     for signal in ("consumption_gap_pct", "idle_time_pct", "load_variability_pct"):
         assert signal in playbook
