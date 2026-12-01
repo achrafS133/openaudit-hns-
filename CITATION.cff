@@ -10,6 +10,7 @@ authors:
   - family-names: "SOUBAI"
     given-names: "Zakaria"
     website: "https://www.linkedin.com/in/soubai-zakaria/"
+    alias: "zsoubai-eng"
 license: MIT
 repository-code: "https://github.com/achrafS133/openaudit-hns-"
 type: software
