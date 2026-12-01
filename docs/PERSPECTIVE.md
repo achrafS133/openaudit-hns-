@@ -36,22 +36,21 @@ What would **not** change:
 
 ## Real-time data (perspective, not shipped)
 
-Also a **perspective only**, and **not shipped** — nothing here is implemented today. This is the current **batch** path extended conceptually to event-driven data, using only **generic, vendor-neutral** building blocks. No specific product, stack, or topology is implied.
+Also a **perspective only**, and **not shipped** — nothing here is implemented today. This extends the **batch** path to event-driven data. **Kafka, Medallion layers, GitHub Actions, MLflow, and Power BI are named only as familiar illustrations** — not partnerships and not plant commitments.
 
-The generic flow, drawn in [`docs/img/realtime_perspective_dark.svg`](img/realtime_perspective_dark.svg) (Mermaid source [`docs/diagrams/realtime-perspective.mmd`](diagrams/realtime-perspective.mmd); Eraser DSL [`docs/diagrams/realtime_perspective.eraser`](diagrams/realtime_perspective.eraser)):
+Primary figure (light): [`docs/img/realtime_perspective_light.svg`](img/realtime_perspective_light.svg). Mermaid: [`docs/diagrams/realtime-perspective.mmd`](diagrams/realtime-perspective.mmd). Older dark figure: [`docs/img/realtime_perspective_dark.svg`](img/realtime_perspective_dark.svg).
 
-![OpenAudit real-time perspective — generic, not-shipped flow (Eraser render)](img/realtime_perspective_eraser.png)
+![OpenAudit real-time perspective — light mode (not shipped)](img/realtime_perspective_light.svg)
 
-*Eraser render (generic, perspective / not shipped) of the same flow — [`docs/img/realtime_perspective_eraser.png`](img/realtime_perspective_eraser.png), generated from the Eraser DSL [`docs/diagrams/realtime_perspective.eraser`](diagrams/realtime_perspective.eraser) ([workspace](https://app.eraser.io/workspace/NZV89msO10kMmA21q9g1)).*
+- **Ingest (illustration):** shift *event source* → **Apache Kafka** (example broker).
+- **Medallion (illustration):** **Bronze** raw landing → **Silver** validation → **Gold** features with the **same schema** as batch (`consumption_gap_pct`, `idle_time_pct`, `load_variability_pct`, `segment`).
+- **CI/CD (illustration):** **GitHub Actions** runs the same gates as today (`pytest`, `validate_submission`) before promoting scoring artifacts — still **no evaluation `target` leakage**.
+- **Scoring (shipped contract):** **`src/model.py`** calibrated ranking → refreshed `submission.csv`-style rows.
+- **Registry (illustration):** **MLflow** stores the trained model, CV metrics, and run metadata (not from the 600-row eval set).
+- **Surfaces:** **Power BI** (illustration) for KPI views; **Streamlit 8501** and **agent 8502** (shipped today); chatbot path **reads model + metrics from MLflow** in this perspective sketch — tools still compute live numbers from ranked data; the **LLM only routes and phrases**.
+- **Human-in-the-loop:** confirm / dismiss — **no automatic line shutdown**.
 
-- **New shift signals arrive over time** through a generic *event source / shift stream*.
-- A generic *stream ingestion / message queue* buffers those events.
-- A generic *stream processor* builds the **same feature row schema** the batch model already uses: `consumption_gap_pct`, `idle_time_pct`, `load_variability_pct`, `segment`.
-- The **same calibrated scoring + ranking contract** OpenAudit already ships (`src/model.py`) scores each new window into a refreshed `submission.csv`-style ranking (`sample_id`, `score`, `rank`, `prediction`).
-- A generic *model/scoring service* plus the **deterministic explanation tools** (the agent tools) surface the result; as everywhere else, the **LLM only routes and phrases**, and Python computes every number.
-- Results land on the **existing Streamlit app (8501)** / **agent (8502)** or any generic dashboard.
-- **Human-in-the-loop remains**: a person confirms or dismisses each flagged window. There is **no automatic line shutdown** — a person decides.
-- Optionally, the same pipeline could run on a generic **cloud runtime** (a managed container service plus object storage; GCP named only as an everyday illustration, consistent with the *Cloud deployment* section above).
+*Earlier Eraser render (dark, generic queue): [`docs/img/realtime_perspective_eraser.png`](img/realtime_perspective_eraser.png) — [workspace](https://app.eraser.io/workspace/NZV89msO10kMmA21q9g1).*
 
 As with the rest of this document, the data is **synthetic**, the target is **simulated**, there is **no real plant integration**, and **none of this is implemented today**.
 

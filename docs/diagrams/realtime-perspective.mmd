@@ -1,60 +1,44 @@
-%% OpenAudit — Real-time Perspective (NOT SHIPPED).
-%% Generic, vendor-neutral extension of the existing batch flow. Perspective only.
-%% Synthetic data, simulated target, none implemented today. A person decides.
-%% The LLM routes & phrases only; deterministic Python tools compute every number.
-%% Dark-friendly palette. Eraser DSL: docs/diagrams/realtime_perspective.eraser
+%% OpenAudit — Real-time Perspective (NOT SHIPPED). Light-mode friendly.
+%% Illustrations: Kafka, Medallion, GitHub Actions, MLflow, Power BI — examples only.
 flowchart TD
-    classDef navy fill:#1f4e79,color:#ffffff,stroke:#163a5c
-    classDef amber fill:#c47b2b,color:#ffffff,stroke:#8d5a1e
-    classDef note fill:#141416,color:#a3a3a3,stroke:#2e2e31,stroke-dasharray:4 4
+    classDef light fill:#ffffff,color:#0f172a,stroke:#cbd5e1
+    classDef reuse fill:#f0f7ff,color:#0f172a,stroke:#1f4e79
+    classDef med fill:#fff7ed,color:#0f172a,stroke:#c47b2b
+    classDef note fill:#f8fafc,color:#475569,stroke:#94a3b8,stroke-dasharray:4 4
 
-    subgraph live ["Live signals (perspective, not shipped)"]
-        source["Event source · shift stream (new windows over time)"]
-        queue["Stream ingestion · generic message queue"]
-    end
+    source["Event source · shift stream"]
+    kafka["Apache Kafka · illustration"]
+    bronze["Bronze · raw landing"]
+    silver["Silver · validated rows"]
+    gold["Gold · feature row (batch schema)"]
+    cicd["GitHub Actions CI/CD · pytest + validate_submission"]
+    model["Calibrated scoring + ranking · src/model.py"]
+    mlflow["MLflow · models + CV results · illustration"]
+    ranking["Refreshed submission-style ranking"]
+    pbi["Power BI · illustration"]
+    app["Streamlit 8501 · shipped"]
+    agent["Agent / chatbot 8502 · shipped"]
+    mlread["Chatbot reads MLflow model + metrics · perspective"]
+    human["Human validation (HITL) · NO automatic line shutdown"]
+    banner["Perspective / not shipped — product names are examples"]
 
-    subgraph stream ["Stream processing (perspective, not shipped)"]
-        builder["Stream processor · builds same feature row schema"]
-        row["Feature row: consumption_gap_pct, idle_time_pct, load_variability_pct, segment"]
-    end
+    source --> kafka
+    kafka --> bronze --> silver --> gold
+    gold --> cicd
+    gold --> model
+    model --> ranking
+    model --> mlflow
+    mlflow -.-> mlread
+    mlflow -.-> agent
+    ranking --> pbi
+    ranking --> app
+    ranking --> agent
+    mlread --> agent
+    pbi --> human
+    app --> human
+    agent --> human
 
-    subgraph scoring ["Scoring contract (shipped today, reused)"]
-        model["Calibrated scoring + ranking · src/model.py"]
-        ranking["submission.csv-style ranking · score · rank · prediction"]
-    end
-
-    subgraph explain ["Explanation (shipped today, reused)"]
-        tools["Deterministic agent tools compute numbers"]
-        llm["LLM routes & phrases only — no numbers"]
-    end
-
-    subgraph surfaces ["Surfaces (shipped today)"]
-        app["Streamlit app, port 8501"]
-        dash["Agent dashboard, port 8502"]
-        generic["or generic dashboard"]
-    end
-
-    human["Human validation (HITL) — a person decides · NO automatic line shutdown"]
-    cloud["Cloud runtime (perspective, illustrative): managed container service + object storage — GCP as a generic example"]
-    notshipped["Perspective / not shipped — synthetic data, simulated target, none implemented today"]
-
-    source -->|"events arrive over time"| queue
-    queue -->|"buffered windows"| builder
-    builder -->|"build same schema"| row
-    row -->|"one window at a time"| model
-    model -->|"score & rank"| ranking
-    ranking -->|"read ranks & scores"| tools
-    tools -->|"JSON facts"| llm
-    llm -->|"tool + args"| tools
-    ranking -->|"refreshed priorities"| app
-    ranking -->|"refreshed priorities"| dash
-    ranking -->|"refreshed priorities"| generic
-    app -->|"ranked exceptions"| human
-    dash -->|"grounded explanation"| human
-    generic -->|"ranked exceptions"| human
-    human -->|"confirm / dismiss"| app
-    cloud -.->|"optional hosting"| model
-
-    class source,queue,model,ranking,tools navy
-    class builder,row,llm,app,dash,generic,human amber
-    class cloud,notshipped note
+    class source,kafka,pbi light
+    class bronze,silver,gold med
+    class model,ranking,app,agent reuse
+    class cicd,mlflow,mlread,human,banner note

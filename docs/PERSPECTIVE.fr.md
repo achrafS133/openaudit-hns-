@@ -36,22 +36,21 @@ Ce qui ne changerait **pas** :
 
 ## Données temps réel (perspective, non livré)
 
-Également une **perspective seulement**, et **non livré** — rien ici n'est implémenté aujourd'hui. C'est le chemin **batch** actuel étendu conceptuellement aux données événementielles, avec uniquement des briques **génériques et neutres**. Aucun produit, aucune pile ni aucune topologie spécifique n'est sous-entendu.
+Également une **perspective seulement**, et **non livré**. Extension **batch** → flux : **Kafka, Medallion (bronze/silver/gold), GitHub Actions, MLflow et Power BI** sont cités **comme illustrations familières** — pas un engagement usine ni un partenariat.
 
-Le flux générique, dessiné dans [`docs/img/realtime_perspective_dark.svg`](img/realtime_perspective_dark.svg) (source Mermaid [`docs/diagrams/realtime-perspective.mmd`](diagrams/realtime-perspective.mmd) ; DSL Eraser [`docs/diagrams/realtime_perspective.eraser`](diagrams/realtime_perspective.eraser)) :
+Figure principale (clair) : [`docs/img/realtime_perspective_light.svg`](img/realtime_perspective_light.svg). Mermaid : [`docs/diagrams/realtime-perspective.mmd`](diagrams/realtime-perspective.mmd).
 
-![Perspective temps réel OpenAudit — flux générique, non livré (rendu Eraser)](img/realtime_perspective_eraser.png)
+![Perspective temps réel OpenAudit — mode clair (non livré)](img/realtime_perspective_light.svg)
 
-*Rendu Eraser (générique, perspective / non livré) du même flux — [`docs/img/realtime_perspective_eraser.png`](img/realtime_perspective_eraser.png), généré depuis le DSL Eraser [`docs/diagrams/realtime_perspective.eraser`](diagrams/realtime_perspective.eraser) ([workspace](https://app.eraser.io/workspace/NZV89msO10kMmA21q9g1)).*
+- **Ingestion (illustration) :** source d'événements → **Apache Kafka**.
+- **Medallion (illustration) :** bronze → silver → or ; même schéma de features que le batch.
+- **CI/CD (illustration) :** **GitHub Actions** — `pytest`, `validate_submission` ; **pas de fuite** sur les 600 lignes sans `target`.
+- **Score (contrat livré) :** `src/model.py` → classement façon `submission.csv`.
+- **Registre (illustration) :** **MLflow** — modèle, métriques CV, artefacts d'entraînement.
+- **Surfaces :** **Power BI** (illustration) ; **Streamlit 8501** / **agent 8502** (livrés) ; piste chatbot qui **lit modèle + métriques dans MLflow** — les outils calculent ; le LLM reformule seulement.
+- **HITL** — confirmer / écarter ; **pas d'arrêt de ligne automatique**.
 
-- **De nouveaux signaux de shift arrivent dans le temps** via une *source d'événements / flux de shifts* générique.
-- Une *ingestion de flux / file de messages* générique met ces événements en tampon.
-- Un *processeur de flux* générique construit le **même schéma de ligne de features** que le modèle batch utilise déjà : `consumption_gap_pct`, `idle_time_pct`, `load_variability_pct`, `segment`.
-- Le **même contrat de score + classement calibré** qu'OpenAudit livre déjà (`src/model.py`) score chaque nouvelle fenêtre vers un classement rafraîchi au format `submission.csv` (`sample_id`, `score`, `rank`, `prediction`).
-- Un *service de modèle/score* générique plus les **outils d'explication déterministes** (les outils de l'agent) restituent le résultat ; comme partout ailleurs, le **modèle de langue ne fait qu'acheminer et reformuler**, et Python calcule chaque nombre.
-- Les résultats s'affichent dans l'**application Streamlit existante (8501)** / l'**agent (8502)** ou tout tableau de bord générique.
-- L'**humain reste dans la boucle** : une personne confirme ou écarte chaque fenêtre signalée. Il n'y a **aucun arrêt de ligne automatique** — une personne décide.
-- Optionnellement, le même pipeline pourrait tourner sur un **runtime cloud** générique (un service de conteneurs managé plus un stockage objet ; GCP cité uniquement comme illustration courante, cohérent avec la section *Déploiement cloud* ci-dessus).
+*Ancien rendu Eraser (sombre) : [`docs/img/realtime_perspective_eraser.png`](img/realtime_perspective_eraser.png).*
 
 Comme dans le reste de ce document, les données sont **synthétiques**, la cible est **simulée**, il n'y a **aucune intégration usine réelle**, et **rien de tout cela n'est implémenté aujourd'hui**.
 
