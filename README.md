@@ -8,7 +8,7 @@
 
 **Calibrated scoring · Rank-based audit · Explainable agent · Human-in-the-loop**
 
-[![Python 3.11+](https://img.shields.io/badge/python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/) [![pandas 3.1.1](https://img.shields.io/badge/pandas-3.1.1-150458?style=flat-square&logo=pandas&logoColor=white)](https://pandas.pydata.org/) [![scikit-learn 1.9.1](https://img.shields.io/badge/scikit--learn-1.9.1-F7931E?style=flat-square&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/) [![Streamlit 1.67.0](https://img.shields.io/badge/Streamlit-1.67.0-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](https://streamlit.io/) [![pytest 9.2.0](https://img.shields.io/badge/pytest-9.2.0-0A9EDC?style=flat-square&logo=pytest&logoColor=white)](https://docs.pytest.org/) [![Jupyter 1.1.1](https://img.shields.io/badge/Jupyter-1.1.1-F37626?style=flat-square&logo=jupyter&logoColor=white)](https://jupyter.org/) [![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE) [![Ollama](https://img.shields.io/badge/LLM-Ollama-black?style=flat-square)](https://ollama.com/) [![NVIDIA NIM](https://img.shields.io/badge/LLM-NVIDIA%20NIM%20(optional)-76B900?style=flat-square&logo=nvidia&logoColor=white)](https://build.nvidia.com/)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/) [![pandas 3.1.1](https://img.shields.io/badge/pandas-3.1.1-150458?style=flat-square&logo=pandas&logoColor=white)](https://pandas.pydata.org/) [![scikit-learn 1.9.1](https://img.shields.io/badge/scikit--learn-1.9.1-F7931E?style=flat-square&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/) [![Streamlit 1.67.0](https://img.shields.io/badge/Streamlit-1.67.0-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](https://streamlit.io/) [![pytest 9.2.0](https://img.shields.io/badge/pytest-9.2.0-0A9EDC?style=flat-square&logo=pytest&logoColor=white)](https://docs.pytest.org/) [![Jupyter 1.1.1](https://img.shields.io/badge/Jupyter-1.1.1-F37626?style=flat-square&logo=jupyter&logoColor=white)](https://jupyter.org/) [![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE) [![CI](https://img.shields.io/github/actions/workflow/status/achrafS133/openaudit-hns-/ci.yml?branch=main&style=flat-square&logo=githubactions&label=CI)](https://github.com/achrafS133/openaudit-hns-/actions/workflows/ci.yml) [![Ollama](https://img.shields.io/badge/LLM-Ollama-black?style=flat-square)](https://ollama.com/) [![NVIDIA NIM](https://img.shields.io/badge/LLM-NVIDIA%20NIM%20(optional)-76B900?style=flat-square&logo=nvidia&logoColor=white)](https://build.nvidia.com/)
 
 Dislog / DMD, Mission Control: detecting energy drifts. The shift files are synthetic. The target is simulated. Built by [ER-RAHOUTI Achraf](https://www.linkedin.com/in/achraf-errahouti/) ([GitHub](https://github.com/achrafS133)) and [SOUBAI Zakaria](https://www.linkedin.com/in/soubai-zakaria/) ([GitHub](https://github.com/zsoubai-eng)).
 
@@ -23,7 +23,7 @@ Every number on this page is copied from [docs/_facts.json](docs/_facts.json), r
 
 [Overview](#overview) · [Why](#why-openaudit) · [Use cases](#use-cases) · [Architecture](#architecture) · [Agent](#agent) · [Data](#data-schema) · [Model](#model-and-evaluation) · [Quick start](#quick-start) · [Authors](#authors-and-roles)
 
-Agent guide: [README_agent.md](README_agent.md). Diagrams: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). French perspective notes: [docs/PERSPECTIVE.fr.md](docs/PERSPECTIVE.fr.md). CI on `main`: [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs pytest and `validate_submission`; no shields.io CI badge in the hero.
+Agent guide: [README_agent.md](README_agent.md). Diagrams: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). French perspective notes: [docs/PERSPECTIVE.fr.md](docs/PERSPECTIVE.fr.md). CI on `main`: [GitHub Actions](https://github.com/achrafS133/openaudit-hns-/actions/workflows/ci.yml) ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs pytest and `validate_submission`.
 
 ## Contents
 
@@ -338,7 +338,7 @@ Copy `.env.example` to `.env`. `.env` is gitignored. Leave `NVIDIA_API_KEY` empt
 .\.venv\Scripts\python.exe scripts\validate_submission.py
 ```
 
-On `main`, GitHub Actions runs the same pytest and validator ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)). No CI badge in the hero row.
+On `main`, GitHub Actions runs the same pytest and validator ([`.github/workflows/ci.yml`](.github/workflows/ci.yml); status in the hero CI badge).
 
 68 passed on the last full run in `.venv` (Python 3.11.9). Tests mock `requests` and do not call Ollama or NVIDIA. Coverage includes submission contract, loaders, model scoring, agent grounding, and provider fallbacks (`tests/`).
 
@@ -412,7 +412,7 @@ The writing shape of this page follows [SECOND_BRAIN](https://github.com/achrafS
 | English README, MIT license, citation, code owners (`docs/PERSPECTIVE.fr.md` for French perspective notes) | Shipped |
 | Banner, social preview, architecture SVGs under `docs/img/` | Shipped (stage 5) |
 | `docs/MODEL_CARD.md`, `docs/DATA_CARD.md` | Shipped |
-| GitHub Actions CI on `main` | Shipped. No shields.io badge |
+| GitHub Actions CI on `main` | Shipped (hero badge → workflow) |
 | App and agent screenshots under `docs/img/` | Not captured |
 | Mermaid compile with `mmdc` | Optional local step |
 | Eraser cloud workspace export | Blocked: plan file limit. Committed DSL + SVG renders |
