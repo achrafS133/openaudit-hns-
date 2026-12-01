@@ -7,6 +7,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import subprocess
+import time
 from pathlib import Path
 
 import numpy as np
@@ -30,8 +32,73 @@ def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+# region agent log
+_DEBUG_LOG = ROOT / ".cursor" / "debug-63d6a9.log"
+
+
+def _agent_log(hypothesis_id: str, message: str, data: dict) -> None:
+    _DEBUG_LOG.parent.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "sessionId": "63d6a9",
+        "runId": "post-fix",
+        "hypothesisId": hypothesis_id,
+        "location": "tests/test_insights.py:test_protected_bytes_unchanged",
+        "message": message,
+        "data": data,
+        "timestamp": int(time.time() * 1000),
+    }
+    with _DEBUG_LOG.open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps(payload) + "\n")
+
+
+def _git_head_sha256(relpath: str) -> tuple[str | None, int | None]:
+    try:
+        blob = subprocess.check_output(["git", "show", f"HEAD:{relpath}"], cwd=ROOT)
+    except subprocess.CalledProcessError:
+        return None, None
+    return hashlib.sha256(blob).hexdigest(), len(blob)
+
+
+def _skip_worktree_flags() -> dict[str, bool]:
+    out = subprocess.check_output(
+        ["git", "ls-files", "-v", "submission.csv", "cv_metrics.csv"],
+        cwd=ROOT,
+        text=True,
+    )
+    flags: dict[str, bool] = {}
+    for line in out.splitlines():
+        if len(line) < 3:
+            continue
+        tag, name = line[0], line[2:].strip()
+        flags[name] = tag.lower() in {"h", "s"}
+    return flags
+
+
+# endregion
+
+
 def test_protected_bytes_unchanged() -> None:
-    assert _sha256(SUBMISSION) == "656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842"
+    skip = _skip_worktree_flags()
+    sub_wt = _sha256(SUBMISSION)
+    sub_head, sub_head_len = _git_head_sha256("submission.csv")
+    cv_path = ROOT / "cv_metrics.csv"
+    cv_wt = _sha256(cv_path)
+    cv_head, cv_head_len = _git_head_sha256("cv_metrics.csv")
+    _agent_log(
+        "H1",
+        "working tree vs HEAD bytes (skip-worktree can hide index drift)",
+        {
+            "submission_wt_sha256": sub_wt,
+            "submission_head_sha256": sub_head,
+            "submission_head_len": sub_head_len,
+            "submission_skip_worktree": skip.get("submission.csv"),
+            "cv_metrics_wt_sha256": cv_wt,
+            "cv_metrics_head_sha256": cv_head,
+            "cv_metrics_head_len": cv_head_len,
+            "cv_metrics_skip_worktree": skip.get("cv_metrics.csv"),
+        },
+    )
+    assert sub_wt == "656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842"
     assert _sha256(ROOT / "cv_metrics.csv") == "f6e1f9ca67d29f73a0fab89527ba1c89e975726220a723fae5ce307444bfd7f3"
     assert (
         _sha256(ROOT / "data" / "raw" / "energy_shifts_train.csv")

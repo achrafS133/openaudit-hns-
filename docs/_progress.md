@@ -425,6 +425,10 @@ Docs only. **Perspective (not shipped)** in `README.md` now renders visible figu
 
 Refactor only: `SPEC.md`, `PLAN.md`; data → `data/raw/` (+ `data/processed/README.md`); split `src/` into `config.py`, `features.py`, `data_loader.py`, `evaluate.py`, `audit_queue.py`, slim `model.py` (facade re-exports). Added `rule_baseline` CV comparator; `precision@k15` on labeled folds. Scripts: `generate_audit_queue.py`, `generate_dossier.py`; Makefile `dossier` target. Reports: `audit_queue_top15.*`, `dossier.md`; refreshed `cv_metrics_flat.csv` (rule_baseline rows). Tests: `test_leakage`, `test_degraded`, `test_audit_queue` → **75 passed**. `make reproduce` equivalent: export_cv exit 0 (hist challenger drift only) + validate exit 0. `submission.csv` sha256 unchanged `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`. **Not merged** — await GO.
 
+## CI fix: protected CSV byte pins (2026-12-01)
+
+CI #31 failed on `main` at `a1d8792`: `test_protected_bytes_unchanged` passed locally (Windows CRLF working tree) but failed on Ubuntu because `*.csv text eol=lf` stored LF blobs (`submission.csv` `15c41500…`, 26248 B) while pinned sha256 is CRLF bytes (`656b232a…`, 26849 B). `skip-worktree` on `submission.csv` / `cv_metrics.csv` had hidden index drift. **Fix:** `.gitattributes` marks those two files `-text`; re-staged byte-exact blobs. **pytest 75 passed** locally; index sha256 matches pins.
+
 ## Merge `feat/ml-package-structure` → `main` (2026-12-01)
 
 User **GO merge**. Merged ML package layout (`data/raw/`, split `src/`), SPEC/PLAN, audit queue/dossier, Eraser **light** perspective (Kafka, Medallion, GitHub Actions, MLflow, Power BI logos — illustrations), CI badge in README. Resolved README conflict (badge order). Fixed `test_protected_bytes_unchanged` hashes (submission + `cv_metrics.csv` ground truth; reverted erroneous Copilot hash on `submission.csv`). **pytest 75 passed**. `submission.csv` sha256 unchanged `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`. Pushed `origin/main`.
