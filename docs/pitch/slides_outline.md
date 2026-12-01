@@ -17,7 +17,7 @@ Build the deck in your tool of choice. Use repo assets: `docs/img/banner.svg`, `
 | 11 | HITL & playbook | State diagram ref: `human-validation.mmd`. Playbook = draft heuristics, not coefficients. |
 | 12 | What we refused | No SMOTE, no threshold search, no line shutdown, no eval leakage. |
 | 13 | Perspective (not shipped) | Link `docs/product/PERSPECTIVE.md`. Streaming/HITL = future, not in repo. |
-| 14 | Quality | 68 pytest, CI workflow, bilingual README, MODEL/DATA cards. |
+| 14 | Quality | 92 pytest, Mission Control screenshots, CI workflow, README, MODEL/DATA cards, `docs/rapport/`. |
 | 15 | Close | “Where ML meets the shop floor.” QR or URL to GitHub. Call to validate playbook with process. |
 
 ## Speaker notes reminders

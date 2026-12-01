@@ -457,6 +457,10 @@ User **GO merge**. PR branch was **behind** (would revert ML/doc layout); integr
 
 User **GO README**. Synced test count **80**, pytest ~5.3s (local full run 2026-12-01), `make dossier`, SPEC/PLAN/AGENTS/CLAUDE nav, overview savings row, `rule_baseline` + `precision@k15`/`make dossier` in model section, Quick start multipage note, hypothesis #1 wording, `pages/` in structure tree. `submission.csv` sha256 unchanged.
 
+## Rapport binôme OpenAudit (2026-12-01)
+
+Branche `docs/rapport-openaudit`. Ajout `docs/rapport/RAPPORT_OPENAUDIT.md` (~20–35 p. équivalent), `docs/rapport/README.md`, `scripts/build_rapport.py` (Pandoc ou fpdf2), `tests/test_rapport_assets.py`, lien `docs/README.md`, slide pitch 92 tests. PDF local `docs/rapport/RAPPORT_OPENAUDIT.pdf` (~4 Mo, fpdf2 + figures PNG). Chiffres : `_facts.json`, `cv_metrics.csv`, MODEL/DATA cards — pas de métriques plateforme non vérifiées. **`submission.csv` sha256 inchangé**. Pas de commit/push sans **GO** utilisateur.
+
 ## Mission Control UI + screenshots (2026-12-01)
 
 Branch `feat/streamlit-mission-control-ui`. Shared [`ui/theme.py`](../../ui/theme.py), [`.streamlit/config.toml`](../../.streamlit/config.toml). Main app tabbed layout; agent + savings themed. Tests: `tests/test_streamlit_app.py`, `tests/test_readme_screenshots.py`. **`pytest -q` → 92 passed** (~9.9s). `validate_submission.py` exit 0. `submission.csv` sha256 **`656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`** unchanged. Eight PNGs under `docs/img/` (app-* + agent-chat). **Merged to `main`** per user GO merge 2026-12-01 (`3df5079`, fast-forward from `6278d1f`).

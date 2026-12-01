@@ -15,6 +15,7 @@
 | [product/PERSPECTIVE.md](product/PERSPECTIVE.md) | Future perspectives (not shipped), English |
 | [product/PERSPECTIVE.fr.md](product/PERSPECTIVE.fr.md) | Future perspectives (not shipped), French |
 | [pitch/](pitch/) | Jury demo script, Q&A, and slide outline |
+| [rapport/](rapport/) | Binôme challenge report (FR Markdown + optional PDF build) |
 | [img/](img/) | README hero, architecture figures, Eraser renders |
 | [_internal/_facts.json](_internal/_facts.json) | Machine-readable counts and paths for the README |
 | [_internal/_progress.md](_internal/_progress.md) | Stage-by-stage engineering log |
