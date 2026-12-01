@@ -127,10 +127,6 @@ Détails : [SPEC.md](../product/SPEC.md), section README « What we deliberately
 
 Figure - flux batch : train et éval, TimeSeriesSplit, logistique calibrée, submission.csv, applications 8501 et 8502, décision humaine.
 
-Variante détaillée (rendu Eraser, logos = clarté stack uniquement) :
-
-![Architecture Eraser - flux batch OpenAudit](../img/openaudit_architecture.png)
-
 ### 4.2 Arborescence logicielle (extrait)
 
 - `src/` : features, modèle, ranking, capacité, explications, gains (`savings.py`).
