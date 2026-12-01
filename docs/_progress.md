@@ -427,7 +427,7 @@ Refactor only: `SPEC.md`, `PLAN.md`; data → `data/raw/` (+ `data/processed/REA
 
 ## CI fix: protected CSV byte pins (2026-12-01)
 
-CI #31 failed on `main` at `a1d8792`: `test_protected_bytes_unchanged` passed locally (Windows CRLF working tree) but failed on Ubuntu because `*.csv text eol=lf` stored LF blobs (`submission.csv` `15c41500…`, 26248 B) while pinned sha256 is CRLF bytes (`656b232a…`, 26849 B). `skip-worktree` on `submission.csv` / `cv_metrics.csv` had hidden index drift. **Fix:** `.gitattributes` marks those two files `-text`; re-staged byte-exact blobs. **pytest 75 passed** locally; index sha256 matches pins.
+CI #31 failed on `main` at `a1d8792`: `test_protected_bytes_unchanged` passed locally (Windows CRLF working tree) but failed on Ubuntu because `*.csv text eol=lf` stored LF blobs (`submission.csv` `15c41500…`, 26248 B) while pinned sha256 is CRLF bytes (`656b232a…`, 26849 B). `skip-worktree` on `submission.csv` / `cv_metrics.csv` had hidden index drift. **Fix:** `.gitattributes` marks those two files `-text`; re-staged byte-exact blobs. **CI #32 / `6a7ba64` green** on GitHub Actions. Test also asserts `git show HEAD:…` matches pins (regression guard). `submission.csv` sha256 unchanged `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`.
 
 ## Merge `feat/ml-package-structure` → `main` (2026-12-01)
 
