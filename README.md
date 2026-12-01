@@ -23,7 +23,7 @@ Every number on this page is copied from [docs/_internal/_facts.json](docs/_inte
 
 [Overview](#overview) · [Why](#why-openaudit) · [Use cases](#use-cases) · [Architecture](#architecture) · [Agent](#agent) · [Data](#data-schema) · [Model](#model-and-evaluation) · [Quick start](#quick-start) · [Authors](#authors-and-roles)
 
-Agent guide: [docs/product/AGENT.md](docs/product/AGENT.md). Diagrams: [docs/architecture/ARCHITECTURE.md](docs/architecture/ARCHITECTURE.md). French perspective notes: [docs/product/PERSPECTIVE.fr.md](docs/product/PERSPECTIVE.fr.md). CI on `main`: [GitHub Actions](https://github.com/achrafS133/openaudit-hns-/actions/workflows/ci.yml) ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs pytest and `validate_submission`.
+Spec: [docs/product/SPEC.md](docs/product/SPEC.md) · Plan: [docs/product/PLAN.md](docs/product/PLAN.md) · Agent: [docs/product/AGENT.md](docs/product/AGENT.md) · [`AGENTS.md`](AGENTS.md) · [`CLAUDE.md`](CLAUDE.md). Diagrams: [docs/architecture/ARCHITECTURE.md](docs/architecture/ARCHITECTURE.md). French perspective: [docs/product/PERSPECTIVE.fr.md](docs/product/PERSPECTIVE.fr.md). CI: [workflow](https://github.com/achrafS133/openaudit-hns-/actions/workflows/ci.yml) ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) — pytest + `validate_submission`.
 
 ## Contents
 
@@ -66,6 +66,7 @@ A process owner cannot audit every shift. OpenAudit-HNS fits a calibrated logist
 | Explanation | `src/shift_explain.py`, `agent/tools.py` | Frozen coefficients. Displayed score and rank stay the file values |
 | Human flag on a devis | `agent/tools.py` | A user choice overrides the stored prediction for that PDF |
 | Language providers | `agent/providers.py` | Ollama by default, optional NVIDIA, rules mode if both fail |
+| Savings view (illustrative) | `src/savings.py`, `pages/2_Gains_estimes.py` | User plant inputs + OOF recall; not measured plant ROI |
 
 `RATIONALE`
 
@@ -208,6 +209,9 @@ Estimators, all with `random_state` 42:
 | `dummy` | `DummyClassifier(strategy="prior")` and the same preprocessor |
 | `logistique_calibree` | Median impute, `StandardScaler`, most-frequent impute and `OneHotEncoder(handle_unknown="ignore")` on `segment`, `LogisticRegression(max_iter=1000)` with no `class_weight`, then `CalibratedClassifierCV(method="sigmoid", cv=3, ensemble=False)` |
 | `hist_gradient_boosting` | Same preprocessor, `HistGradientBoostingClassifier(max_depth=3, learning_rate=0.08, max_iter=150, l2_regularization=1.0)` |
+| `rule_baseline` | Same preprocessor as the logistic row; ranking via a simple rule on the three signals (CV comparator only) |
+
+On labeled folds only, `reports/cv_metrics_flat.csv` also lists `precision@k15` for comparators. Optional audit pack: `make dossier` → `reports/audit_queue_top15.*` and `reports/dossier.md` (see [docs/product/SPEC.md](docs/product/SPEC.md)).
 
 The table below copies mean and std from `cv_metrics.csv`, plus NDCG from `reports/cv_metrics_flat.csv`. NDCG is not in `cv_metrics.csv`. On the shared metrics, the flat file matches `dummy` and `logistique_calibree` at 4 decimals. `hist_gradient_boosting` in the flat file differs; the gap is listed in [docs/_internal/_progress.md](docs/_internal/_progress.md) and `cv_metrics.csv` was left unchanged. Cells are `mean (std)`.
 
@@ -263,6 +267,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe run_cli.py
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe -m streamlit run app.py --server.port 8501 --server.headless true
+# App menu includes "Gains estimés" (pages/2_Gains_estimes.py): illustrative MAD savings from user inputs + OOF ranking.
 .\.venv\Scripts\python.exe -m streamlit run agent/dashboard.py --server.port 8502 --server.headless true
 ```
 
@@ -273,9 +278,11 @@ make app
 make agent
 make test
 make reproduce
+make dossier
 ```
 
-`make reproduce` runs `scripts/export_cv.py` then `scripts/validate_submission.py`. It writes `reports/cv_metrics_flat.csv` and `reports/oof_predictions.csv`, compares rounded means to `cv_metrics.csv`, and does **not** rewrite `submission.csv`.
+`make reproduce` runs `scripts/export_cv.py` then `scripts/validate_submission.py`.
+`make dossier` runs `scripts/generate_audit_queue.py` and `scripts/generate_dossier.py` (does not rewrite `submission.csv`). It writes `reports/cv_metrics_flat.csv` and `reports/oof_predictions.csv`, compares rounded means to `cv_metrics.csv`, and does **not** rewrite `submission.csv`.
 
 On Linux and macOS, use `.venv/bin/python` instead of `.\.venv\Scripts\python.exe`. The Makefile on disk points `PY` at the Windows Scripts path.
 
@@ -325,7 +332,7 @@ Copy `.env.example` to `.env`. `.env` is gitignored. Leave `NVIDIA_API_KEY` empt
 | --- | --- |
 | `python scripts/validate_submission.py` | Exit 0. `submission.csv: 600 rows, ranks and predictions match the score rule.` |
 | `python run_cli.py` | Exit 0. Train-only report, 1440 / 360, then a top 10 of evaluation scores. No evaluation metric. |
-| `python -m pytest -q` | 68 passed, 0 failed, 9.32 seconds, Python 3.11.9 |
+| `python -m pytest -q` | 80 passed, 0 failed, ~5.3 seconds, Python 3.11 |
 | `python -m agent.cli` | Interactive. Empty line or `quit` stops. Not run this stage, because it waits for input. |
 | `python -m agent.explain` | Exports `agent/logistic_params.json` from the training file. Not run this stage, so that file was not rewritten. |
 | `python -m agent.eval_agent` | Ten questions. Can call a provider. Not run this stage. The saved comparison is `reports/agent_eval_providers.md`. |
@@ -341,7 +348,7 @@ Copy `.env.example` to `.env`. `.env` is gitignored. Leave `NVIDIA_API_KEY` empt
 
 On `main`, GitHub Actions runs the same pytest and validator ([`.github/workflows/ci.yml`](.github/workflows/ci.yml); status in the hero CI badge).
 
-68 passed on the last full run in `.venv` (Python 3.11.9). Tests mock `requests` and do not call Ollama or NVIDIA. Coverage includes submission contract, loaders, model scoring, agent grounding, and provider fallbacks (`tests/`).
+80 passed on the last full run in `.venv` (Python 3.11). Tests mock `requests` and do not call Ollama or NVIDIA. Coverage includes submission contract, loaders, model scoring, savings estimator, agent grounding, and provider fallbacks (`tests/`).
 
 ## Project structure
 
@@ -352,8 +359,8 @@ openaudit-hns-/
 ├── README.md, LICENSE, CITATION.cff, CONTRIBUTING.md, AGENTS.md, CLAUDE.md
 ├── Makefile, requirements.txt, .env.example, .gitignore, .gitattributes
 ├── solution.ipynb, submission.csv, cv_metrics.csv   # deliverable + protected pins
-├── app.py, run_cli.py                                 # Streamlit 8501 / CLI entry
-├── src/                     # ML: model, features, CV, audit queue
+├── app.py, run_cli.py, pages/              # Streamlit 8501 (+ menu "Gains estimés")
+├── src/                     # ML: model, features, CV, audit queue, savings
 ├── agent/                   # LLM agent tools, providers, dashboard (8502)
 ├── data/raw/                # official CSVs (no target on evaluation)
 ├── reports/                 # versioned metrics/OOF; reports/generated/ gitignored
@@ -383,7 +390,7 @@ The CSVs in this repository are synthetic. The target is simulated. They are not
 
 ### Hypotheses to validate with SOUBAI Zakaria
 
-1. The three signal checks in `docs/product/AUDIT_PLAYBOOK.md` match how a process engineer opens a shift.
+1. The field checklist in `docs/product/AUDIT_PLAYBOOK.md` (validated by SOUBAI Zakaria) still needs a real-plant walk-through; synthetic data does not replace that trial.
 2. A Monday budget of 60 audits is a realistic crew size. The 60-audit precision on this page is a calculation on past out-of-fold rows.
 3. The words Scored, Flagged, Under review, Confirmed, and Dismissed match the shop floor. Confirmed and Dismissed are not stored.
 4. Ranking the head of the list is the right use of a limited crew. The 0.5 rule is the submission contract. It was not searched.
@@ -422,7 +429,8 @@ The writing shape of this page follows [SECOND_BRAIN](https://github.com/achrafS
 | NDCG, capacity curve, line share, shift explanations | Shipped |
 | Streamlit app (8501) and agent dashboard (8502) | Shipped |
 | Ollama, optional NVIDIA, rules fallback | Shipped |
-| Tests that do not call the network (68 passed) | Shipped |
+| Tests that do not call the network (80 passed) | Shipped |
+| Field playbook + illustrative MAD savings page (`pages/2_Gains_estimes.py`) | Shipped |
 | English README, MIT license, citation, code owners (`docs/product/PERSPECTIVE.fr.md` for French perspective notes) | Shipped |
 | Banner, social preview, architecture SVGs under `docs/img/` | Shipped (stage 5) |
 | `docs/cards/MODEL_CARD.md`, `docs/cards/DATA_CARD.md` | Shipped |

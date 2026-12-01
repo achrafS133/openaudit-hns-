@@ -453,6 +453,10 @@ User asked to **tndam** GitHub state. **`main` at `a2bd401+`:** CI **green**. **
 
 User **GO merge**. PR branch was **behind** (would revert ML/doc layout); integrated via **cherry-pick** `89cffa3` (`src/savings.py`, `pages/2_Gains_estimes.py`, `tests/test_savings.py`) + playbook/docs from `ba2e583` on paths `docs/product/`, `docs/cards/`. BOM stripped on `AUDIT_PLAYBOOK.md`. **pytest 80 passed**. `submission.csv` sha256 unchanged `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`. Close GitHub **PR #5** manually if still open.
 
+## README polish (2026-12-01)
+
+User **GO README**. Synced test count **80**, pytest ~5.3s (local full run 2026-12-01), `make dossier`, SPEC/PLAN/AGENTS/CLAUDE nav, overview savings row, `rule_baseline` + `precision@k15`/`make dossier` in model section, Quick start multipage note, hypothesis #1 wording, `pages/` in structure tree. `submission.csv` sha256 unchanged.
+
 ## Do not start
 
 No new stage. Savings page uses **user plant inputs** (illustrative defaults), not measured ROI.
