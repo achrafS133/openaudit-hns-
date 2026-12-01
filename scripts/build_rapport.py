@@ -360,12 +360,12 @@ class RapportPDF:
         p.set_font(self.font, size=13)
         p.set_x(p.l_margin)
         p.cell(self.w, 9, _clean_prose(title), fill=True)
-        p.ln(6)
+        p.ln(11)
         p.set_text_color(30, 30, 30)
         p.set_font(self.font, size=11)
 
     def h3(self, title: str) -> None:
-        self._y_guard(14)
+        self._y_guard(30)
         p = self.pdf
         p.set_text_color(*BLUE)
         p.set_font(self.font, size=12)
@@ -436,6 +436,63 @@ class RapportPDF:
             p.add_page()
             self._draw_page_accent()
 
+    def _wrap(self, text: str, width: float) -> list[str]:
+        """Greedy word wrap; very long tokens (paths, hashes) are split by characters."""
+        p = self.pdf
+        out: list[str] = []
+        for para in (text or "").split("\n"):
+            words = para.split()
+            if not words:
+                out.append("")
+                continue
+            cur = ""
+            for word in words:
+                pieces: list[str] = []
+                while p.get_string_width(word) > width and len(word) > 1:
+                    k = len(word)
+                    while k > 1 and p.get_string_width(word[:k]) > width:
+                        k -= 1
+                    pieces.append(word[:k])
+                    word = word[k:]
+                pieces.append(word)
+                for piece in pieces:
+                    cand = piece if not cur else f"{cur} {piece}"
+                    if p.get_string_width(cand) <= width:
+                        cur = cand
+                    else:
+                        out.append(cur)
+                        cur = piece
+            out.append(cur)
+        return out
+
+    def _table_row(self, cells: list[str], widths: list[float], header: bool = False) -> None:
+        """One table row with wrapped text; row height follows the longest cell."""
+        p = self.pdf
+        lh, pad = 4.6, 1.6
+        wrapped = [self._wrap(c, w - 2 * pad) for c, w in zip(cells, widths)]
+        h = max(len(lines) for lines in wrapped) * lh + 2 * pad
+        if p.get_y() + h > PAGE_H - 20:
+            p.add_page()
+            self._draw_page_accent()
+        y0 = p.get_y()
+        x = p.l_margin
+        if header:
+            p.set_fill_color(*NAVY)
+            p.set_text_color(*WHITE)
+        else:
+            p.set_fill_color(255, 255, 255)
+            p.set_text_color(30, 30, 30)
+        p.set_draw_color(*AMBER)
+        p.set_line_width(0.2)
+        for lines, w in zip(wrapped, widths):
+            p.rect(x, y0, w, h, style="DF")
+            for i, line in enumerate(lines):
+                p.set_xy(x + pad, y0 + pad + i * lh)
+                p.cell(w - 2 * pad, lh, line, align="C" if header else "L")
+            x += w
+        p.set_xy(p.l_margin, y0 + h)
+        p.set_text_color(30, 30, 30)
+
     def table(self, rows: list[list[str]]) -> None:
         if len(rows) < 1:
             return
@@ -460,26 +517,19 @@ class RapportPDF:
             return clean_cells, imgs
 
         p = self.pdf
-        p.set_fill_color(*NAVY)
-        p.set_text_color(*WHITE)
-        p.set_font(self.font, size=10)
-        for i, h in enumerate(headers):
-            p.cell(col_w, 8, h[:48], border=1, fill=True, align="C")
-        p.ln()
-        p.set_text_color(30, 30, 30)
-        p.set_font(self.font, size=10)
+        widths = [self.w / ncol] * ncol
+        p.set_font(self.font, size=9.5)
+        self._table_row(headers, widths, header=True)
         for row in body[1:]:
             cells, imgs = row_img(row)
             if imgs and len(imgs) == 1 and ncol == 2:
                 self.paragraph(cells[0])
                 self.figure(imgs[0][0], imgs[0][1] or cells[0], width=165)
                 continue
-            for i, cell in enumerate(cells[:ncol]):
-                p.cell(col_w, 7, cell[:56], border=1)
-            p.ln()
+            self._table_row(list(cells[:ncol]) + [""] * (ncol - len(cells[:ncol])), widths)
             for rel, cap in imgs:
                 self.figure(rel, cap, width=155)
-        p.ln(3)
+        p.set_xy(p.l_margin, p.get_y() + 3)
 
 
 def _parse_cover_meta(lines: list[str]) -> dict[str, str]:
