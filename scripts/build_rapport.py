@@ -44,7 +44,6 @@ COVER_QR = 22
 COVER_FOOTER_Y = 282
 REPO_URL = "https://github.com/achrafS133/openaudit-hns-"
 REPO_QR = "qr_github.png"
-GITHUB_LOGO = "github_logo.png"
 COVER_REPO_Y = 120
 COVER_REPO_QR = 26
 
@@ -274,26 +273,12 @@ class RapportPDF:
         p.multi_cell(COVER_CARD_W, 3.5, "LinkedIn", align="C")
 
     def _repo_block(self, y: float) -> None:
-        """GitHub logo + repo link on one line, QR code of the repo below."""
+        """QR code of the repository with a short caption."""
         p = self.pdf
-        text = REPO_URL.replace("https://", "")
-        logo_size = 7.0
-        gap = 2.5
-        p.set_font(self.font, size=9)
-        text_w = p.get_string_width(text)
-        total = logo_size + gap + text_w
-        x = (PAGE_W - total) / 2
-        logo = ASSETS / GITHUB_LOGO
-        if logo.is_file():
-            p.image(str(logo), x=x, y=y, w=logo_size, h=logo_size)
-        p.set_xy(x + logo_size + gap, y + 1.4)
-        p.set_text_color(230, 230, 230)
-        p.cell(text_w + 1, 4.2, text, new_x="RIGHT", new_y="TOP")
         qr = ASSETS / REPO_QR
-        qy = y + logo_size + 4
         if qr.is_file():
-            p.image(str(qr), x=(PAGE_W - COVER_REPO_QR) / 2, y=qy, w=COVER_REPO_QR, h=COVER_REPO_QR)
-        p.set_xy(COVER_X0, qy + COVER_REPO_QR + 2)
+            p.image(str(qr), x=(PAGE_W - COVER_REPO_QR) / 2, y=y, w=COVER_REPO_QR, h=COVER_REPO_QR)
+        p.set_xy(COVER_X0, y + COVER_REPO_QR + 2)
         p.set_text_color(*AMBER)
         p.set_font(self.font, size=7.5)
         p.multi_cell(CONTENT_W, 4, "Scanner pour ouvrir le dépôt", align="C")
