@@ -257,9 +257,9 @@ Aucune action d’arrêt ligne n’est déclenchée par le logiciel livré.
 
 Ingestion temps réel, règles automatiques sur signaux live, déploiement cloud : **perspective seulement** - voir [PERSPECTIVE.md](../product/PERSPECTIVE.md) / [PERSPECTIVE.fr.md](../product/PERSPECTIVE.fr.md). Les schémas ci-dessous sont des **illustrations non implémentées** ; Kafka, Medallion (bronze, silver, gold), Power BI, Cloud Run ou Cloud Storage sont cités comme exemples de briques génériques, sans partenariat ni engagement. Aucune architecture d'un projet académique antérieur (campus) n'est reprise ici.
 
-![Figure - perspective temps réel : Kafka, couches Bronze / Silver / Gold, scoring calibré livré, Power BI et agent 8502, validation humaine. Non livré.](../img/perspective_realtime_pipeline.png)
+![Figure - perspective temps réel (logos Eraser, illustration) : Kafka, Medallion Bronze / Silver / Gold, scoring calibré livré, Power BI et agent 8502, validation humaine. Non livré.](../img/perspective_realtime_pipeline_eraser.png)
 
-![Figure - perspective cloud GCP : planificateur, job de scoring, Cloud Storage, Cloud Run pour les interfaces, décision humaine. Illustratif, non déployé.](../img/perspective_cloud_gcp.png)
+![Figure - perspective cloud GCP (logos Eraser, illustration) : planificateur, job de scoring, Cloud Storage, Cloud Run pour les interfaces, décision humaine. Illustratif, non déployé.](../img/perspective_cloud_gcp_eraser.png)
 
 
 ### 9.2 Proposition de pilote (à valider Dislog / process)
