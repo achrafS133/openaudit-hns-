@@ -1,0 +1,35 @@
+// OpenAudit - Cloud deployment perspective, GCP (NOT SHIPPED, illustrative). Logos = illustration only.
+// Mermaid source: docs/architecture/diagrams/perspective-cloud-gcp.mmd
+// Exported PNG: docs/img/perspective_cloud_gcp_eraser.png
+
+direction right
+
+Users [icon: user, label: "Équipe / auditeur · navigateur"]
+
+Scheduling and scoring (illustration) [color: #fff4e6] {
+  Scheduler [icon: gcp-cloud-scheduler, label: "Cloud Scheduler · déclenchement"]
+  Job [icon: docker, label: "Job de scoring · conteneur batch"]
+  Gate [icon: python, label: "validate_submission.py · contrôle avant publication"]
+}
+
+Storage (illustration) [color: #fff4e6] {
+  Bucket [icon: gcp-cloud-storage, label: "Cloud Storage · CSV d'entrée + submission.csv"]
+}
+
+Serving (illustration) [color: #e8f4fc] {
+  App [icon: gcp-cloud-run, label: "Cloud Run · Streamlit 8501"]
+  Agent [icon: gcp-cloud-run, label: "Cloud Run · agent 8502"]
+}
+
+Human decision [color: #fff4e6, icon: clipboard-check, label: "Décision humaine (HITL) · aucun arrêt automatique de ligne"]
+
+Scheduler > Job: déclenche
+Bucket > Job: entrées
+Job > Gate: scores
+Gate > Bucket: submission.csv validé
+Bucket > App: lecture
+Bucket > Agent: lecture
+Users > App: navigation
+Users > Agent: questions
+App > Human decision: file d'audit
+Agent > Human decision: explication
