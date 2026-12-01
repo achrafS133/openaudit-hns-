@@ -44,7 +44,9 @@ COVER_QR = 22
 COVER_FOOTER_Y = 282
 REPO_URL = "https://github.com/achrafS133/openaudit-hns-"
 REPO_QR = "qr_github.png"
-COVER_REPO_Y = 120
+COVER_REPO_Y = 112
+COVER_LOGO_W = 110
+HS_LOGOS = "hs_group_logos.png"
 COVER_REPO_QR = 26
 
 AUTHORS = (
@@ -272,16 +274,27 @@ class RapportPDF:
         p.set_font(self.font, size=7.5)
         p.multi_cell(COVER_CARD_W, 3.5, "LinkedIn", align="C")
 
-    def _repo_block(self, y: float) -> None:
-        """QR code of the repository with a short caption."""
+    def _logo_and_repo_row(self, y: float) -> None:
+        """H&S Group logo grid (left) and repository QR code (right), one centred row."""
         p = self.pdf
+        logo = ASSETS / HS_LOGOS
+        logo_w = COVER_LOGO_W
+        logo_h = logo_w * 326 / 751
+        gap = 8
+        row_w = logo_w + gap + COVER_REPO_QR
+        x0 = (PAGE_W - row_w) / 2
+        if logo.is_file():
+            p.image(str(logo), x=x0, y=y, w=logo_w, h=logo_h)
+        qr_x = x0 + logo_w + gap
+        qr_y = y + (logo_h - COVER_REPO_QR) / 2
         qr = ASSETS / REPO_QR
         if qr.is_file():
-            p.image(str(qr), x=(PAGE_W - COVER_REPO_QR) / 2, y=y, w=COVER_REPO_QR, h=COVER_REPO_QR)
-        p.set_xy(COVER_X0, y + COVER_REPO_QR + 2)
+            p.image(str(qr), x=qr_x, y=qr_y, w=COVER_REPO_QR, h=COVER_REPO_QR)
+        cap_w = 36
+        p.set_xy(qr_x + COVER_REPO_QR / 2 - cap_w / 2, qr_y + COVER_REPO_QR + 2)
         p.set_text_color(*AMBER)
-        p.set_font(self.font, size=7.5)
-        p.multi_cell(CONTENT_W, 4, "Scanner pour ouvrir le dépôt", align="C")
+        p.set_font(self.font, size=7)
+        p.multi_cell(cap_w, 3.6, "Scanner pour ouvrir le dépôt", align="C")
 
     def cover(self, meta: dict[str, str]) -> None:
         p = self.pdf
@@ -313,7 +326,7 @@ class RapportPDF:
         date_short = date.split("(")[0].strip()
         self._centered_text(y + 5, f"{date_short} · LA BASE, Casablanca", 9.5, (200, 200, 200), 5)
 
-        self._repo_block(COVER_REPO_Y)
+        self._logo_and_repo_row(COVER_REPO_Y)
 
         self._centered_text(COVER_TEAM_LABEL_Y, "Équipe projet", 12, AMBER, 6)
         row_w = 2 * COVER_CARD_W + COVER_CARD_GAP

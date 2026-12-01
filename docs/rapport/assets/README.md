@@ -7,6 +7,7 @@
 | `photo_zakaria.png` | Portrait SOUBAI Zakaria (remplaçable) |
 | `qr_achraf.png` | QR LinkedIn (généré si absent) |
 | `qr_zakaria.png` | QR LinkedIn (généré si absent) |
+| `hs_group_logos.png` | Grille de logos H&S Group et filiales, fournie par le mainteneur (page de garde). Marques appartenant à leurs détenteurs ; utilisées pour identifier le challenge, sans endossement implicite. |
 | `qr_github.png` | QR du dépôt `https://github.com/achrafS133/openaudit-hns-` avec logo GitHub, fourni par le mainteneur (décodage vérifié avec OpenCV : même URL) ; composé sur fond blanc pour être scannable |
 
 Pour mettre vos **photos réelles** : remplacez les PNG par des carrés ~256×256 px (visage centré), gardez les mêmes noms, puis `python scripts/build_rapport.py --fpdf-only`.
