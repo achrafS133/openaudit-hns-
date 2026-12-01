@@ -2,6 +2,7 @@
 
 | Path | One-line description |
 | --- | --- |
+| (repo root) [../AGENTS.md](../AGENTS.md), [../CLAUDE.md](../CLAUDE.md) | Stubs → agent guide and agent instructions |
 | [architecture/ARCHITECTURE.md](architecture/ARCHITECTURE.md) | System architecture narrative and embedded Mermaid diagrams |
 | [architecture/diagrams/](architecture/diagrams/) | Mermaid and Eraser source files for figures |
 | [architecture/diagrams/repo-structure.mmd](architecture/diagrams/repo-structure.mmd) | Repository folder layout (not the CSV entity schema) |

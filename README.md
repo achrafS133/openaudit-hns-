@@ -348,7 +348,7 @@ Annotated tree (tracked at this commit; see [docs/README.md](docs/README.md) for
 
 ```text
 openaudit-hns-/
-├── README.md, LICENSE, CITATION.cff, CONTRIBUTING.md
+├── README.md, LICENSE, CITATION.cff, CONTRIBUTING.md, AGENTS.md, CLAUDE.md
 ├── Makefile, requirements.txt, .env.example, .gitignore, .gitattributes
 ├── solution.ipynb, submission.csv, cv_metrics.csv   # deliverable + protected pins
 ├── app.py, run_cli.py                                 # Streamlit 8501 / CLI entry

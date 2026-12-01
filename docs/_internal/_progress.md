@@ -441,7 +441,7 @@ User **GO** phase B. Reorganized docs only (no ML logic changes): `docs/product/
 
 ## Docs: repo-structure diagram (2026-12-01)
 
-Added `docs/architecture/diagrams/repo-structure.mmd` + README / `docs/README.md` links so the **folder layout** is visible separately from CSV entity `schema.mmd`. Pushed to `origin/main` with commit below.
+Added `docs/architecture/diagrams/repo-structure.mmd` + README / `docs/README.md` links so the **folder layout** is visible separately from CSV entity `schema.mmd`. Pushed to `origin/main` with commit below. User **GO**: root stubs `AGENTS.md` → `docs/product/AGENT.md`, `CLAUDE.md` → SPEC / CONTRIBUTING / `_progress` (no logic change).
 
 ## Do not start
 
