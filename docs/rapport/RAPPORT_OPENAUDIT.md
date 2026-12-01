@@ -249,6 +249,18 @@ L’agent **ne calcule pas** scores ni rangs : il appelle `agent/tools.py`, lit 
 
 Aucune action d’arrêt ligne n’est déclenchée par le logiciel livré.
 
+### 8.4 Cadre de référence (non certifié)
+
+Le projet s'inspire de bonnes pratiques décrites dans quelques normes internationales. **Ce n'est pas une certification, ni un audit, ni une déclaration de conformité.** Le texte des normes n'est pas reproduit ici et leur conformité n'a pas été vérifiée.
+
+| Référence | Thème | Ce que le dépôt montre (vérifiable) | Hors périmètre à ce stade |
+| --- | --- | --- | --- |
+| ISO/IEC 42001 (système de management de l'IA) | Gouvernance des systèmes d'IA | Choix de modélisation et limites écrits (`SPEC.md`, section 3.3 et 8.2), décision humaine avant toute action (HITL) | Politique IA formelle, revue de risques organisationnelle, audit externe |
+| ISO 8000 (qualité des données) | Qualité et traçabilité des données | Données synthétiques signalées comme telles (section 2.3), valeurs manquantes ou segments inconnus traités avec avertissement (`tests/test_degraded.py`) | Gouvernance des données usine, cycle de vie des capteurs |
+| ISO/IEC 25010 (qualité logicielle) | Fiabilité, maintenabilité, testabilité | Suite de tests automatisés sans réseau (pytest), contrat de sortie `submission.csv` vérifié par script | Mesures de performance en production, tests de sécurité formels |
+
+Lecture : ces références servent à orienter la suite du projet. Un passage vers une démarche certifiable demanderait un périmètre, des procédures et un audit qui ne font pas partie de ce dépôt.
+
 ---
 
 ## 9. Perspectives et pilote proposé
