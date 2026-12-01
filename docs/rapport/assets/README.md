@@ -7,7 +7,7 @@
 | `photo_zakaria.png` | Portrait SOUBAI Zakaria (remplaçable) |
 | `qr_achraf.png` | QR LinkedIn (généré si absent) |
 | `qr_zakaria.png` | QR LinkedIn (généré si absent) |
-| `qr_github.png` | QR du dépôt `https://github.com/achrafS133/openaudit-hns-` (généré si absent) |
+| `qr_github.png` | QR du dépôt `https://github.com/achrafS133/openaudit-hns-` avec logo GitHub, fourni par le mainteneur (décodage vérifié avec OpenCV : même URL) ; composé sur fond blanc pour être scannable |
 | `github_logo.png` | Logo GitHub (blanc, fond transparent), tracé depuis Simple Icons (licence CC0) |
 
 Pour mettre vos **photos réelles** : remplacez les PNG par des carrés ~256×256 px (visage centré), gardez les mêmes noms, puis `python scripts/build_rapport.py --fpdf-only`.
