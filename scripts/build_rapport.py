@@ -295,13 +295,18 @@ class RapportPDF:
         title = meta.get("title") or ""
         if title:
             y = self._centered_text(y, title, 11, WHITE, 5.5)
-        y = self._centered_text(y + 3, "Dislog / DMD - données synthétiques, cible simulée", 9.5, (205, 205, 205), 5)
+        y = self._centered_text(
+            y + 5,
+            "Un modèle calibré classe les dérives énergétiques par priorité d'audit. "
+            "Un agent explique chaque résultat avec des outils déterministes : "
+            "le LLM rédige, il ne calcule rien.",
+            10.5,
+            (230, 230, 230),
+            5.8,
+        )
         date = meta.get("date") or "28 novembre 2026"
         date_short = date.split("(")[0].strip()
-        y = self._centered_text(y + 2, f"{date_short} · LA BASE, Casablanca", 9.5, (185, 185, 185), 5)
-        repo = (meta.get("repo") or "").split("(")[0].strip()
-        if repo:
-            self._centered_text(y + 2, repo, 8.5, (150, 150, 150), 4.5)
+        self._centered_text(y + 5, f"{date_short} · LA BASE, Casablanca", 9.5, (200, 200, 200), 5)
 
         self._centered_text(COVER_TEAM_LABEL_Y, "Équipe projet", 12, AMBER, 6)
         row_w = 2 * COVER_CARD_W + COVER_CARD_GAP
