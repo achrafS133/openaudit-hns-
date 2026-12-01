@@ -443,6 +443,10 @@ User **GO** phase B. Reorganized docs only (no ML logic changes): `docs/product/
 
 Added `docs/architecture/diagrams/repo-structure.mmd` + README / `docs/README.md` links so the **folder layout** is visible separately from CSV entity `schema.mmd`. Pushed to `origin/main` with commit below. User **GO**: root stubs `AGENTS.md` → `docs/product/AGENT.md`, `CLAUDE.md` → SPEC / CONTRIBUTING / `_progress` (no logic change).
 
+## GitHub housekeeping (2026-12-01)
+
+User asked to **tndam** GitHub state. **`main` at `a2bd401+`:** CI **green**. **PR #4** (CITATION `alias: zsoubai-eng`) merged into `main` locally (`git merge pr-4`); `submission.csv` sha256 unchanged; pytest **75 passed**. On github.com: **close #4** if still open (duplicate of merge commit). **Close stale #2 / #3** (Copilot protected-hash pins — superseded by `6a7ba64` / `test_protected_bytes_unchanged`). **PR #5** (MAD savings): **conflicts** with `main` (`docs/AUDIT_PLAYBOOK.md` → `docs/product/…`, `docs/DATA_CARD.md` → `docs/cards/…`, README, `test_insights`); Zakaria should `git fetch origin && git rebase origin/main` on `zsoubai-eng/savings-playbook` and fix paths before merge review (domain ROI still heuristics per playbook rules).
+
 ## Do not start
 
-No new stage. Binôme PR **#5** needs **rebase** onto current `main` — playbook + DATA_CARD under `docs/product/` and `docs/cards/`.
+No new stage. Do not merge **#5** without review (MAD estimator vs repo guardrails).
