@@ -37,6 +37,7 @@ Spec: [docs/product/SPEC.md](docs/product/SPEC.md) · Plan: [docs/product/PLAN.m
 - [What we deliberately did NOT do](#what-we-deliberately-did-not-do)
 - [Quick start](#quick-start)
 - [Dashboard](#dashboard)
+- [Screenshots](#screenshots)
 - [Configuration](#configuration)
 - [CLI](#cli)
 - [Testing](#testing)
@@ -292,20 +293,22 @@ If `data/raw/energy_shifts_train.csv` or `data/raw/energy_shifts_evaluation.csv`
 
 ## Dashboard
 
-Two Streamlit pages. Ports come from the Makefile. Screenshots were **not captured** in this stage. The image links are the slots under `docs/img/`. The PNG files are not in the repository yet.
+Mission Control dark UI (shared [`ui/theme.py`](ui/theme.py), [`.streamlit/config.toml`](.streamlit/config.toml)). **`app.py`** on **8501** uses tabs: ranked `submission.csv`, driver bars, OOF capacity, line shares, CV table, manual shift. Multipage **Gains estimés** (`pages/2_Gains_estimes.py`) adds illustrative MAD savings (user inputs). **`agent/dashboard.py`** on **8502** — chat, tool tables, optional PDF. See [Screenshots](#screenshots). Regenerate PNGs: `make screenshots` (optional `requirements-dev.txt` + Playwright).
 
-| Page | Port | What it shows |
-| --- | --- | --- |
-| `app.py` | 8501 | `submission.csv` in rank order, without rewriting it |
-| `app.py` | 8501 | Contribution bars for at most the first 10 ranks, from frozen coefficients |
-| `app.py` | 8501 | Capacity slider and curve from `reports/oof_predictions.csv`, captioned as past data |
-| `app.py` | 8501 | Mean per-fold line share of the top 10% |
-| `app.py` | 8501 | `reports/cv_metrics_flat.csv` |
-| `app.py` | 8501 | Manual shift form. Probability in `[0, 1]`, yes/no at 0.5, human-validation sentence |
-| `pages/2_Gains_estimes.py` | 8501 (menu) | Estimated net saving in MAD for an audit budget: plant assumptions as inputs, model ranking vs random audit, best audit share. Added by SOUBAI Zakaria |
-| `agent/dashboard.py` | 8502 | Chat. Tool rows, and a PDF download when a devis was written |
+## Screenshots
 
-Screenshot slots (PNG not in repo yet): `docs/img/app-ranking.png`, `app-drivers.png`, `app-capacity.png`, `app-lines.png`, `app-cv.png`, `app-manual.png`, `agent-chat.png`.
+Captured from local Streamlit (headless Chromium, viewport 1440×900). Ranks and metrics are **file-backed**; MAD totals on Gains estimés are **illustrative**.
+
+| View | Figure |
+| --- | --- |
+| Ranked audit list | ![Mission Control — ranked submission table](docs/img/app-ranking.png) |
+| Shift drivers (frozen coefficients) | ![Contribution bars for top ranks](docs/img/app-drivers.png) |
+| Audit capacity (OOF, past data) | ![Capacity slider, precision/recall/lift, curve](docs/img/app-capacity.png) |
+| Line share of audited top 10% | ![Per-line audit load table](docs/img/app-lines.png) |
+| Day-blocked CV metrics | ![cv_metrics_flat table](docs/img/app-cv.png) |
+| Manual shift (train-only score) | ![Fictitious shift form and HITL message](docs/img/app-manual.png) |
+| Estimated MAD savings | ![Gains estimés — user plant assumptions](docs/img/app-savings.png) |
+| Agent chat (rules / tools) | ![OpenAudit agent on port 8502](docs/img/agent-chat.png) |
 
 ## Configuration
 
@@ -332,7 +335,7 @@ Copy `.env.example` to `.env`. `.env` is gitignored. Leave `NVIDIA_API_KEY` empt
 | --- | --- |
 | `python scripts/validate_submission.py` | Exit 0. `submission.csv: 600 rows, ranks and predictions match the score rule.` |
 | `python run_cli.py` | Exit 0. Train-only report, 1440 / 360, then a top 10 of evaluation scores. No evaluation metric. |
-| `python -m pytest -q` | 80 passed, 0 failed, ~5.3 seconds, Python 3.11 |
+| `python -m pytest -q` | 92 passed, 0 failed, ~10 seconds, Python 3.11 |
 | `python -m agent.cli` | Interactive. Empty line or `quit` stops. Not run this stage, because it waits for input. |
 | `python -m agent.explain` | Exports `agent/logistic_params.json` from the training file. Not run this stage, so that file was not rewritten. |
 | `python -m agent.eval_agent` | Ten questions. Can call a provider. Not run this stage. The saved comparison is `reports/agent_eval_providers.md`. |
@@ -348,7 +351,7 @@ Copy `.env.example` to `.env`. `.env` is gitignored. Leave `NVIDIA_API_KEY` empt
 
 On `main`, GitHub Actions runs the same pytest and validator ([`.github/workflows/ci.yml`](.github/workflows/ci.yml); status in the hero CI badge).
 
-80 passed on the last full run in `.venv` (Python 3.11). Tests mock `requests` and do not call Ollama or NVIDIA. Coverage includes submission contract, loaders, model scoring, savings estimator, agent grounding, and provider fallbacks (`tests/`).
+92 passed on the last full run in `.venv` (Python 3.11). Tests mock `requests` and do not call Ollama or NVIDIA. Coverage includes submission contract, loaders, model scoring, savings estimator, Streamlit `AppTest` smoke, README screenshot assets, agent grounding, and provider fallbacks (`tests/`).
 
 ## Project structure
 
@@ -359,7 +362,7 @@ openaudit-hns-/
 ├── README.md, LICENSE, CITATION.cff, CONTRIBUTING.md, AGENTS.md, CLAUDE.md
 ├── Makefile, requirements.txt, .env.example, .gitignore, .gitattributes
 ├── solution.ipynb, submission.csv, cv_metrics.csv   # deliverable + protected pins
-├── app.py, run_cli.py, pages/              # Streamlit 8501 (+ menu "Gains estimés")
+├── app.py, run_cli.py, pages/, ui/         # Streamlit 8501 (+ menu "Gains estimés"), shared theme
 ├── src/                     # ML: model, features, CV, audit queue, savings
 ├── agent/                   # LLM agent tools, providers, dashboard (8502)
 ├── data/raw/                # official CSVs (no target on evaluation)
@@ -429,13 +432,13 @@ The writing shape of this page follows [SECOND_BRAIN](https://github.com/achrafS
 | NDCG, capacity curve, line share, shift explanations | Shipped |
 | Streamlit app (8501) and agent dashboard (8502) | Shipped |
 | Ollama, optional NVIDIA, rules fallback | Shipped |
-| Tests that do not call the network (80 passed) | Shipped |
+| Tests that do not call the network (92 passed) | Shipped |
 | Field playbook + illustrative MAD savings page (`pages/2_Gains_estimes.py`) | Shipped |
 | English README, MIT license, citation, code owners (`docs/product/PERSPECTIVE.fr.md` for French perspective notes) | Shipped |
 | Banner, social preview, architecture SVGs under `docs/img/` | Shipped (stage 5) |
 | `docs/cards/MODEL_CARD.md`, `docs/cards/DATA_CARD.md` | Shipped |
 | GitHub Actions CI on `main` | Shipped (hero badge → workflow) |
-| App and agent screenshots under `docs/img/` | Not captured |
+| Mission Control UI + app/agent screenshots under `docs/img/` | Shipped |
 | Mermaid compile with `mmdc` | Optional local step |
 | Eraser cloud workspace export | Blocked: plan file limit. Committed DSL + SVG renders |
 | Streaming ingestion, rule gates, HITL on live signals (complement batch ranking) | Planned. Perspective only. Not in the repository. |

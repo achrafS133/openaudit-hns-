@@ -22,6 +22,21 @@ Default artwork is **dark mode**: near-black canvas, white typography, gray acce
 - Do not add fake scores, rankings, or user counts to artwork.
 - Grounded product context (Dislog / DMD energy drifts, calibrated scoring, HITL) stays in markdown—not banner clutter.
 
+## App screenshots (Streamlit)
+
+Captured with `make screenshots` (`scripts/capture_screenshots.py`, Playwright Chromium, viewport 1440×900 @2×). Commit the PNGs under this folder; CI checks existence and minimum width via `tests/test_readme_screenshots.py`.
+
+| File | Port / page |
+|------|-------------|
+| `app-ranking.png` | 8501 · tab Classement |
+| `app-drivers.png` | 8501 · Explications |
+| `app-capacity.png` | 8501 · Capacité |
+| `app-lines.png` | 8501 · Lignes |
+| `app-cv.png` | 8501 · CV |
+| `app-manual.png` | 8501 · Test shift |
+| `app-savings.png` | 8501 · Gains estimés |
+| `agent-chat.png` | 8502 · agent dashboard |
+
 ## Dimensions
 
 All banners are **1280×640** SVG (scalable). Export to PNG at 1× or 2× only from these sources—do not rasterize with lossy compression for official docs.

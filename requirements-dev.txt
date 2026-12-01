@@ -1,0 +1,2 @@
+# Optional: maintainer screenshot capture (not installed in CI)
+playwright==1.49.1

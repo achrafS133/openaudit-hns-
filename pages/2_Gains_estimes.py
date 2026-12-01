@@ -18,13 +18,19 @@ if str(ROOT) not in sys.path:
 
 from src.capacity import OOF_NAME, load_oof  # noqa: E402
 from src.savings import PlantInputs, best_fraction, savings_at, savings_curve  # noqa: E402
+from ui.theme import hero_html, inject_theme  # noqa: E402
 
-st.set_page_config(page_title="Gains estimés · Audit", layout="wide")
-st.title("Gains estimés en MAD")
-st.caption(
-    "Combien rapporte l'audit des shifts les plus risqués, net du coût des audits ? "
-    "Les hypothèses d'usine sont à saisir. Le taux de dérive et le rappel viennent "
-    "des scores hors-échantillon (données synthétiques)."
+st.set_page_config(page_title="Gains estimés · OpenAudit-HNS", layout="wide")
+inject_theme()
+st.markdown(
+    hero_html(
+        "Gains ",
+        "estimés",
+        "Budget d'audit et gain net en MAD — hypothèses saisies, pas des mesures usine.",
+        "Illustrative ROI from OOF ranking recall · validate with plant meters",
+        hitl="Hypothèses utilisateur · données synthétiques",
+    ),
+    unsafe_allow_html=True,
 )
 
 oof = load_oof(ROOT / "reports" / OOF_NAME)
@@ -49,6 +55,11 @@ inputs = PlantInputs(
 
 fraction = st.slider("Part des shifts auditée (%)", 1, 100, 10) / 100
 result = savings_at(oof, fraction, inputs)
+
+st.caption(
+    "Combien rapporte l'audit des shifts les plus risqués, net du coût des audits ? "
+    "Le taux de dérive et le rappel viennent des scores hors-échantillon."
+)
 
 c1, c2, c3, c4 = st.columns(4)
 c1.metric("Shifts audités / an", f"{result['model_shifts_audited']:,.0f}".replace(",", " "))

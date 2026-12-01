@@ -457,6 +457,10 @@ User **GO merge**. PR branch was **behind** (would revert ML/doc layout); integr
 
 User **GO README**. Synced test count **80**, pytest ~5.3s (local full run 2026-12-01), `make dossier`, SPEC/PLAN/AGENTS/CLAUDE nav, overview savings row, `rule_baseline` + `precision@k15`/`make dossier` in model section, Quick start multipage note, hypothesis #1 wording, `pages/` in structure tree. `submission.csv` sha256 unchanged.
 
+## Mission Control UI + screenshots (2026-12-01)
+
+Branch `feat/streamlit-mission-control-ui`. Shared [`ui/theme.py`](../../ui/theme.py), [`.streamlit/config.toml`](../../.streamlit/config.toml). Main app tabbed layout; agent + savings themed. Tests: `tests/test_streamlit_app.py`, `tests/test_readme_screenshots.py`. **`pytest -q` → 92 passed** (~9.9s). `validate_submission.py` exit 0. `submission.csv` sha256 **`656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`** unchanged. Eight PNGs under `docs/img/` (app-* + agent-chat). **No commit/push until user GO.**
+
 ## Do not start
 
 No new stage. Savings page uses **user plant inputs** (illustrative defaults), not measured ROI.

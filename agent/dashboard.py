@@ -13,24 +13,7 @@ if loaded is not None and not hasattr(loaded, "__path__"):
     del sys.modules["agent"]
 
 
-THEME = """
-<style>
-:root {
-  --oa-navy:#0f2744; --oa-blue:#1f4e79; --oa-amber:#f2b45c;
-}
-.stApp { background: #0b1a2d; }
-.block-container { padding-top: 1rem; max-width: 860px; }
-#MainMenu, footer, header { visibility: hidden; }
-.oa-hero {
-  background: linear-gradient(135deg, var(--oa-navy), var(--oa-blue));
-  border-radius: 18px; padding: 22px 28px; color: #fff; margin-bottom: 16px;
-}
-.oa-hero h1 { margin:0; font-size: 28px; }
-.oa-hero h1 span { color: var(--oa-amber); }
-.oa-hero p { margin:6px 0 0; color:#cfe0f2; font-size:14px; }
-div[data-testid="stChatMessage"] { background:#12263f; border-radius:14px; }
-</style>
-"""
+from ui.theme import hero_html, inject_theme
 
 
 def _rows_from_result(result: dict) -> list[dict]:
@@ -49,10 +32,15 @@ def render() -> None:
 
     from agent.agent import answer
 
-    st.set_page_config(page_title="OpenAudit", page_icon="🛡️", layout="centered")
-    st.markdown(THEME, unsafe_allow_html=True)
+    st.set_page_config(page_title="OpenAudit · Agent", page_icon="🛡️", layout="centered")
+    inject_theme()
     st.markdown(
-        "<div class='oa-hero'><h1>Open<span>Audit</span></h1></div>",
+        hero_html(
+            "Open",
+            "Audit",
+            "Questions en langage naturel — scores et rangs lus dans submission.csv via outils Python.",
+            "LLM routes and phrases only · deterministic tools compute numbers",
+        ),
         unsafe_allow_html=True,
     )
     if "audit_messages" not in st.session_state:
