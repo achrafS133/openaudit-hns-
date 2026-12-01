@@ -1,60 +1,66 @@
-// OpenAudit — Real-time Perspective (NOT SHIPPED).
-// Generic, vendor-neutral extension of the existing batch flow. Perspective only.
-// No real plant integration. Synthetic data, simulated target. A person decides.
-// The LLM routes & phrases only; deterministic Python tools compute every number.
-// Mermaid source: docs/diagrams/realtime-perspective.mmd
-// Dark SVG render: docs/img/realtime_perspective_dark.svg
-// Palette: primary #1f4e79, accent #c47b2b.
+// OpenAudit — Real-time Perspective (NOT SHIPPED). Light canvas.
+// Illustrations: Kafka, Medallion, GitHub Actions, MLflow, Power BI — examples only.
+// Mermaid: docs/diagrams/realtime-perspective.mmd · Light SVG: docs/img/realtime_perspective_light.svg
+// Eraser workspace: https://app.eraser.io/workspace/NZV89msO10kMmA21q9g1
+// The LLM routes & phrases only; Python tools compute every number.
 
-title OpenAudit — Real-time Perspective (not shipped)
+title OpenAudit — Real-time Perspective (light · not shipped)
 
 direction right
 
-Live signals (perspective) [color: #1f4e79] {
-  Event source [icon: activity, label: "Shift stream · new windows over time"]
-  Stream ingestion [icon: inbox, label: "Generic message queue · buffers events"]
+Live ingest (perspective) [color: #e8f4fc] {
+  Event source [icon: activity, label: "Shift stream · windows over time"]
+  Kafka [icon: apache-kafka, label: "Apache Kafka · event buffer (illustration)"]
 }
 
-Stream processing (perspective) [color: #c47b2b] {
-  Feature builder [icon: settings, label: "Same feature row schema"]
-  Feature row [icon: file-text, label: "consumption_gap_pct · idle_time_pct · load_variability_pct · segment"]
+Medallion data (perspective) [color: #fff4e6] {
+  Bronze layer [icon: database, label: "Bronze · raw landing"]
+  Silver layer [icon: database, label: "Silver · validated rows"]
+  Gold features [icon: file-spreadsheet, label: "Gold · gap · idle · variability · segment"]
 }
 
-Scoring contract (shipped today, reused) [color: #1f4e79] {
-  Scoring service [icon: scikit-learn, label: "Calibrated scoring + ranking (src/model.py)"]
-  Refreshed ranking [icon: pandas, label: "submission.csv-style ranking · score · rank · prediction"]
+CI delivery (perspective) [color: #f1f5f9] {
+  GitHub Actions [icon: github-actions, label: "CI/CD · pytest + validate_submission"]
 }
 
-Explanation (shipped today, reused) [color: #c47b2b] {
-  Agent tools [icon: python, label: "Deterministic explanation tools"]
-  LLM router [icon: message-square, label: "LLM routes & phrases only — no numbers"]
+Scoring contract (shipped today, reused) [color: #e8f4fc] {
+  Scoring service [icon: scikit-learn, label: "Calibrated scoring · src/model.py"]
+  MLflow registry [icon: mlflow, label: "Models + CV metrics + run artifacts"]
+  Refreshed ranking [icon: pandas, label: "submission.csv-style · score · rank · prediction"]
 }
 
-Surfaces (shipped today) [color: #1f4e79] {
-  Streamlit app [icon: streamlit, label: ":8501 audit list"]
-  Agent dashboard [icon: streamlit, label: ":8502 Q&A"]
-  Generic dashboard [icon: layout, label: "or any review surface"]
+Explanation (shipped today, reused) [color: #fff4e6] {
+  Agent tools [icon: python, label: "Deterministic tools · compute numbers"]
+  LLM router [icon: message-square, label: "Routes & phrases only"]
 }
 
-Human validation [color: #c47b2b, icon: clipboard-check, label: "Person confirms or dismisses (HITL) — NO automatic line shutdown"]
+Surfaces (shipped + perspective) [color: #e8f4fc] {
+  Power BI [icon: power-bi, label: "Audit KPIs (illustration)"]
+  Streamlit app [icon: streamlit, label: "Port 8501 · ranked list"]
+  Agent chatbot [icon: streamlit, label: "Port 8502 · Q&A"]
+}
 
-Cloud runtime (perspective, illustrative) [color: #e8eef4, icon: cloud, label: "Optional managed container service + object storage (GCP as a generic example)"]
+Human validation [color: #fff4e6, icon: clipboard-check, label: "HITL · confirm / dismiss — NO automatic line shutdown"]
 
-Not shipped note [color: #e8eef4, icon: shield, label: "Perspective / not shipped — synthetic data, simulated target, none implemented today"]
+Not shipped note [color: #f8fafc, icon: shield, label: "Perspective only · product logos = examples, not partnerships"]
 
-Event source > Stream ingestion: events arrive over time
-Stream ingestion > Feature builder: buffered windows
-Feature builder > Feature row: build same schema
-Feature row > Scoring service: one window at a time
+Event source > Kafka: events over time
+Kafka > Bronze layer: ingest
+Bronze layer > Silver layer: validate
+Silver layer > Gold features: conform schema
+Gold features > GitHub Actions: pipeline gate
+Gold features > Scoring service: score windows
+GitHub Actions > Scoring service: promote on green CI
+Scoring service > MLflow registry: log model + metrics
 Scoring service > Refreshed ranking: score & rank
-Refreshed ranking > Agent tools: read ranks & scores
+MLflow registry > Agent chatbot: read model + metrics (perspective)
+Refreshed ranking > Agent tools: read ranks
 Agent tools > LLM router: JSON facts
 LLM router > Agent tools: tool + args
+Refreshed ranking > Power BI: KPI views
 Refreshed ranking > Streamlit app: refreshed priorities
-Refreshed ranking > Agent dashboard: refreshed priorities
-Refreshed ranking > Generic dashboard: refreshed priorities
-Streamlit app > Human validation: ranked exceptions
-Agent dashboard > Human validation: grounded explanation
-Generic dashboard > Human validation: ranked exceptions
+Refreshed ranking > Agent chatbot: grounded chat
+Power BI > Human validation: ranked exceptions
+Streamlit app > Human validation: audit queue
+Agent chatbot > Human validation: grounded explanation
 Human validation > Streamlit app: confirm / dismiss
-Cloud runtime > Scoring service: optional hosting

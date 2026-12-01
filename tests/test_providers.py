@@ -354,8 +354,8 @@ def test_nvidia_payload_is_the_question_and_tool_result(monkeypatch: pytest.Monk
     blob = json.dumps(calls)
     for other in ("s2", "s3", "s4", "s5", "s6"):
         assert other not in blob
-    train = (ROOT / "data" / "energy_shifts_train.csv").read_text(encoding="utf-8").splitlines()
-    evaluation = (ROOT / "data" / "energy_shifts_evaluation.csv").read_text(encoding="utf-8").splitlines()
+    train = (ROOT / "data" / "raw" / "energy_shifts_train.csv").read_text(encoding="utf-8").splitlines()
+    evaluation = (ROOT / "data" / "raw" / "energy_shifts_evaluation.csv").read_text(encoding="utf-8").splitlines()
     assert train[0] not in blob
     assert evaluation[0] not in blob
     assert train[1].split(",")[0] not in blob

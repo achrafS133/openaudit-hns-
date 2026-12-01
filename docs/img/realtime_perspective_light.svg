@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1180" viewBox="0 0 1280 1180" role="img" aria-label="OpenAudit real-time perspective in light mode (not shipped): shift stream to Kafka, Medallion bronze-silver-gold, GitHub Actions CI, scoring, MLflow registry, Power BI or chatbot reading models from MLflow, human validation. Illustrations only.">
+  <rect width="1280" height="1180" fill="#fafafa"/>
+  <line x1="0" y1="1" x2="1280" y2="1" stroke="#e5e5e5" stroke-width="1"/>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .box { fill:#ffffff; stroke:#cbd5e1; stroke-width:1.5; }
+      .reuse { fill:#f0f7ff; stroke:#1f4e79; stroke-width:1.5; }
+      .note { fill:#f8fafc; stroke:#94a3b8; stroke-width:1.5; stroke-dasharray:5 5; }
+      .med  { fill:#fff7ed; stroke:#c47b2b; stroke-width:1.5; }
+      .t   { fill:#0f172a; font-family:"Segoe UI", system-ui, sans-serif; font-size:20px; font-weight:600; }
+      .s   { fill:#475569; font-family:"Segoe UI", system-ui, sans-serif; font-size:13px; font-weight:400; }
+      .eye { fill:#64748b; font-family:"Segoe UI", system-ui, sans-serif; font-size:11px; font-weight:600; letter-spacing:0.14em; }
+      .edge{ stroke:#64748b; stroke-width:1.5; fill:none; }
+      .lbl { fill:#64748b; font-family:"Segoe UI", system-ui, sans-serif; font-size:11px; }
+    </style>
+  </defs>
+
+  <text x="40" y="48" class="t" font-size="24">OpenAudit-HNS — Real-time perspective (light)</text>
+  <text x="40" y="72" class="s">Perspective / not shipped — Kafka, Medallion, GitHub Actions, MLflow, Power BI named as illustrations only. A person decides; no automatic line shutdown.</text>
+
+  <text x="40" y="118" class="eye">INGEST · PERSPECTIVE</text>
+  <rect class="box" x="180" y="100" width="280" height="58" rx="8"/>
+  <text x="320" y="126" class="t" text-anchor="middle" font-size="18">Event source</text>
+  <text x="320" y="146" class="s" text-anchor="middle">shift stream · windows over time</text>
+
+  <rect class="box" x="520" y="100" width="280" height="58" rx="8"/>
+  <text x="660" y="126" class="t" text-anchor="middle" font-size="18">Apache Kafka</text>
+  <text x="660" y="146" class="s" text-anchor="middle">illustration · buffers events</text>
+
+  <path class="edge" d="M460 129 L520 129" marker-end="url(#arr)"/>
+
+  <text x="40" y="218" class="eye">MEDALLION · PERSPECTIVE</text>
+  <rect class="med" x="120" y="200" width="220" height="56" rx="8"/>
+  <text x="230" y="224" class="t" text-anchor="middle" font-size="17">Bronze</text>
+  <text x="230" y="244" class="s" text-anchor="middle">raw events · landing</text>
+
+  <rect class="med" x="380" y="200" width="220" height="56" rx="8"/>
+  <text x="490" y="224" class="t" text-anchor="middle" font-size="17">Silver</text>
+  <text x="490" y="244" class="s" text-anchor="middle">validated · schema checks</text>
+
+  <rect class="med" x="640" y="200" width="380" height="56" rx="8"/>
+  <text x="830" y="224" class="t" text-anchor="middle" font-size="17">Gold</text>
+  <text x="830" y="244" class="s" text-anchor="middle">features: gap · idle · variability · segment (same as batch)</text>
+
+  <path class="edge" d="M340 228 L380 228" marker-end="url(#arr)"/>
+  <path class="edge" d="M600 228 L640 228" marker-end="url(#arr)"/>
+  <path class="edge" d="M660 158 L660 188 Q660 214 600 214 L340 214 Q280 214 280 200 L230 200" marker-end="url(#arr)"/>
+
+  <text x="40" y="308" class="eye">DELIVERY · PERSPECTIVE</text>
+  <rect class="note" x="180" y="288" width="420" height="52" rx="8"/>
+  <text x="390" y="312" class="t" text-anchor="middle" font-size="17">GitHub Actions CI/CD</text>
+  <text x="390" y="330" class="s" text-anchor="middle">pytest · validate_submission · no eval target leakage</text>
+
+  <path class="edge" d="M830 256 L830 280 Q830 312 600 312" marker-end="url(#arr)"/>
+  <text x="720" y="296" class="lbl">gates merges</text>
+
+  <text x="40" y="398" class="eye">SCORING · REUSED</text>
+  <rect class="reuse" x="280" y="368" width="520" height="58" rx="8"/>
+  <text x="540" y="394" class="t" text-anchor="middle" font-size="18">Calibrated scoring + ranking</text>
+  <text x="540" y="414" class="s" text-anchor="middle">same contract · src/model.py · batch today</text>
+
+  <rect class="box" x="860" y="368" width="300" height="58" rx="8"/>
+  <text x="1010" y="394" class="t" text-anchor="middle" font-size="18">MLflow</text>
+  <text x="1010" y="414" class="s" text-anchor="middle">model registry · CV metrics · run artifacts</text>
+
+  <path class="edge" d="M800 397 L860 397" marker-end="url(#arr)"/>
+  <text x="812" y="388" class="lbl">register</text>
+
+  <text x="40" y="488" class="eye">RANKING · REUSED</text>
+  <rect class="reuse" x="300" y="458" width="600" height="64" rx="8"/>
+  <text x="600" y="486" class="t" text-anchor="middle">Refreshed ranking</text>
+  <text x="600" y="508" class="s" text-anchor="middle">submission-style: sample_id · score · rank · prediction (≥ 0.5)</text>
+
+  <path class="edge" d="M540 426 L600 458" marker-end="url(#arr)"/>
+
+  <text x="40" y="608" class="eye">SURFACES · PERSPECTIVE + SHIPPED</text>
+  <rect class="box" x="100" y="588" width="240" height="58" rx="8"/>
+  <text x="220" y="614" class="t" text-anchor="middle" font-size="17">Power BI</text>
+  <text x="220" y="634" class="s" text-anchor="middle">illustration · audit KPIs</text>
+
+  <rect class="reuse" x="380" y="588" width="260" height="58" rx="8"/>
+  <text x="510" y="614" class="t" text-anchor="middle" font-size="17">Streamlit · 8501</text>
+  <text x="510" y="634" class="s" text-anchor="middle">shipped · ranked list</text>
+
+  <rect class="reuse" x="680" y="588" width="260" height="58" rx="8"/>
+  <text x="810" y="614" class="t" text-anchor="middle" font-size="17">Agent / chatbot · 8502</text>
+  <text x="810" y="634" class="s" text-anchor="middle">shipped · tools compute; LLM phrases</text>
+
+  <rect class="note" x="980" y="578" width="260" height="78" rx="8"/>
+  <text x="1110" y="602" class="s" text-anchor="middle" font-weight="600">Chatbot path (perspective)</text>
+  <text x="1110" y="622" class="s" text-anchor="middle" font-size="12">reads model + metrics</text>
+  <text x="1110" y="640" class="s" text-anchor="middle" font-size="12">from MLflow (illustration)</text>
+
+  <path class="edge" d="M600 522 L220 588" marker-end="url(#arr)"/>
+  <path class="edge" d="M600 522 L510 588" marker-end="url(#arr)"/>
+  <path class="edge" d="M600 522 L810 588" marker-end="url(#arr)"/>
+  <path class="edge" d="M1010 426 Q1060 500 1110 578" stroke-dasharray="4 4" marker-end="url(#arr)"/>
+  <path class="edge" d="M940 588 Q1000 560 1050 556" stroke-dasharray="4 4" marker-end="url(#arr)"/>
+
+  <text x="40" y="728" class="eye">DECISION · HITL</text>
+  <rect class="box" x="320" y="700" width="640" height="64" rx="8"/>
+  <text x="640" y="730" class="t" text-anchor="middle">Human validation (HITL)</text>
+  <text x="640" y="752" class="s" text-anchor="middle">confirm / dismiss — NO automatic line shutdown</text>
+
+  <path class="edge" d="M220 646 L400 700" marker-end="url(#arr)"/>
+  <path class="edge" d="M510 646 L600 700" marker-end="url(#arr)"/>
+  <path class="edge" d="M810 646 L720 700" marker-end="url(#arr)"/>
+
+  <rect class="note" x="120" y="820" width="1040" height="44" rx="8"/>
+  <text x="640" y="848" class="s" text-anchor="middle">Perspective only · synthetic data · simulated target · not implemented · product names are examples, not partnerships</text>
+</svg>

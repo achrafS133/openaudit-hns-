@@ -15,6 +15,7 @@ _ROOT = Path(__file__).resolve().parents[1]
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
+from src.config import eval_csv_path
 from src.model import project_root
 
 EXPECTED_ROWS = 600
@@ -73,7 +74,7 @@ def main(argv: list[str] | None = None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
     root = project_root()
     submission_path = Path(args[0]) if args else root / "submission.csv"
-    evaluation_path = Path(args[1]) if len(args) > 1 else root / "data" / "energy_shifts_evaluation.csv"
+    evaluation_path = Path(args[1]) if len(args) > 1 else eval_csv_path()
     errors = validate_paths(submission_path, evaluation_path)
     if errors:
         for error in errors:

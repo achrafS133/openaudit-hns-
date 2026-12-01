@@ -22,8 +22,9 @@ These files are the challenge deliverable and the audit agent.
 | `agent/eval_agent.py` | 10 fixed questions. Not executed in stage 0. |
 | `tests/test_agent.py` | Agent tests. No network. With `tests/test_consistency.py`, pytest collected 30 and passed 30. |
 | `README_agent.md` | How to run the agent. |
-| `data/energy_shifts_train.csv` | 1800 labeled rows. Fit and CV only. |
-| `data/energy_shifts_evaluation.csv` | 600 rows, no `target`. At HEAD the features are numeric. |
+| `SPEC.md`, `PLAN.md` | Challenge spec and implementation checklist. |
+| `data/raw/energy_shifts_train.csv` | 1800 labeled rows. Fit and CV only. |
+| `data/raw/energy_shifts_evaluation.csv` | 600 rows, no `target`. At HEAD the features are numeric. |
 
 The notebook model is calibrated logistic regression: median impute, `StandardScaler`, one-hot `segment` with `handle_unknown="ignore"`, `LogisticRegression(max_iter=1000, random_state=42)` with no class weight, then `CalibratedClassifierCV(method="sigmoid", cv=3, ensemble=False)`. Compared with a prior dummy and a shallow `HistGradientBoostingClassifier`. Retained model: `logistique_calibree`. Scores in `submission.csv` are probabilities in `[0, 1]`. `prediction` is `yes` iff `score >= 0.5`.
 

@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from agent.data import project_root
+from src.config import train_csv_path
 from src.model import NUMERIC, fit_calibrated_logistic
 
 PARAMS_NAME = "logistic_params.json"
@@ -61,7 +62,7 @@ def export_logistic_params(train_csv: Path | None = None, dest: Path | None = No
     import pandas as pd
 
     root = project_root()
-    train_csv = train_csv or root / "data" / "energy_shifts_train.csv"
+    train_csv = train_csv or train_csv_path(root)
     dest = dest or params_path(root)
     train = pd.read_csv(train_csv)
     if "target" not in train.columns:

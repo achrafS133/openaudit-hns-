@@ -33,7 +33,7 @@
   "hs_group_article_figures": "not verified. No figure from that page is copied into this file.",
   "dataset": {
     "train": {
-      "file": "data/energy_shifts_train.csv",
+      "file": "data/raw/energy_shifts_train.csv",
       "sha256": "30f318e5902091bf4105651524f926c251f2f21d0e94a96009f309b820a536fe",
       "rows": 1800,
       "columns": ["sample_id", "observation_date", "segment", "consumption_gap_pct", "idle_time_pct", "load_variability_pct", "target", "split"],
@@ -46,7 +46,7 @@
       "sample_id_unique": true
     },
     "evaluation": {
-      "file": "data/energy_shifts_evaluation.csv",
+      "file": "data/raw/energy_shifts_evaluation.csv",
       "sha256": "0433370738a04fd1cdc74fbc699fed41e9f2d0bbe6eb09996fbab15b237c03a5",
       "rows": 600,
       "columns": ["sample_id", "observation_date", "segment", "consumption_gap_pct", "idle_time_pct", "load_variability_pct", "split"],

@@ -10,7 +10,7 @@ Eraser namespace: `user-eraser`. `get_me` succeeded. `create_diagram` refused a 
 
 ## What the pictures say
 
-The app on port 8501 and the agent dashboard on port 8502 read `submission.csv`. They do not rewrite it. Training and day-blocked cross-validation use `data/energy_shifts_train.csv` only. The evaluation file is scored and is never used for a metric. Python tools compute every number. The language model routes and phrases. A human decides. The score does not stop a line.
+The app on port 8501 and the agent dashboard on port 8502 read `submission.csv`. They do not rewrite it. Training and day-blocked cross-validation use `data/raw/energy_shifts_train.csv` only. The evaluation file is scored and is never used for a metric. Python tools compute every number. The language model routes and phrases. A human decides. The score does not stop a line.
 
 Ports are `APP_PORT=8501` and `AGENT_PORT=8502` in the Makefile. Stage 4 did not start Streamlit.
 

@@ -421,6 +421,14 @@ Owner override: one public entry `README.md` (English). Removed root `README.fr.
 
 Docs only. **Perspective (not shipped)** in `README.md` now renders visible figures (like Architecture/Agent): `docs/img/realtime_perspective_dark.svg` (primary) and `docs/img/realtime_perspective_eraser.png` (Eraser workspace `NZV89msO10kMmA21q9g1`, DSL `docs/diagrams/realtime_perspective.eraser`). Before: inline text links only to those paths. *Local automation* and *cloud deployment* remain narrative-only — no `local`/`cloud` perspective image files in repo (`docs/PERSPECTIVE.md` already has Eraser embed for real-time only; unchanged). `README.md` **451** lines (~450 cap). `.venv\Scripts\python.exe -m pytest -q` → **68 passed**. `submission.csv` sha256 unchanged `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`. **Pushed to `origin/main`** (`bfcb1ee`) per user GO 2026-11-30.
 
+## ML package structure (`feat/ml-package-structure`, 2026-11-30)
+
+Refactor only: `SPEC.md`, `PLAN.md`; data → `data/raw/` (+ `data/processed/README.md`); split `src/` into `config.py`, `features.py`, `data_loader.py`, `evaluate.py`, `audit_queue.py`, slim `model.py` (facade re-exports). Added `rule_baseline` CV comparator; `precision@k15` on labeled folds. Scripts: `generate_audit_queue.py`, `generate_dossier.py`; Makefile `dossier` target. Reports: `audit_queue_top15.*`, `dossier.md`; refreshed `cv_metrics_flat.csv` (rule_baseline rows). Tests: `test_leakage`, `test_degraded`, `test_audit_queue` → **75 passed**. `make reproduce` equivalent: export_cv exit 0 (hist challenger drift only) + validate exit 0. `submission.csv` sha256 unchanged `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`. **Not merged** — await GO.
+
+## Merge `feat/ml-package-structure` → `main` (2026-12-01)
+
+User **GO merge**. Merged ML package layout (`data/raw/`, split `src/`), SPEC/PLAN, audit queue/dossier, Eraser **light** perspective (Kafka, Medallion, GitHub Actions, MLflow, Power BI logos — illustrations), CI badge in README. Resolved README conflict (badge order). Fixed `test_protected_bytes_unchanged` hashes (submission + `cv_metrics.csv` ground truth; reverted erroneous Copilot hash on `submission.csv`). **pytest 75 passed**. `submission.csv` sha256 unchanged `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`. Pushed `origin/main`.
+
 ## Do not start
 
-No new stage. Do not build RAG or `playbook_search`. Do not add a CI badge without a verified GitHub run. Do not tag or merge to `main` without the user's explicit GO.
+No new stage. Do not build RAG or `playbook_search`. Do not tag or merge to `main` without the user's explicit GO.

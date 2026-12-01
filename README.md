@@ -8,7 +8,7 @@
 
 **Calibrated scoring · Rank-based audit · Explainable agent · Human-in-the-loop**
 
-[![Python 3.11+](https://img.shields.io/badge/python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/) [![pandas 3.1.1](https://img.shields.io/badge/pandas-3.1.1-150458?style=flat-square&logo=pandas&logoColor=white)](https://pandas.pydata.org/) [![scikit-learn 1.9.1](https://img.shields.io/badge/scikit--learn-1.9.1-F7931E?style=flat-square&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/) [![Streamlit 1.67.0](https://img.shields.io/badge/Streamlit-1.67.0-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](https://streamlit.io/) [![pytest 9.2.0](https://img.shields.io/badge/pytest-9.2.0-0A9EDC?style=flat-square&logo=pytest&logoColor=white)](https://docs.pytest.org/) [![Jupyter 1.1.1](https://img.shields.io/badge/Jupyter-1.1.1-F37626?style=flat-square&logo=jupyter&logoColor=white)](https://jupyter.org/) [![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE) [![Ollama](https://img.shields.io/badge/LLM-Ollama-black?style=flat-square)](https://ollama.com/) [![NVIDIA NIM](https://img.shields.io/badge/LLM-NVIDIA%20NIM%20(optional)-76B900?style=flat-square&logo=nvidia&logoColor=white)](https://build.nvidia.com/)[![CI](https://img.shields.io/github/actions/workflow/status/achrafS133/openaudit-hns-/ci.yml?branch=main&style=flat-square&logo=githubactions&label=CI)](https://github.com/achrafS133/openaudit-hns-/actions/workflows/ci.yml)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/) [![pandas 3.1.1](https://img.shields.io/badge/pandas-3.1.1-150458?style=flat-square&logo=pandas&logoColor=white)](https://pandas.pydata.org/) [![scikit-learn 1.9.1](https://img.shields.io/badge/scikit--learn-1.9.1-F7931E?style=flat-square&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/) [![Streamlit 1.67.0](https://img.shields.io/badge/Streamlit-1.67.0-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](https://streamlit.io/) [![pytest 9.2.0](https://img.shields.io/badge/pytest-9.2.0-0A9EDC?style=flat-square&logo=pytest&logoColor=white)](https://docs.pytest.org/) [![Jupyter 1.1.1](https://img.shields.io/badge/Jupyter-1.1.1-F37626?style=flat-square&logo=jupyter&logoColor=white)](https://jupyter.org/) [![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE) [![CI](https://img.shields.io/github/actions/workflow/status/achrafS133/openaudit-hns-/ci.yml?branch=main&style=flat-square&logo=githubactions&label=CI)](https://github.com/achrafS133/openaudit-hns-/actions/workflows/ci.yml) [![Ollama](https://img.shields.io/badge/LLM-Ollama-black?style=flat-square)](https://ollama.com/) [![NVIDIA NIM](https://img.shields.io/badge/LLM-NVIDIA%20NIM%20(optional)-76B900?style=flat-square&logo=nvidia&logoColor=white)](https://build.nvidia.com/)
 
 Dislog / DMD, Mission Control: detecting energy drifts. The shift files are synthetic. The target is simulated. Built by [ER-RAHOUTI Achraf](https://www.linkedin.com/in/achraf-errahouti/) ([GitHub](https://github.com/achrafS133)) and [SOUBAI Zakaria](https://www.linkedin.com/in/soubai-zakaria/) ([GitHub](https://github.com/zsoubai-eng)).
 
@@ -23,7 +23,7 @@ Every number on this page is copied from [docs/_facts.json](docs/_facts.json), r
 
 [Overview](#overview) · [Why](#why-openaudit) · [Use cases](#use-cases) · [Architecture](#architecture) · [Agent](#agent) · [Data](#data-schema) · [Model](#model-and-evaluation) · [Quick start](#quick-start) · [Authors](#authors-and-roles)
 
-Agent guide: [README_agent.md](README_agent.md). Diagrams: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). French perspective notes: [docs/PERSPECTIVE.fr.md](docs/PERSPECTIVE.fr.md). CI on `main`: [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs pytest and `validate_submission`; no shields.io CI badge in the hero.
+Agent guide: [README_agent.md](README_agent.md). Diagrams: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). French perspective notes: [docs/PERSPECTIVE.fr.md](docs/PERSPECTIVE.fr.md). CI on `main`: [GitHub Actions](https://github.com/achrafS133/openaudit-hns-/actions/workflows/ci.yml) ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs pytest and `validate_submission`.
 
 ## Contents
 
@@ -279,7 +279,7 @@ make reproduce
 
 On Linux and macOS, use `.venv/bin/python` instead of `.\.venv\Scripts\python.exe`. The Makefile on disk points `PY` at the Windows Scripts path.
 
-If `data/energy_shifts_train.csv` or `data/energy_shifts_evaluation.csv` is missing, the app and the CLI stop and name the files. They do not generate rows. The official files are already in this repository.
+If `data/raw/energy_shifts_train.csv` or `data/raw/energy_shifts_evaluation.csv` is missing, the app and the CLI stop and name the files. They do not generate rows. The official files are already in this repository.
 
 `run_cli.py` in this stage exited 0. It printed a classification report on a train-only day split (1440 past days' rows / 360 future rows) and a top 10 of evaluation scores. It computed no metric on the evaluation file. The classification-report floats are that single split, not the 5-fold table above.
 
@@ -338,7 +338,7 @@ Copy `.env.example` to `.env`. `.env` is gitignored. Leave `NVIDIA_API_KEY` empt
 .\.venv\Scripts\python.exe scripts\validate_submission.py
 ```
 
-On `main`, GitHub Actions runs the same pytest and validator ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)). No CI badge in the hero row.
+On `main`, GitHub Actions runs the same pytest and validator ([`.github/workflows/ci.yml`](.github/workflows/ci.yml); status in the hero CI badge).
 
 68 passed on the last full run in `.venv` (Python 3.11.9). Tests mock `requests` and do not call Ollama or NVIDIA. Coverage includes submission contract, loaders, model scoring, agent grounding, and provider fallbacks (`tests/`).
 
@@ -348,7 +348,7 @@ On `main`, GitHub Actions runs the same pytest and validator ([`.github/workflow
 | --- | --- |
 | Deliverable | `submission.csv`, `cv_metrics.csv`, `solution.ipynb` |
 | Runtime | `app.py` (8501), `agent/dashboard.py` (8502), `run_cli.py`, `src/model.py`, `agent/tools.py` |
-| Data | `data/energy_shifts_*.csv` |
+| Data | `data/raw/energy_shifts_*.csv` |
 | Reports | `reports/cv_metrics_flat.csv`, `reports/oof_predictions.csv`, `reports/agent_eval_providers.md` |
 | Docs | `docs/ARCHITECTURE.md`, `docs/PERSPECTIVE.md`, `docs/_facts.json`, `docs/diagrams/*.mmd` |
 | Quality | `scripts/validate_submission.py`, `tests/`, `.github/workflows/ci.yml` |
@@ -381,13 +381,11 @@ The CSVs in this repository are synthetic. The target is simulated. They are not
 
 **Future perspectives (not shipped):** *local automation* — a scheduled job (Makefile/cron/Task Scheduler) that re-runs scoring + `validate_submission`, and a one-command Docker run of the app/agent; *cloud deployment* — the same batch pipeline and Streamlit surfaces on a generic managed container runtime with CSVs and `submission.csv` in object storage (GCP Cloud Run / Cloud Storage named only as illustrations). Synthetic data, simulated target, no plant integration, no automatic line shutdown — a person decides; the LLM only routes/phrases, Python tools compute. *Local automation* and *cloud deployment* are text-only in [docs/PERSPECTIVE.md](docs/PERSPECTIVE.md) ([fr](docs/PERSPECTIVE.fr.md)) (no diagram assets). A generic *real-time data* extension (event source → stream processor → same scoring/ranking contract → HITL) is sketched below — [full narrative](docs/PERSPECTIVE.md#real-time-data-perspective-not-shipped).
 
-![OpenAudit real-time perspective — generic not-shipped flow](docs/img/realtime_perspective_dark.svg)
+![OpenAudit real-time perspective — light mode, not shipped (Kafka, Medallion, GitHub Actions, MLflow, Power BI as illustrations)](docs/img/realtime_perspective_light.svg)
 
-*Primary figure — Mermaid [docs/diagrams/realtime-perspective.mmd](docs/diagrams/realtime-perspective.mmd).*
+![Eraser render — light mode with Kafka, Medallion, GitHub Actions, MLflow, Power BI logos (illustration)](docs/img/realtime_perspective_eraser.png)
 
-![Eraser render of the OpenAudit real-time perspective — perspective only, not shipped](docs/img/realtime_perspective_eraser.png)
-
-*Eraser render — [workspace](https://app.eraser.io/workspace/NZV89msO10kMmA21q9g1) · DSL [docs/diagrams/realtime_perspective.eraser](docs/diagrams/realtime_perspective.eraser).*
+*[Eraser workspace](https://app.eraser.io/workspace/NZV89msO10kMmA21q9g1) · DSL [docs/diagrams/realtime_perspective.eraser](docs/diagrams/realtime_perspective.eraser) · Mermaid [docs/diagrams/realtime-perspective.mmd](docs/diagrams/realtime-perspective.mmd). Dark SVG: [docs/img/realtime_perspective_dark.svg](docs/img/realtime_perspective_dark.svg). Logos = examples, not partnerships.*
 
 ## Design inspirations
 
@@ -412,7 +410,7 @@ The writing shape of this page follows [SECOND_BRAIN](https://github.com/achrafS
 | English README, MIT license, citation, code owners (`docs/PERSPECTIVE.fr.md` for French perspective notes) | Shipped |
 | Banner, social preview, architecture SVGs under `docs/img/` | Shipped (stage 5) |
 | `docs/MODEL_CARD.md`, `docs/DATA_CARD.md` | Shipped |
-| GitHub Actions CI on `main` | Shipped. No shields.io badge |
+| GitHub Actions CI on `main` | Shipped (hero badge → workflow) |
 | App and agent screenshots under `docs/img/` | Not captured |
 | Mermaid compile with `mmdc` | Optional local step |
 | Eraser cloud workspace export | Blocked: plan file limit. Committed DSL + SVG renders |
