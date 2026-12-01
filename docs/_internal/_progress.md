@@ -449,4 +449,10 @@ User asked to **tndam** GitHub state. **`main` at `a2bd401+`:** CI **green**. **
 
 ## Do not start
 
-No new stage. Do not merge **#5** without review (MAD estimator vs repo guardrails).
+## Merge PR #5 content onto `main` (2026-12-01)
+
+User **GO merge**. PR branch was **behind** (would revert ML/doc layout); integrated via **cherry-pick** `89cffa3` (`src/savings.py`, `pages/2_Gains_estimes.py`, `tests/test_savings.py`) + playbook/docs from `ba2e583` on paths `docs/product/`, `docs/cards/`. BOM stripped on `AUDIT_PLAYBOOK.md`. **pytest 80 passed**. `submission.csv` sha256 unchanged `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`. Close GitHub **PR #5** manually if still open.
+
+## Do not start
+
+No new stage. Savings page uses **user plant inputs** (illustrative defaults), not measured ROI.

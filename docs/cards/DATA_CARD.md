@@ -23,7 +23,7 @@ Facts are taken from [docs/_internal/_facts.json](../_internal/_facts.json) (`ge
 | Missing cells | 0 |
 | `sample_id` | Unique |
 
-**Column meanings (draft)** — from [AUDIT_PLAYBOOK.md](../product/AUDIT_PLAYBOOK.md), to validate with SOUBAI Zakaria; not model output.
+**Column meanings** — from [AUDIT_PLAYBOOK.md](../product/AUDIT_PLAYBOOK.md), validated by SOUBAI Zakaria; not model output.
 
 | Column | Meaning |
 | --- | --- |
