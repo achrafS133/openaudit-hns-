@@ -1,0 +1,30 @@
+﻿%% OpenAudit — Cloud deployment perspective, GCP (NOT SHIPPED, illustrative only).
+flowchart TB
+    classDef light fill:#ffffff,color:#0f172a,stroke:#94a3b8
+    classDef reuse fill:#f0f7ff,color:#0f172a,stroke:#1f4e79
+    classDef med fill:#fff7ed,color:#0f172a,stroke:#c47b2b
+    classDef note fill:#f8fafc,color:#475569,stroke:#94a3b8,stroke-dasharray:4 4
+
+    user["Équipe / auditeur<br/>navigateur"]
+    sched["Cloud Scheduler<br/>déclenchement (illustration)"]
+    job["Job de scoring<br/>conteneur batch (illustration)"]
+    gcs["Cloud Storage<br/>CSV d'entrée + submission.csv (illustration)"]
+    gate["validate_submission.py<br/>contrôle avant publication"]
+    app["Cloud Run · Streamlit 8501<br/>(illustration)"]
+    agent["Cloud Run · agent 8502<br/>(illustration)"]
+    hitl["Décision humaine (HITL)<br/>aucun arrêt automatique de ligne"]
+
+    sched --> job
+    gcs --> job
+    job --> gate --> gcs
+    gcs --> app
+    gcs --> agent
+    user --> app
+    user --> agent
+    app --> hitl
+    agent --> hitl
+
+    class user light
+    class sched,gcs,job med
+    class app,agent,gate reuse
+    class hitl note

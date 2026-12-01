@@ -416,19 +416,37 @@ class RapportPDF:
             return
         self._y_guard(90)
         p = self.pdf
-        p.set_x(p.l_margin)
+        from PIL import Image
+
         try:
-            p.image(str(path), w=width)
+            with Image.open(path) as im:
+                iw, ih = im.size
+        except OSError:
+            self.caption(caption)
+            return
+        max_h = 150.0
+        w_eff = min(width, max_h * iw / ih)
+        h_eff = w_eff * ih / iw
+        if p.get_y() + h_eff > 280:
+            p.add_page()
+            self._draw_page_accent()
+        p.set_x((210 - w_eff) / 2)
+        try:
+            p.image(str(path), w=w_eff)
         except Exception:
             self.caption(caption)
             return
         p.ln(2)
         if caption:
-            self.caption(caption)
+            clean = _clean_prose(caption)
+            if clean:
+                p.set_text_color(*MUTED)
+                p.set_font(self.font, size=9)
+                p.set_x(p.l_margin)
+                p.multi_cell(self.w, 4.5, clean)
+                p.set_text_color(30, 30, 30)
+                p.set_font(self.font, size=11)
         p.set_x(p.l_margin)
-        if p.get_y() > 230:
-            p.add_page()
-            self._draw_page_accent()
 
     def _wrap(self, text: str, width: float) -> list[str]:
         """Greedy word wrap; very long tokens (paths, hashes) are split by characters."""

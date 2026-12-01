@@ -1,0 +1,28 @@
+﻿%% OpenAudit — Real-time pipeline perspective (NOT SHIPPED). Product names are illustrations.
+flowchart LR
+    classDef light fill:#ffffff,color:#0f172a,stroke:#94a3b8
+    classDef reuse fill:#f0f7ff,color:#0f172a,stroke:#1f4e79
+    classDef med fill:#fff7ed,color:#0f172a,stroke:#c47b2b
+    classDef human fill:#fffbeb,color:#0f172a,stroke:#c47b2b,stroke-width:2px
+
+    src["Flux de shifts<br/>+ Apache Kafka<br/>(illustration)"]
+    med["Medallion<br/>Bronze → Silver → Gold<br/>schéma identique au batch"]
+    model["Scoring calibré<br/>src/model.py (livré)"]
+    rank["Classement<br/>style submission.csv"]
+    pbi["Power BI<br/>KPI (illustration)"]
+    app["Streamlit 8501<br/>(livré)"]
+    agent["Agent 8502<br/>outils déterministes (livré)"]
+    hitl["Validation humaine<br/>confirmer / rejeter<br/>aucun arrêt automatique"]
+
+    src --> med --> model --> rank
+    rank --> pbi
+    rank --> app
+    rank --> agent
+    pbi --> hitl
+    app --> hitl
+    agent --> hitl
+
+    class src,pbi light
+    class med med
+    class model,rank,app,agent reuse
+    class hitl human
