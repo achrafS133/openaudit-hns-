@@ -42,6 +42,11 @@ COVER_CARD_GAP = 24
 COVER_PHOTO = 32
 COVER_QR = 22
 COVER_FOOTER_Y = 282
+REPO_URL = "https://github.com/achrafS133/openaudit-hns-"
+REPO_QR = "qr_github.png"
+GITHUB_LOGO = "github_logo.png"
+COVER_REPO_Y = 120
+COVER_REPO_QR = 26
 COVER_BG_URL = "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1600&q=85"
 
 AUTHORS = (
@@ -124,6 +129,9 @@ def _ensure_author_assets() -> None:
         from PIL import Image, ImageDraw, ImageFont
     except ImportError:
         return
+    repo_qr = ASSETS / REPO_QR
+    if not repo_qr.is_file():
+        qrcode.make(REPO_URL).save(repo_qr)
     for author in AUTHORS:
         qr_path = ASSETS / author["qr"]
         if not qr_path.is_file():
@@ -278,6 +286,31 @@ class RapportPDF:
         p.set_font(self.font, size=7.5)
         p.multi_cell(COVER_CARD_W, 3.5, "LinkedIn", align="C")
 
+    def _repo_block(self, y: float) -> None:
+        """GitHub logo + repo link on one line, QR code of the repo below."""
+        p = self.pdf
+        text = REPO_URL.replace("https://", "")
+        logo_size = 7.0
+        gap = 2.5
+        p.set_font(self.font, size=9)
+        text_w = p.get_string_width(text)
+        total = logo_size + gap + text_w
+        x = (PAGE_W - total) / 2
+        logo = ASSETS / GITHUB_LOGO
+        if logo.is_file():
+            p.image(str(logo), x=x, y=y, w=logo_size, h=logo_size)
+        p.set_xy(x + logo_size + gap, y + 1.4)
+        p.set_text_color(230, 230, 230)
+        p.cell(text_w + 1, 4.2, text, new_x="RIGHT", new_y="TOP")
+        qr = ASSETS / REPO_QR
+        qy = y + logo_size + 4
+        if qr.is_file():
+            p.image(str(qr), x=(PAGE_W - COVER_REPO_QR) / 2, y=qy, w=COVER_REPO_QR, h=COVER_REPO_QR)
+        p.set_xy(COVER_X0, qy + COVER_REPO_QR + 2)
+        p.set_text_color(*AMBER)
+        p.set_font(self.font, size=7.5)
+        p.multi_cell(CONTENT_W, 4, "Scanner pour ouvrir le dépôt", align="C")
+
     def cover(self, meta: dict[str, str]) -> None:
         p = self.pdf
         p.set_auto_page_break(False)
@@ -307,6 +340,8 @@ class RapportPDF:
         date = meta.get("date") or "28 novembre 2026"
         date_short = date.split("(")[0].strip()
         self._centered_text(y + 5, f"{date_short} · LA BASE, Casablanca", 9.5, (200, 200, 200), 5)
+
+        self._repo_block(COVER_REPO_Y)
 
         self._centered_text(COVER_TEAM_LABEL_Y, "Équipe projet", 12, AMBER, 6)
         row_w = 2 * COVER_CARD_W + COVER_CARD_GAP
