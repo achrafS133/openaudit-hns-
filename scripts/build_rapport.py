@@ -35,19 +35,19 @@ CONTENT_W = 150
 COVER_X0 = (PAGE_W - CONTENT_W) / 2
 COVER_OVERLAY_ALPHA = 0.62
 COVER_TITLE_Y = 38
-COVER_TEAM_LABEL_Y = 176
+COVER_TEAM_LABEL_Y = 182
 COVER_CARD_W = 72
-COVER_CARD_H = 92
+COVER_CARD_H = 88
 COVER_CARD_GAP = 24
 COVER_PHOTO = 32
 COVER_QR = 22
 COVER_FOOTER_Y = 282
 REPO_URL = "https://github.com/achrafS133/openaudit-hns-"
 REPO_QR = "qr_github.png"
-COVER_REPO_Y = 112
-COVER_LOGO_W = 110
+COVER_REPO_Y = 105
+COVER_LOGO_W = 96
 HS_LOGOS = "hs_group_logos.png"
-COVER_REPO_QR = 26
+COVER_REPO_QR = 22
 
 AUTHORS = (
     {
@@ -275,23 +275,19 @@ class RapportPDF:
         p.multi_cell(COVER_CARD_W, 3.5, "LinkedIn", align="C")
 
     def _logo_and_repo_row(self, y: float) -> None:
-        """H&S Group logo grid (left) and repository QR code (right), one centred row."""
+        """H&S Group logo grid centred, repository QR code centred below it."""
         p = self.pdf
-        logo = ASSETS / HS_LOGOS
         logo_w = COVER_LOGO_W
         logo_h = logo_w * 326 / 751
-        gap = 8
-        row_w = logo_w + gap + COVER_REPO_QR
-        x0 = (PAGE_W - row_w) / 2
+        logo = ASSETS / HS_LOGOS
         if logo.is_file():
-            p.image(str(logo), x=x0, y=y, w=logo_w, h=logo_h)
-        qr_x = x0 + logo_w + gap
-        qr_y = y + (logo_h - COVER_REPO_QR) / 2
+            p.image(str(logo), x=(PAGE_W - logo_w) / 2, y=y, w=logo_w, h=logo_h)
+        qr_y = y + logo_h + 3
         qr = ASSETS / REPO_QR
         if qr.is_file():
-            p.image(str(qr), x=qr_x, y=qr_y, w=COVER_REPO_QR, h=COVER_REPO_QR)
-        cap_w = 36
-        p.set_xy(qr_x + COVER_REPO_QR / 2 - cap_w / 2, qr_y + COVER_REPO_QR + 2)
+            p.image(str(qr), x=(PAGE_W - COVER_REPO_QR) / 2, y=qr_y, w=COVER_REPO_QR, h=COVER_REPO_QR)
+        cap_w = 70
+        p.set_xy((PAGE_W - cap_w) / 2, qr_y + COVER_REPO_QR + 1.5)
         p.set_text_color(*AMBER)
         p.set_font(self.font, size=7)
         p.multi_cell(cap_w, 3.6, "Scanner pour ouvrir le dépôt", align="C")
