@@ -112,7 +112,7 @@ The same function draws the capacity curve in the app. The slider default is 150
 
 Whether 60 audits is a realistic Monday crew is a hypothesis for SOUBAI Zakaria. The module can compute the budget. The repository does not record a timed shop-floor trial of 60 audits.
 
-The checks a person would run on the three signals are drafted in [docs/AUDIT_PLAYBOOK.md](docs/AUDIT_PLAYBOOK.md). That note is heuristics to validate with SOUBAI Zakaria. It is not model output.
+The checks a person would run on the three signals are in [docs/AUDIT_PLAYBOOK.md](docs/AUDIT_PLAYBOOK.md), validated by SOUBAI Zakaria: desk checks, field checks, and how to close an audit. It is not model output.
 
 `SYSTEM`
 
@@ -170,7 +170,7 @@ Longer operator notes: [README_agent.md](README_agent.md).
 
 Full card: [docs/DATA_CARD.md](docs/DATA_CARD.md) (counts and hashes from [docs/_facts.json](docs/_facts.json)).
 
-Column meanings for the three signals are the draft in [docs/AUDIT_PLAYBOOK.md](docs/AUDIT_PLAYBOOK.md), for SOUBAI Zakaria to validate. They are not coefficients.
+Column meanings for the three signals are in [docs/AUDIT_PLAYBOOK.md](docs/AUDIT_PLAYBOOK.md), validated by SOUBAI Zakaria. They are not coefficients.
 
 | Column | Files | Meaning in this repository |
 | --- | --- | --- |
@@ -295,6 +295,7 @@ Two Streamlit pages. Ports come from the Makefile. Screenshots were **not captur
 | `app.py` | 8501 | Mean per-fold line share of the top 10% |
 | `app.py` | 8501 | `reports/cv_metrics_flat.csv` |
 | `app.py` | 8501 | Manual shift form. Probability in `[0, 1]`, yes/no at 0.5, human-validation sentence |
+| `pages/2_Gains_estimes.py` | 8501 (menu) | Estimated net saving in MAD for an audit budget: plant assumptions as inputs, model ranking vs random audit, best audit share. Added by SOUBAI Zakaria |
 | `agent/dashboard.py` | 8502 | Chat. Tool rows, and a PDF download when a devis was written |
 
 Screenshot slots (PNG not in repo yet): `docs/img/app-ranking.png`, `app-drivers.png`, `app-capacity.png`, `app-lines.png`, `app-cv.png`, `app-manual.png`, `agent-chat.png`.
@@ -429,7 +430,7 @@ The writing shape of this page follows [SECOND_BRAIN](https://github.com/achrafS
 | Name | Role | Owns | Links |
 | --- | --- | --- | --- |
 | ER-RAHOUTI Achraf | AI / Data Engineer | data pipeline, scoring model, LLM agent, Streamlit app, tests | [LinkedIn](https://www.linkedin.com/in/achraf-errahouti/) · [GitHub](https://github.com/achrafS133) |
-| SOUBAI Zakaria | Process Engineer \| Industrial Engineering | process and domain framing, definition of energy drifts and audit priorities, operational use cases, validation of the audit logic and the human-in-the-loop workflow | [LinkedIn](https://www.linkedin.com/in/soubai-zakaria/) · [GitHub](https://github.com/zsoubai-eng) |
+| SOUBAI Zakaria | Process Engineer \| Industrial Engineering | process and domain framing, definition of energy drifts and audit priorities, operational use cases, validation of the audit logic and the human-in-the-loop workflow, field audit playbook, savings estimator (`src/savings.py`, `pages/2_Gains_estimes.py`) | [LinkedIn](https://www.linkedin.com/in/soubai-zakaria/) · [GitHub](https://github.com/zsoubai-eng) |
 
 ## Contributing and license
 
