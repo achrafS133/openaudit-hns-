@@ -41,8 +41,8 @@ def test_protected_bytes_unchanged() -> None:
     cv_metrics_sha = "f6e1f9ca67d29f73a0fab89527ba1c89e975726220a723fae5ce307444bfd7f3"
     assert _sha256(SUBMISSION) == submission_sha
     assert _git_head_sha256("submission.csv") == submission_sha
-    assert _sha256(ROOT / "cv_metrics.csv") == cv_metrics_sha
-    assert _git_head_sha256("cv_metrics.csv") == cv_metrics_sha
+    assert _sha256(ROOT / "reports" / "cv_metrics.csv") == cv_metrics_sha
+    assert _git_head_sha256("reports/cv_metrics.csv") == cv_metrics_sha
     assert (
         _sha256(ROOT / "data" / "raw" / "energy_shifts_train.csv")
         == "30f318e5902091bf4105651524f926c251f2f21d0e94a96009f309b820a536fe"
@@ -96,7 +96,7 @@ def test_flat_file_appends_ndcg_for_three_models() -> None:
     ndcg = flat[flat["metric"].astype(str).str.startswith("ndcg@")]
     assert set(ndcg["metric"]) == {"ndcg@5", "ndcg@10", "ndcg@20"}
     assert set(ndcg["model"]) >= {"dummy", "rule_baseline", "logistique_calibree", "hist_gradient_boosting"}
-    assert "ndcg" not in (ROOT / "cv_metrics.csv").read_text(encoding="utf-8")
+    assert "ndcg" not in (ROOT / "reports" / "cv_metrics.csv").read_text(encoding="utf-8")
     retained = flat[flat["model"] == "logistique_calibree"]
     assert set(retained["metric"]).issuperset({"ndcg@5", "ndcg@10", "ndcg@20", "precision@k15"})
 

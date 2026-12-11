@@ -8,7 +8,7 @@ Build the deck in your tool of choice. Use repo assets: `docs/img/banner.svg`, `
 | 2 | Constraint | Cannot audit every shift. 1800 train / 600 eval shifts (synthetic). Human decides. |
 | 3 | Deliverable | `submission.csv`: score, rank, prediction @ 0.5. Validator + fixed sha256. |
 | 4 | Model choice | Calibrated logistic vs dummy vs boosting. Retention rule: PR-AUC within 0.01. |
-| 5 | Rank quality | Table: precision@10 / lift@10 — dummy vs `logistique_calibree` from `cv_metrics.csv`. Footnote: @10 = top 10% of fold. |
+| 5 | Rank quality | Table: precision@10 / lift@10 — dummy vs `logistique_calibree` from `reports/cv_metrics.csv`. Footnote: @10 = top 10% of fold. |
 | 6 | Time respect | Day-blocked `TimeSeriesSplit`, 5 folds. No eval metrics. Calibration 3 inner folds. |
 | 7 | Architecture | Figure: `docs/img/openaudit_architecture.png`. Train → score → rank → surfaces → human. |
 | 8 | App 8501 | Ranked list, capacity curve (OOF), contributions, CV table — read-only submission. |

@@ -12,7 +12,7 @@
 
 Dislog / DMD, Mission Control: detecting energy drifts. The shift files are synthetic. The target is simulated. Built by [ER-RAHOUTI Achraf](https://www.linkedin.com/in/achraf-errahouti/) ([GitHub](https://github.com/achrafS133)) and [SOUBAI Zakaria](https://www.linkedin.com/in/soubai-zakaria/) ([GitHub](https://github.com/zsoubai-eng)).
 
-`KEY RESULTS` — day-blocked cross-validation (`cv_metrics.csv`). `@10` means the top 10% of each test window, not 10 rows.
+`KEY RESULTS` — day-blocked cross-validation (`reports/cv_metrics.csv`). `@10` means the top 10% of each test window, not 10 rows.
 
 | Rank the top 10% by | precision@10 | recall@10 | lift@10 |
 | --- | --- | --- | --- |
@@ -61,7 +61,7 @@ A process owner cannot audit every shift. OpenAudit-HNS fits a calibrated logist
 | --- | --- | --- |
 | Ranked deliverable | `submission.csv` | 600 unique ids, score in `[0, 1]`, rank `1..600`, `yes` iff score `>= 0.5` |
 | Calibrated probability | `src/model.py` | Sigmoid calibration, 3 inner folds, `random_state` 42 |
-| Day-blocked comparison | `cv_metrics.csv` | 5 folds, mean and std. Evaluation file unused |
+| Day-blocked comparison | `reports/cv_metrics.csv` | 5 folds, mean and std. Evaluation file unused |
 | Rank quality | `reports/cv_metrics_flat.csv` | NDCG at the same 5%, 10%, and 20% cutoffs |
 | Audit budget | `src/capacity.py` and the app slider | Pooled out-of-fold scores, 1500 rows |
 | Explanation | `src/shift_explain.py`, `agent/tools.py` | Frozen coefficients. Displayed score and rank stay the file values |
@@ -73,7 +73,7 @@ A process owner cannot audit every shift. OpenAudit-HNS fits a calibrated logist
 
 ## Why OpenAudit?
 
-The notebook states the operating constraint: the industrial owner cannot audit every shift. The comparison below uses the day-blocked cross-validation in `cv_metrics.csv`. `@10` means the top 10% of each test window, `k = max(1, round(n * 0.10))`, not 10 rows.
+The notebook states the operating constraint: the industrial owner cannot audit every shift. The comparison below uses the day-blocked cross-validation in `reports/cv_metrics.csv`. `@10` means the top 10% of each test window, `k = max(1, round(n * 0.10))`, not 10 rows.
 
 | Way of spending audit time | What this repository measures |
 | --- | --- |
@@ -92,7 +92,7 @@ The retained model is `logistique_calibree` because its mean PR-AUC stays within
 
 A process engineer has capacity for **60 audits**. Two readings sit side by side. They answer different questions.
 
-**Top 10% of each cross-validation window** (`cv_metrics.csv`, model `logistique_calibree`):
+**Top 10% of each cross-validation window** (`reports/cv_metrics.csv`, model `logistique_calibree`):
 
 | Metric | Mean | Std |
 | --- | --- | --- |
@@ -199,7 +199,7 @@ Evaluation dates run from 2026-10-31 to 2026-11-19 (20 days): ligne_A 204, ligne
 
 ## Model and evaluation
 
-Full card: [docs/cards/MODEL_CARD.md](docs/cards/MODEL_CARD.md) (metrics from `cv_metrics.csv` only).
+Full card: [docs/cards/MODEL_CARD.md](docs/cards/MODEL_CARD.md) (metrics from `reports/cv_metrics.csv` only).
 
 Cross-validation is `TimeSeriesSplit` on calendar days, 5 folds. A day stays on one side of the cut. Each test window is after its train window. Calibration is fit only inside the past window. The evaluation file is never used to fit, tune, or compute a metric. Pipeline diagram: [docs/architecture/diagrams/ml-pipeline.mmd](docs/architecture/diagrams/ml-pipeline.mmd).
 
@@ -214,7 +214,7 @@ Estimators, all with `random_state` 42:
 
 On labeled folds only, `reports/cv_metrics_flat.csv` also lists `precision@k15` for comparators. Optional audit pack: `make dossier` → `reports/audit_queue_top15.*` and `reports/dossier.md` (see [docs/product/SPEC.md](docs/product/SPEC.md)).
 
-The table below copies mean and std from `cv_metrics.csv`, plus NDCG from `reports/cv_metrics_flat.csv`. NDCG is not in `cv_metrics.csv`. On the shared metrics, the flat file matches `dummy` and `logistique_calibree` at 4 decimals. `hist_gradient_boosting` in the flat file differs; the gap is listed in [docs/_internal/_progress.md](docs/_internal/_progress.md) and `cv_metrics.csv` was left unchanged. Cells are `mean (std)`.
+The table below copies mean and std from `reports/cv_metrics.csv`, plus NDCG from `reports/cv_metrics_flat.csv`. NDCG is not in `reports/cv_metrics.csv`. On the shared metrics, the flat file matches `dummy` and `logistique_calibree` at 4 decimals. `hist_gradient_boosting` in the flat file differs; the gap is listed in [docs/_internal/_progress.md](docs/_internal/_progress.md) and `reports/cv_metrics.csv` was left unchanged. Cells are `mean (std)`.
 
 | Metric | dummy | logistique_calibree | hist_gradient_boosting |
 | --- | --- | --- | --- |
@@ -283,7 +283,7 @@ make dossier
 ```
 
 `make reproduce` runs `scripts/export_cv.py` then `scripts/validate_submission.py`.
-`make dossier` runs `scripts/generate_audit_queue.py` and `scripts/generate_dossier.py` (does not rewrite `submission.csv`). It writes `reports/cv_metrics_flat.csv` and `reports/oof_predictions.csv`, compares rounded means to `cv_metrics.csv`, and does **not** rewrite `submission.csv`.
+`make dossier` runs `scripts/generate_audit_queue.py` and `scripts/generate_dossier.py` (does not rewrite `submission.csv`). It writes `reports/cv_metrics_flat.csv` and `reports/oof_predictions.csv`, compares rounded means to `reports/cv_metrics.csv`, and does **not** rewrite `submission.csv`.
 
 On Linux and macOS, use `.venv/bin/python` instead of `.\.venv\Scripts\python.exe`. The Makefile on disk points `PY` at the Windows Scripts path.
 
@@ -361,12 +361,13 @@ Annotated tree (tracked at this commit; see [docs/README.md](docs/README.md) for
 openaudit-hns-/
 ├── README.md, LICENSE, CITATION.cff, CONTRIBUTING.md
 ├── Makefile, requirements.txt, .env.example, .gitignore, .gitattributes
-├── solution.ipynb, submission.csv, cv_metrics.csv   # deliverable + protected pins
-├── app.py, pages/, ui/                    # Streamlit 8501 (+ menu "Gains estimés"), shared theme
+├── submission.csv           # protected challenge deliverable
+├── app.py, pages/, ui/      # Streamlit 8501 (+ menu "Gains estimés"), shared theme
+├── notebooks/               # solution.ipynb (challenge notebook)
 ├── src/                     # ML: model, features, CV, audit queue, savings
 ├── agent/                   # LLM agent tools, providers, dashboard (8502)
 ├── data/raw/                # official CSVs (no target on evaluation)
-├── reports/                 # versioned metrics/OOF; reports/generated/ gitignored
+├── reports/                 # cv_metrics.csv (protected), flat/OOF; generated/ gitignored
 ├── scripts/                 # validate_submission, export_cv, run_cli, …
 ├── tests/, .github/
 └── docs/
@@ -470,8 +471,8 @@ Citation metadata: [CITATION.cff](CITATION.cff). Code owners: `.github/CODEOWNER
 - README style reference: [https://github.com/achrafS133/SECOND_BRAIN](https://github.com/achrafS133/SECOND_BRAIN)
 - ER-RAHOUTI Achraf: [https://www.linkedin.com/in/achraf-errahouti/](https://www.linkedin.com/in/achraf-errahouti/) · [https://github.com/achrafS133](https://github.com/achrafS133)
 - SOUBAI Zakaria: [https://www.linkedin.com/in/soubai-zakaria/](https://www.linkedin.com/in/soubai-zakaria/) · [https://github.com/zsoubai-eng](https://github.com/zsoubai-eng)
-- Notebook statement of the target and the human decision: `solution.ipynb`
-- Metric tables: `cv_metrics.csv`, `reports/cv_metrics_flat.csv`
+- Notebook statement of the target and the human decision: `notebooks/solution.ipynb`
+- Metric tables: `reports/cv_metrics.csv`, `reports/cv_metrics_flat.csv`
 - Provider comparison: `reports/agent_eval_providers.md`
 
 Built by a data/AI engineer and a process engineer: where ML meets the shop floor.

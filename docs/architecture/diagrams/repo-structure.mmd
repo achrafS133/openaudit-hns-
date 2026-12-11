@@ -1,4 +1,4 @@
-%% Repository layout after chore/root-cleanup. Source of truth for folder names.
+%% Repository layout after chore/root-minimal. Source of truth for folder names.
 flowchart TB
     classDef root fill:#1f4e79,color:#ffffff,stroke:#163a5c
     classDef code fill:#c47b2b,color:#ffffff,stroke:#8d5a1e
@@ -7,9 +7,7 @@ flowchart TB
 
     subgraph root [Repository root]
         readme["README.md"]
-        deliver["solution.ipynb"]
         sub["submission.csv (protected)"]
-        cv["cv_metrics.csv (protected)"]
         app["app.py"]
     end
 
@@ -17,6 +15,8 @@ flowchart TB
         src["src/"]
         agent["agent/"]
         data["data/raw/"]
+        notebooks["notebooks/solution.ipynb"]
+        reports["reports/ · cv_metrics.csv (protected)"]
         scripts["scripts/ · run_cli.py"]
         tests["tests/"]
     end
@@ -34,7 +34,7 @@ flowchart TB
     root --> ml
     root --> docTree
 
-    class readme,deliver,app root
-    class sub,cv pin
-    class src,agent,data,scripts,tests code
+    class readme,app root
+    class sub,reports pin
+    class src,agent,data,notebooks,scripts,tests code
     class dIdx,dArch,dCards,dProd,dPitch,dImg,dInt docs

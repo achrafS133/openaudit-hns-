@@ -13,7 +13,7 @@ Date du document : 28 novembre 2026 (H&S AI Talent Challenge · LA BASE, Casabla
 
 Un responsable industriel ne peut pas auditer chaque shift : les fichiers officiels comportent **1800** shifts d’entraînement et **600** shifts d’évaluation, tous **synthétiques** ; la colonne `target` est **simulée** sur l’entraînement et **absente** de l’évaluation. OpenAudit-HNS entraîne une **régression logistique calibrée** (validation temporelle en **5 plis**), produit un classement par score de probabilité, et livre **`submission.csv`** (600 identifiants, score, rang, prédiction au seuil **0,5**). L’application Streamlit (**port 8501**) et l’agent conversationnel (**port 8502**) **lisent** ce fichier : ils ne recalculent pas le classement en production. Un **humain** décide en terrain ; le score ne stoppe pas une ligne.
 
-Sur les métriques de rang (moyenne sur plis, voir `cv_metrics.csv`), le modèle retenu `logistique_calibree` atteint **precision@10 = 0,98** (écart-type 0,0298) et **lift@10 = 2,1639**, contre **precision@10 = 0,4667** pour une baseline `dummy`. Ici **@10** désigne le **top 10 %** de chaque fenêtre de test, et non 10 lignes.
+Sur les métriques de rang (moyenne sur plis, voir `reports/cv_metrics.csv`), le modèle retenu `logistique_calibree` atteint **precision@10 = 0,98** (écart-type 0,0298) et **lift@10 = 2,1639**, contre **precision@10 = 0,4667** pour une baseline `dummy`. Ici **@10** désigne le **top 10 %** de chaque fenêtre de test, et non 10 lignes.
 
 **Mots-clés :** audit énergétique, classement, régression logistique, calibration, TimeSeriesSplit, explainability, human-in-the-loop, Streamlit, agent outillé.
 
@@ -175,7 +175,7 @@ Le validateur `python scripts/validate_submission.py` impose la cohérence rang 
 
 **Challenger non retenu** : `hist_gradient_boosting` - precision@10 moyenne **0,96** ; PR-AUC en dessous de la logistique au-delà de la tolérance.
 
-Source : `cv_metrics.csv`, [MODEL_CARD.md](../cards/MODEL_CARD.md).
+Source : `reports/cv_metrics.csv`, [MODEL_CARD.md](../cards/MODEL_CARD.md).
 
 ### 5.2 Deux lectures d’un « budget d’audit »
 
@@ -328,4 +328,4 @@ Toutes les PNG sont sous `docs/img/` : `app-ranking.png` … `app-savings.png`, 
 
 ---
 
-Rapport généré à partir des fichiers versionnés OpenAudit-HNS. Les chiffres non présents dans docs/_internal/_facts.json, cv_metrics.csv ou les cartes associées sont signalés comme hypothèses ou non vérifiés.
+Rapport généré à partir des fichiers versionnés OpenAudit-HNS. Les chiffres non présents dans docs/_internal/_facts.json, reports/cv_metrics.csv ou les cartes associées sont signalés comme hypothèses ou non vérifiés.

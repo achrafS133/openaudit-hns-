@@ -1,6 +1,6 @@
 # Model card — OpenAudit-HNS
 
-Metrics below are **mean and sample std across 5 day-blocked folds** on the training file only, as stored in `cv_metrics.csv`. Source: [docs/_internal/_facts.json](../_internal/_facts.json). The evaluation file is not used for fit or metrics.
+Metrics below are **mean and sample std across 5 day-blocked folds** on the training file only, as stored in `reports/cv_metrics.csv`. Source: [docs/_internal/_facts.json](../_internal/_facts.json). The evaluation file is not used for fit or metrics.
 
 ## Task
 
@@ -25,7 +25,7 @@ Estimate the probability that `target == yes` (simulated overconsumption on the 
 | Model selection | Keep calibrated logistic if mean **PR-AUC** is within **0.01** of the best compared model (`PR_AUC_TOLERANCE`) |
 | Compared models | `dummy`, `logistique_calibree`, `hist_gradient_boosting` |
 
-## `cv_metrics.csv` — retained model (`logistique_calibree`)
+## `reports/cv_metrics.csv` — retained model (`logistique_calibree`)
 
 | Metric | Mean | Std |
 | --- | --- | --- |
@@ -61,7 +61,7 @@ Retained because mean PR-AUC 0.8683 vs 0.8444 exceeds the 0.01 tolerance in favo
 | precision@10 | 0.4667 | 0.0471 |
 | lift@10 | 1.0313 | 0.1195 |
 
-## NDCG (not in `cv_metrics.csv`)
+## NDCG (not in `reports/cv_metrics.csv`)
 
 Per-fold NDCG with gains `2^rel - 1`, then mean/std. Full values in `reports/cv_metrics_flat.csv` and `_facts.json` → `ndcg`. Example retained model: ndcg@10 mean **0.98621704225553** (std 0.02081795579896424).
 

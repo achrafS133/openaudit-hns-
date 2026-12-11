@@ -5,4 +5,4 @@
 
 # Challenge deliverable and frozen CV table: byte-exact sha256 (see test_protected_bytes_unchanged).
 submission.csv -text
-cv_metrics.csv -text
+reports/cv_metrics.csv -text

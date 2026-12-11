@@ -478,3 +478,13 @@ Option 1 (prudent). Moved root stubs only: `AGENTS.md` → `docs/product/AGENTS.
 No push/merge without user **GO**.
 
 ## Do not start
+
+## Root minimal (`chore/root-minimal`, 2026-12-11)
+
+Option 2. Moved `solution.ipynb` → `notebooks/solution.ipynb` and `cv_metrics.csv` → `reports/cv_metrics.csv` (content sha256 unchanged `f6e1f9ca…bfd7f3`). Updated `src/config.py`, `.gitattributes`, tests, notebook write path, export/audit scripts, README/SPEC/cards/pitch/rapport, repo-structure Mermaid. **`submission.csv` remains at repo root** (SPEC). Content sha256 unchanged `656b232a…8842`.
+
+**Verify (pre-commit):** disk hashes OK for both pins. `pytest -q` → **105 passed**, 1 failed: `test_protected_bytes_unchanged` (`git show HEAD:reports/cv_metrics.csv` missing until commit). After commit, re-run pytest for full green.
+
+No push/merge without user **GO**.
+
+## Do not start

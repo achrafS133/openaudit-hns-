@@ -1,6 +1,6 @@
 """Rank cutoffs and NDCG shared by cross-validation.
 
-``cutoff_k`` is the rule in ``solution.ipynb`` ``ranking_at``:
+``cutoff_k`` is the rule in ``notebooks/solution.ipynb`` ``ranking_at``:
 ``max(1, round(n * fraction))``. The round is Python's (half to even),
 not ``numpy.round``. NDCG uses that same ``k`` and the same stable score
 order as precision, so both metrics see the same top of the list.

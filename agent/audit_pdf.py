@@ -21,7 +21,7 @@ COLUMNS = (
 
 def model_comparison(root: Path) -> list[dict]:
     """Mean validation metrics already stored in cv_metrics.csv. Empty if the file is absent."""
-    path = root / "cv_metrics.csv"
+    path = root / "reports" / "cv_metrics.csv"
     if not path.is_file():
         return []
     rows = []

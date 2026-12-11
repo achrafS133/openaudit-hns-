@@ -1,6 +1,6 @@
 # Jury Q&A (grounded answers)
 
-Sources: `docs/_internal/_facts.json`, `README.md`, `solution.ipynb`, `tests/`. If a fact is not in those files, the answer says so.
+Sources: `docs/_internal/_facts.json`, `README.md`, `notebooks/solution.ipynb`, `tests/`. If a fact is not in those files, the answer says so.
 
 ## Data & leakage
 
@@ -8,7 +8,7 @@ Sources: `docs/_internal/_facts.json`, `README.md`, `solution.ipynb`, `tests/`. 
 No. The notebook describes fictive data and a simulated target. Metrics are day-blocked CV on training history, not a field trial.
 
 **Q: Did you use the evaluation set to train or tune?**  
-No. The evaluation CSV has no `target` column. The retained model is fit on the full training file only to produce scores; selection used `cv_metrics.csv` from training folds only.
+No. The evaluation CSV has no `target` column. The retained model is fit on the full training file only to produce scores; selection used `reports/cv_metrics.csv` from training folds only.
 
 **Q: Why 0.5 for `prediction`?**  
 Submission contract: `yes` iff `score >= 0.5`. No threshold search (notebook choice).
@@ -16,7 +16,7 @@ Submission contract: `yes` iff `score >= 0.5`. No threshold search (notebook cho
 ## Model
 
 **Q: Why logistic regression instead of boosting?**  
-Mean PR-AUC within **0.01** of the best challenger; retained name `logistique_calibree`. Dummy precision@10 **0.4667** vs calibrated **0.98** (fold means in `cv_metrics.csv`).
+Mean PR-AUC within **0.01** of the best challenger; retained name `logistique_calibree`. Dummy precision@10 **0.4667** vs calibrated **0.98** (fold means in `reports/cv_metrics.csv`).
 
 **Q: Interaction features?**  
 `gap_x_idle` was tested and dropped (displayed gain **-0.000** at 3 decimals; keep rule requires ≥ 0.01 mean PR-AUC gain).

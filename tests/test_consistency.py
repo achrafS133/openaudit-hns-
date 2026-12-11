@@ -167,7 +167,7 @@ def test_flat_cv_matches_notebook_csv() -> None:
     flat = pd.read_csv(ROOT / "reports" / "cv_metrics_flat.csv")
     assert list(flat.columns) == ["model", "metric", "mean", "std"]
     assert set(flat["model"]) >= {"dummy", "rule_baseline", "logistique_calibree", "hist_gradient_boosting"}
-    stored = pd.read_csv(ROOT / "cv_metrics.csv", header=[0, 1], index_col=0)
+    stored = pd.read_csv(ROOT / "reports" / "cv_metrics.csv", header=[0, 1], index_col=0)
     for row in flat.itertuples(index=False):
         if row.model in ("hist_gradient_boosting", "rule_baseline"):
             continue

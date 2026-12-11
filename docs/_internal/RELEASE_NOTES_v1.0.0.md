@@ -10,7 +10,7 @@ Repository: [achrafS133/openaudit-hns-](https://github.com/achrafS133/openaudit-
 
 - **Deliverable:** `submission.csv` — 600 evaluation shifts with `sample_id`, calibrated `score` ∈ [0, 1], `rank` 1–600, and `prediction` (`yes` iff score ≥ 0.5; no threshold search).
 - **Model:** Retained **calibrated logistic regression** (`CalibratedClassifierCV`, sigmoid, 3 inner folds). Compared with a prior dummy and a HistGradientBoosting challenger; logistic kept when mean PR-AUC stays within 0.01 of the best model.
-- **Cross-validation:** **TimeSeriesSplit** on calendar days, **5 folds** — a day is never split across train and test. Metrics come from `cv_metrics.csv` only; the evaluation file is not used for fit, tuning, or metrics.
+- **Cross-validation:** **TimeSeriesSplit** on calendar days, **5 folds** — a day is never split across train and test. Metrics come from `reports/cv_metrics.csv` only; the evaluation file is not used for fit, tuning, or metrics.
 - **Key results (logistic vs dummy, top 10% of each test window — `@10` is 10% of the fold, not 10 rows):**
 
   | Model | precision@10 | recall@10 | lift@10 |
@@ -22,7 +22,7 @@ Repository: [achrafS133/openaudit-hns-](https://github.com/achrafS133/openaudit-
 - **Agent:** Eight Python tools (`top_k`, `explain_row`, `segment_summary`, `compare_segments`, `compare_days`, `daily_audit_plan`, `audit_dashboard`, `audit_devis_pdf`). **LLM routes and phrases only;** tools compute numbers; ungrounded figures are dropped. Default **Ollama** (`LLM_PROVIDER` unset); optional **NVIDIA**; **rules fallback** if providers fail.
 - **Documentation:** English **README**, dark minimal hero (`docs/img/banner.svg`), primary architecture figure (`docs/img/architecture_dark.svg`), Eraser renders, six Mermaid diagrams under `docs/architecture/diagrams/`. French perspective notes: `docs/product/PERSPECTIVE.fr.md`.
 - **Pitch pack:** `docs/pitch/` (2-minute pitch, slides outline, demo script, jury Q&A).
-- **Cards:** `docs/cards/MODEL_CARD.md`, `docs/cards/DATA_CARD.md` — grounded in `cv_metrics.csv` and `docs/_internal/_facts.json`.
+- **Cards:** `docs/cards/MODEL_CARD.md`, `docs/cards/DATA_CARD.md` — grounded in `reports/cv_metrics.csv` and `docs/_internal/_facts.json`.
 - **License:** MIT (both authors). **CI:** GitHub Actions — `pytest` + `scripts/validate_submission.py` on push/PR to `main`.
 
 ---

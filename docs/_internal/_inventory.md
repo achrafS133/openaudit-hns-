@@ -12,8 +12,8 @@ These files are the challenge deliverable and the audit agent.
 
 | Path | Role |
 | --- | --- |
-| `solution.ipynb` | Model comparison and the file that writes `cv_metrics.csv` and `submission.csv`. |
-| `cv_metrics.csv` | Mean and std over 5 day-blocked folds. Two-row header. |
+| `notebooks/solution.ipynb` | Model comparison and the file that writes `reports/cv_metrics.csv` and `submission.csv`. |
+| `reports/cv_metrics.csv` | Mean and std over 5 day-blocked folds. Two-row header. |
 | `submission.csv` | 600 scored evaluation rows. Ranked. Not modified in the working tree. |
 | `agent/` | Deterministic tools plus an Ollama client that only routes and phrases. |
 | `agent/logistic_params.json` | Frozen calibrated-logistic coefficients. The agent does not refit. |
@@ -59,7 +59,7 @@ Missing official files raise an error and no rows are generated. An evaluation f
 
 ## Reports on disk
 
-`reports/cv_metrics_flat.csv` has one header row: `model`, `metric`, `mean`, `std`. NDCG rows (`ndcg@5`, `ndcg@10`, `ndcg@20`) are appended for all three models. They are not in `cv_metrics.csv`. `reports/oof_predictions.csv` still has `fold`, `sample_id`, `segment`, `score`, `y` for `logistique_calibree` only, and that file was not rewritten in stage 2. `y` is the train target. `cv_metrics.csv` was not rewritten. `dummy` and `logistique_calibree` match it at 4 decimals on the metrics it already contained. The `hist_gradient_boosting` differences are listed in `docs/_internal/_progress.md`.
+`reports/cv_metrics_flat.csv` has one header row: `model`, `metric`, `mean`, `std`. NDCG rows (`ndcg@5`, `ndcg@10`, `ndcg@20`) are appended for all three models. They are not in `reports/cv_metrics.csv`. `reports/oof_predictions.csv` still has `fold`, `sample_id`, `segment`, `score`, `y` for `logistique_calibree` only, and that file was not rewritten in stage 2. `y` is the train target. `reports/cv_metrics.csv` was not rewritten. `dummy` and `logistique_calibree` match it at 4 decimals on the metrics it already contained. The `hist_gradient_boosting` differences are listed in `docs/_internal/_progress.md`.
 
 Agent outputs already present: `reports/audit_dashboard_2026-11-05.html`, `reports/audit_dashboard_all.html`, `reports/devis_all.html`, `reports/devis_audit_all.pdf`.
 

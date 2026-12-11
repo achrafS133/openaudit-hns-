@@ -29,7 +29,7 @@ def main() -> int:
         "",
         "## Metrics source",
         "",
-        f"- `{CV_METRICS_PATH.name}` — day-blocked CV (train only)",
+        f"- `reports/{CV_METRICS_PATH.name}` — day-blocked CV (train only)",
         "- `reports/cv_metrics_flat.csv` — flat summary",
         "- `reports/oof_predictions.csv` — pooled OOF scores (train only)",
         "",

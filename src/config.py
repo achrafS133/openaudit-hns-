@@ -44,7 +44,7 @@ def repo_paths(root: Path | None = None) -> dict[str, Path]:
         "processed_dir": data_dir / "processed",
         "reports_dir": root / "reports",
         "submission": root / "submission.csv",
-        "cv_metrics": root / "cv_metrics.csv",
+        "cv_metrics": root / "reports" / "cv_metrics.csv",
     }
 
 
@@ -54,7 +54,7 @@ DATA_RAW_DIR = DATA_DIR / "raw"
 DATA_PROCESSED_DIR = DATA_DIR / "processed"
 REPORTS_DIR = ROOT / "reports"
 SUBMISSION_PATH = ROOT / "submission.csv"
-CV_METRICS_PATH = ROOT / "cv_metrics.csv"
+CV_METRICS_PATH = REPORTS_DIR / "cv_metrics.csv"
 
 
 def train_csv_path(root: Path | None = None) -> Path:

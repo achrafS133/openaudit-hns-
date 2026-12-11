@@ -31,7 +31,7 @@ Dislog / DMD Mission Control: **prioritize daily energy shift audits** across `l
 
 1. Imputers, scalers, encoders, calibration, and model selection use **training rows and within-fold train portions of day-blocked CV** only.
 2. The **600-row evaluation file is never** used to compute PR-AUC, Recall@K, Precision@K, Lift@K, or to tune thresholds for the shipped submission.
-3. Labeled metrics come from **`cv_metrics.csv`**, **`reports/cv_metrics_flat.csv`**, and **`reports/oof_predictions.csv`** only.
+3. Labeled metrics come from **`reports/cv_metrics.csv`**, **`reports/cv_metrics_flat.csv`**, and **`reports/oof_predictions.csv`** only.
 
 ## Degraded mode
 
@@ -58,7 +58,7 @@ No LightGBM in this repo. No automatic line shutdown. **No fabricated DH / MAD /
 
 ## Metrics source of truth
 
-- Fold metrics: `cv_metrics.csv`
+- Fold metrics: `reports/cv_metrics.csv`
 - Flat summary: `reports/cv_metrics_flat.csv`
 - OOF scores: `reports/oof_predictions.csv` (preferred model rows for capacity / `@k` on past data)
 - Absolute **K=15** ranking metrics on labeled CV folds: computed in `src/evaluate.py` (not on evaluation file)

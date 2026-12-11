@@ -3,11 +3,11 @@
   "generated": "2026-11-30",
   "branch": "docs/readme-revamp",
   "created_from": "8d57b6b",
-  "source": "Regenerated from the files on disk: the two official CSVs, submission.csv, cv_metrics.csv, reports/cv_metrics_flat.csv, reports/oof_predictions.csv, the Makefile, requirements.txt, and a pytest run. Narrative fields cite the notebook, src/model.py, or agent/providers.py.",
+  "source": "Regenerated from the files on disk: the two official CSVs, submission.csv, reports/cv_metrics.csv, reports/cv_metrics_flat.csv, reports/oof_predictions.csv, the Makefile, requirements.txt, and a pytest run. Narrative fields cite the notebook, src/model.py, or agent/providers.py.",
   "problem": {
     "challenge": "Dislog / DMD, Mission Control, detecting energy drifts",
     "statement": "A process owner cannot audit every shift. The retained model estimates a simulated target (yes = overconsumption on the next shift) and ranks shifts from highest score to lowest. A human decides. The score does not stop a line.",
-    "statement_source": "solution.ipynb opening markdown",
+    "statement_source": "notebooks/solution.ipynb opening markdown",
     "data_nature": "The notebook calls the data fictive and the target simulated. Metrics do not measure a real plant.",
     "deliverable": "submission.csv with sample_id, score, rank, prediction"
   },
@@ -113,9 +113,9 @@
     "evaluation_file_used_for_fit_or_metrics": false
   },
   "cv_metrics_csv": {
-    "file": "cv_metrics.csv",
+    "file": "reports/cv_metrics.csv",
     "sha256": "f6e1f9ca67d29f73a0fab89527ba1c89e975726220a723fae5ce307444bfd7f3",
-    "values_are": "mean and sample std across the 5 day-blocked folds, as stored in cv_metrics.csv",
+    "values_are": "mean and sample std across the 5 day-blocked folds, as stored in reports/cv_metrics.csv",
     "models": {
       "dummy": {
         "roc_auc": {"mean": 0.5, "std": 0.0},

@@ -6,7 +6,7 @@ Synthetic data; simulated target. A person decides; the score does not stop a li
 
 ## Metrics source
 
-- `cv_metrics.csv` — day-blocked CV (train only)
+- `reports/cv_metrics.csv` — day-blocked CV (train only)
 - `reports/cv_metrics_flat.csv` — flat summary
 - `reports/oof_predictions.csv` — pooled OOF scores (train only)
 

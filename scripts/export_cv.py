@@ -1,7 +1,7 @@
 """Export day-blocked CV metrics and out-of-fold scores for the training file.
 
-Uses the same src.model / src.evaluate functions as solution.ipynb. Does not read the
-evaluation file for metrics and does not rewrite cv_metrics.csv or submission.csv.
+Uses the same src.model / src.evaluate functions as notebooks/solution.ipynb. Does not read the
+evaluation file for metrics and does not rewrite reports/cv_metrics.csv or submission.csv.
 """
 
 from __future__ import annotations
@@ -65,7 +65,7 @@ def metric_differences(fresh: pd.DataFrame, stored: pd.DataFrame) -> list[str]:
             if not np.isclose(fresh_value, stored_value, rtol=0.0, atol=5e-5):
                 lines.append(
                     f"{model} {metric} {stat}: export {fresh_value:.4f} "
-                    f"versus cv_metrics.csv {stored_value:.4f} "
+                    f"versus reports/cv_metrics.csv {stored_value:.4f} "
                     f"(difference {fresh_value - stored_value:+.4f})"
                 )
     return lines
@@ -93,7 +93,7 @@ def export_cv(root: Path | None = None) -> list[str]:
     retained = oof.loc[oof["model"] == PREFERRED_MODEL, OOF_COLUMNS].copy()
     retained["y"] = retained["y"].astype(int)
     retained.to_csv(reports / "oof_predictions.csv", index=False, lineterminator="\n")
-    return metric_differences(summary, stored_summary(root / "cv_metrics.csv"))
+    return metric_differences(summary, stored_summary(root / "reports" / "cv_metrics.csv"))
 
 
 def main() -> int:
