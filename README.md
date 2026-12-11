@@ -8,7 +8,21 @@
 
 **Calibrated scoring · Rank-based audit · Explainable agent · Human-in-the-loop**
 
-[![Python 3.11+](https://img.shields.io/badge/python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/) [![pandas 3.1.1](https://img.shields.io/badge/pandas-3.1.1-150458?style=flat-square&logo=pandas&logoColor=white)](https://pandas.pydata.org/) [![scikit-learn 1.9.1](https://img.shields.io/badge/scikit--learn-1.9.1-F7931E?style=flat-square&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/) [![Streamlit 1.67.0](https://img.shields.io/badge/Streamlit-1.67.0-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](https://streamlit.io/) [![pytest 9.2.0](https://img.shields.io/badge/pytest-9.2.0-0A9EDC?style=flat-square&logo=pytest&logoColor=white)](https://docs.pytest.org/) [![Jupyter 1.1.1](https://img.shields.io/badge/Jupyter-1.1.1-F37626?style=flat-square&logo=jupyter&logoColor=white)](https://jupyter.org/) [![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE) [![CI](https://img.shields.io/github/actions/workflow/status/achrafS133/openaudit-hns-/ci.yml?branch=main&style=flat-square&logo=githubactions&label=CI)](https://github.com/achrafS133/openaudit-hns-/actions/workflows/ci.yml) [![Ollama](https://img.shields.io/badge/LLM-Ollama-black?style=flat-square)](https://ollama.com/) [![NVIDIA NIM](https://img.shields.io/badge/LLM-NVIDIA%20NIM%20(optional)-76B900?style=flat-square&logo=nvidia&logoColor=white)](https://build.nvidia.com/)
+<p align="center">
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11+"></a>
+  <a href="https://pandas.pydata.org/"><img src="https://img.shields.io/badge/pandas-3.1.1-150458?style=for-the-badge&logo=pandas&logoColor=white" alt="pandas 3.1.1"></a>
+  <a href="https://scikit-learn.org/"><img src="https://img.shields.io/badge/scikit--learn-1.9.1-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white" alt="scikit-learn 1.9.1"></a>
+  <a href="https://streamlit.io/"><img src="https://img.shields.io/badge/Streamlit-1.67.0-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit 1.67.0"></a>
+  <a href="https://docs.pytest.org/"><img src="https://img.shields.io/badge/pytest-9.2.0-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white" alt="pytest 9.2.0"></a>
+</p>
+
+<p align="center">
+  <a href="https://jupyter.org/"><img src="https://img.shields.io/badge/Jupyter-1.1.1-F37626?style=for-the-badge&logo=jupyter&logoColor=white" alt="Jupyter 1.1.1"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License: MIT"></a>
+  <a href="https://github.com/achrafS133/openaudit-hns-/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/achrafS133/openaudit-hns-/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI" alt="CI"></a>
+  <a href="https://ollama.com/"><img src="https://img.shields.io/badge/LLM-Ollama-000000?style=for-the-badge&logo=ollama&logoColor=white" alt="Ollama"></a>
+  <a href="https://build.nvidia.com/"><img src="https://img.shields.io/badge/LLM-NVIDIA%20NIM%20(optional)-76B900?style=for-the-badge&logo=nvidia&logoColor=white" alt="NVIDIA NIM"></a>
+</p>
 
 Dislog / DMD, Mission Control: detecting energy drifts. The shift files are synthetic. The target is simulated. Built by [ER-RAHOUTI Achraf](https://www.linkedin.com/in/achraf-errahouti/) ([GitHub](https://github.com/achrafS133)) and [SOUBAI Zakaria](https://www.linkedin.com/in/soubai-zakaria/) ([GitHub](https://github.com/zsoubai-eng)).
 
