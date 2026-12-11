@@ -1,0 +1,42 @@
+// OpenAudit - Real-time pipeline perspective (NOT SHIPPED). Product logos = illustration only.
+// Mermaid source: docs/architecture/diagrams/perspective-realtime-pipeline.mmd
+// Exported PNG: docs/img/perspective_realtime_pipeline_eraser.png
+
+direction right
+
+Live ingest (perspective) [color: #e8f4fc] {
+  Shift stream [icon: activity, label: "Flux de shifts (illustration)"]
+  Kafka [icon: kafka, label: "Apache Kafka · ingestion (illustration)"]
+}
+
+Medallion (perspective) [color: #fff4e6] {
+  Bronze [icon: database, label: "Bronze · données brutes"]
+  Silver [icon: database, label: "Silver · lignes validées"]
+  Gold [icon: file-spreadsheet, label: "Gold · schéma identique au batch"]
+}
+
+Scoring (shipped today) [color: #e8f4fc] {
+  Model [icon: scikit-learn, label: "Scoring calibré · src/model.py (livré)"]
+  Ranking [icon: pandas, label: "Classement · style submission.csv"]
+}
+
+Surfaces [color: #e8f4fc] {
+  Power BI [icon: power-bi, label: "KPI (illustration)"]
+  Streamlit [icon: streamlit, label: "Streamlit 8501 (livré)"]
+  Agent [icon: python, label: "Agent 8502 · outils déterministes (livré)"]
+}
+
+Human validation [color: #fff4e6, icon: clipboard-check, label: "Validation humaine · confirmer / rejeter · aucun arrêt automatique"]
+
+Shift stream > Kafka: événements
+Kafka > Bronze: ingestion
+Bronze > Silver: validation
+Silver > Gold: schéma batch
+Gold > Model: score
+Model > Ranking: score & rank
+Ranking > Power BI: KPI
+Ranking > Streamlit: priorités
+Ranking > Agent: chat ancré
+Power BI > Human validation: exceptions
+Streamlit > Human validation: file d'audit
+Agent > Human validation: explication

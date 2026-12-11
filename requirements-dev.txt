@@ -1,2 +1,3 @@
 # Optional: maintainer screenshot capture (not installed in CI)
 playwright==1.49.1
+qrcode[pil]==8.0

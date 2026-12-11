@@ -1,0 +1,12 @@
+{
+  "files.exclude": {
+    ".gitattributes": true,
+    ".env.example": true,
+    "AGENTS.md": true,
+    "CLAUDE.md": true,
+    "CITATION.cff": true,
+    "requirements-dev.txt": true,
+    "**/.pytest_cache": true
+  },
+  "explorer.excludeGitIgnore": false
+}
