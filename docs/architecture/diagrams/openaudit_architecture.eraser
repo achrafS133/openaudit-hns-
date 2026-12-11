@@ -26,7 +26,7 @@ Artifact [color: #1f4e79] {
 User surfaces [color: #c47b2b] {
   Streamlit app [icon: streamlit, label: ":8501 audit list"]
   Agent dashboard [icon: streamlit, label: ":8502 Q&A"]
-  CLI [icon: python, label: "run_cli.py"]
+  CLI [icon: python, label: "scripts/run_cli.py"]
 }
 
 Agent [color: #1f4e79] {

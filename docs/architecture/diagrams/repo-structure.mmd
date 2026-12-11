@@ -1,4 +1,4 @@
-%% Repository layout after chore/repo-structure (2026-12-01). Source of truth for folder names.
+%% Repository layout after chore/root-cleanup. Source of truth for folder names.
 flowchart TB
     classDef root fill:#1f4e79,color:#ffffff,stroke:#163a5c
     classDef code fill:#c47b2b,color:#ffffff,stroke:#8d5a1e
@@ -10,14 +10,14 @@ flowchart TB
         deliver["solution.ipynb"]
         sub["submission.csv (protected)"]
         cv["cv_metrics.csv (protected)"]
-        app["app.py · run_cli.py"]
+        app["app.py"]
     end
 
     subgraph ml [Runtime packages]
         src["src/"]
         agent["agent/"]
         data["data/raw/"]
-        scripts["scripts/"]
+        scripts["scripts/ · run_cli.py"]
         tests["tests/"]
     end
 
@@ -25,10 +25,10 @@ flowchart TB
         dIdx["README.md index"]
         dArch["architecture/ + diagrams/"]
         dCards["cards/ DATA + MODEL"]
-        dProd["product/ SPEC PLAN AGENT playbook PERSPECTIVE"]
+        dProd["product/ SPEC PLAN AGENT AGENTS playbook"]
         dPitch["pitch/"]
         dImg["img/"]
-        dInt["_internal/ facts progress"]
+        dInt["_internal/ facts progress CLAUDE"]
     end
 
     root --> ml

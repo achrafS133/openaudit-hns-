@@ -468,3 +468,13 @@ Branch `feat/streamlit-mission-control-ui`. Shared [`ui/theme.py`](../../ui/them
 ## Do not start
 
 No new stage. Savings page uses **user plant inputs** (illustrative defaults), not measured ROI.
+
+## Root cleanup prudent (`chore/root-cleanup`, 2026-12-11)
+
+Option 1 (prudent). Moved root stubs only: `AGENTS.md` → `docs/product/AGENTS.md`, `CLAUDE.md` → `docs/_internal/CLAUDE.md`, `run_cli.py` → `scripts/run_cli.py` (sys.path bootstrap + `project_root` data load). Updated README tree/links, `docs/README.md`, inventory, architecture Mermaid/SVG/eraser labels, pitch demo command, `tests/test_consistency.py`, `_facts.json`. Did **not** move `submission.csv`, `cv_metrics.csv`, `solution.ipynb`, or `app.py`.
+
+**Verify:** `pytest -q` → **106 passed**. `scripts/validate_submission.py` exit 0. `scripts/run_cli.py` exit 0 (train-only 1440/360 + top 10 eval scores, no eval metric). `submission.csv` sha256 **unchanged** `656b232ac7ddf2adcb502307e5053d9e477bec3bd34321e793f5daa76bab8842`. Pytest-regenerated `reports/audit_dashboard_2026-11-05.html` reverted.
+
+No push/merge without user **GO**.
+
+## Do not start

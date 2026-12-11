@@ -6,11 +6,11 @@ Project: **OpenAudit-HNS** — Dislog / DMD Mission Control, energy drift rankin
 
 | Doc | Why |
 | --- | --- |
-| [README.md](README.md) | Quick start, ports **8501** (app) / **8502** (agent) |
-| [docs/product/SPEC.md](docs/product/SPEC.md) | Metrics rules, leakage, protected pins |
-| [docs/product/PLAN.md](docs/product/PLAN.md) | Implementation checklist |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | Ground rules, owners, checks |
-| [docs/_internal/_progress.md](docs/_internal/_progress.md) | Stage log — update when a stage ends, then STOP |
+| [README.md](../../README.md) | Quick start, ports **8501** (app) / **8502** (agent) |
+| [SPEC.md](../product/SPEC.md) | Metrics rules, leakage, protected pins |
+| [PLAN.md](../product/PLAN.md) | Implementation checklist |
+| [CONTRIBUTING.md](../../CONTRIBUTING.md) | Ground rules, owners, checks |
+| [_progress.md](_progress.md) | Stage log — update when a stage ends, then STOP |
 
 Cursor workspace rules: `.cursor/rules/openaudit.mdc` (if present locally).
 
@@ -30,4 +30,4 @@ Cursor workspace rules: `.cursor/rules/openaudit.mdc` (if present locally).
 
 ## Doc map
 
-[Index of all docs](docs/README.md) · [repo layout Mermaid](docs/architecture/diagrams/repo-structure.mmd).
+[Index of all docs](../README.md) · [repo layout Mermaid](../architecture/diagrams/repo-structure.mmd).

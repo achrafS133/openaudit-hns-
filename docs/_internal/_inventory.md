@@ -4,7 +4,7 @@
 
 Loaders (`agent/data.py` and the app) reject a non-numeric feature cell and name `sample_id`, the column, the value, and the file. The estimator still median-imputes a NaN and one-hot encodes an unknown segment with `handle_unknown="ignore"`. A frame that bypasses the loader still gets a probability in `[0, 1]`.
 
-`src/pipeline.py` is deprecated. `app.py` and `run_cli.py` do not import it. `src/data_gen.py` is not called by the app.
+`src/pipeline.py` is deprecated. `app.py` and `scripts/run_cli.py` do not import it. `src/data_gen.py` is not called by the app.
 
 ## Current solution
 
@@ -45,7 +45,7 @@ The notebook model is calibrated logistic regression: median impute, `StandardSc
 | `src/data_gen.py` | Synthetic generator. Not called by the app. Not the official CSVs. |
 | `src/__init__.py` | Empty. |
 | `README.md` | Install and demo for this prototype. Contains a machine-local path. |
-| `run_cli.py` | Fits `src.model`. Train-only report, then scores the evaluation file with no metric. |
+| `scripts/run_cli.py` | Fits `src.model`. Train-only report, then scores the evaluation file with no metric. |
 
 ### What the app does now
 
@@ -53,7 +53,7 @@ If a train or evaluation CSV is missing, the app names the files, says to export
 
 `src/pipeline.py` still contains the old uncalibrated logistic regression and the rules baseline. Nothing in the app or the CLI imports it.
 
-### `run_cli.py`
+### `scripts/run_cli.py`
 
 Missing official files raise an error and no rows are generated. An evaluation file that contains `target` is refused. The classification report is fit on a past slice of the train file only. The full train is then fit and applied to the evaluation file. The top 10 lines come from those scores. No metric is computed on the evaluation file.
 

@@ -201,7 +201,7 @@ def test_exported_coefficients_match_frozen_file(tmp_path: Path) -> None:
 
 def test_entrypoints_do_not_use_the_legacy_pipeline() -> None:
     app_source = (ROOT / "app.py").read_text(encoding="utf-8")
-    cli_source = (ROOT / "run_cli.py").read_text(encoding="utf-8")
+    cli_source = (ROOT / "scripts" / "run_cli.py").read_text(encoding="utf-8")
     assert "src.pipeline" not in app_source
     assert "src.pipeline" not in cli_source
     assert "data_gen" not in app_source
