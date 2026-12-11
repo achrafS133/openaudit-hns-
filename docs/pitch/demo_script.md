@@ -13,7 +13,7 @@
 ## 1. CLI sanity (1 min)
 
 ```powershell
-.\.venv\Scripts\python.exe run_cli.py
+.\.venv\Scripts\python.exe scripts\run_cli.py
 ```
 
 - Train-only day split report, then top 10 evaluation scores by rank.

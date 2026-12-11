@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="960" viewBox="0 0 1280 960" role="img" aria-label="OpenAudit-HNS architecture: train.csv to TimeSeriesSplit cross-validation to calibrated logistic to submission.csv to Streamlit app 8501, agent dashboard 8502 and run_cli.py, then human auditor. LLM routes and phrases; Python tools compute.">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="960" viewBox="0 0 1280 960" role="img" aria-label="OpenAudit-HNS architecture: train.csv to TimeSeriesSplit cross-validation to calibrated logistic to submission.csv to Streamlit app 8501, agent dashboard 8502 and scripts/run_cli.py, then human auditor. LLM routes and phrases; Python tools compute.">
   <rect width="1280" height="960" fill="#0a0a0b"/>
   <line x1="0" y1="1" x2="1280" y2="1" stroke="#ffffff" stroke-width="1" opacity="0.12"/>
 
@@ -64,7 +64,7 @@
 
   <!-- B8 cli -->
   <rect class="box" x="930" y="636" width="160" height="64" rx="8"/>
-  <text x="1010" y="664" class="t" text-anchor="middle">run_cli.py</text>
+  <text x="1010" y="664" class="t" text-anchor="middle">scripts/run_cli.py</text>
   <text x="1010" y="686" class="s" text-anchor="middle">terminal</text>
 
   <!-- B9 tools -->

@@ -23,7 +23,7 @@ Every number on this page is copied from [docs/_internal/_facts.json](docs/_inte
 
 [Overview](#overview) · [Why](#why-openaudit) · [Use cases](#use-cases) · [Architecture](#architecture) · [Agent](#agent) · [Data](#data-schema) · [Model](#model-and-evaluation) · [Quick start](#quick-start) · [Authors](#authors-and-roles)
 
-Spec: [docs/product/SPEC.md](docs/product/SPEC.md) · Plan: [docs/product/PLAN.md](docs/product/PLAN.md) · Agent: [docs/product/AGENT.md](docs/product/AGENT.md) · [`AGENTS.md`](AGENTS.md) · [`CLAUDE.md`](CLAUDE.md). Diagrams: [docs/architecture/ARCHITECTURE.md](docs/architecture/ARCHITECTURE.md). French perspective: [docs/product/PERSPECTIVE.fr.md](docs/product/PERSPECTIVE.fr.md). CI: [workflow](https://github.com/achrafS133/openaudit-hns-/actions/workflows/ci.yml) ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) — pytest + `validate_submission`.
+Spec: [docs/product/SPEC.md](docs/product/SPEC.md) · Plan: [docs/product/PLAN.md](docs/product/PLAN.md) · Agent: [docs/product/AGENT.md](docs/product/AGENT.md) · [`AGENTS.md`](docs/product/AGENTS.md) · [`CLAUDE.md`](docs/_internal/CLAUDE.md). Diagrams: [docs/architecture/ARCHITECTURE.md](docs/architecture/ARCHITECTURE.md). French perspective: [docs/product/PERSPECTIVE.fr.md](docs/product/PERSPECTIVE.fr.md). CI: [workflow](https://github.com/achrafS133/openaudit-hns-/actions/workflows/ci.yml) ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) — pytest + `validate_submission`.
 
 ## Contents
 
@@ -120,7 +120,7 @@ The checks a person would run on the three signals are in [docs/product/AUDIT_PL
 
 ## Architecture
 
-`train.csv` feeds day-blocked cross-validation; the calibrated logistic scores the evaluation file (no metric) and writes `submission.csv`. The app (8501), the agent dashboard (8502), and `run_cli.py` read that file and never rewrite it. The LLM routes and phrases; Python tools compute. A person decides.
+`train.csv` feeds day-blocked cross-validation; the calibrated logistic scores the evaluation file (no metric) and writes `submission.csv`. The app (8501), the agent dashboard (8502), and `scripts/run_cli.py` read that file and never rewrite it. The LLM routes and phrases; Python tools compute. A person decides.
 
 ![OpenAudit-HNS architecture: official files, day-blocked scoring, submission.csv, surfaces on ports 8501 and 8502, agent tools, and the human auditor](docs/img/architecture_dark.svg)
 
@@ -236,7 +236,7 @@ The table below copies mean and std from `cv_metrics.csv`, plus NDCG from `repor
 
 NDCG gain is `2^rel - 1` with binary relevance. The discount at 1-based rank `i` is `log2(i + 1)`. IDCG is the ideal order of that fold, cut to the same `k`. If IDCG is 0, NDCG is 0.
 
-`src/pipeline.py` is the old uncalibrated baseline. `app.py` and `run_cli.py` do not import it. `src/data_gen.py` is not called by the app and is not the official CSV pair.
+`src/pipeline.py` is the old uncalibrated baseline. `app.py` and `scripts/run_cli.py` do not import it. `src/data_gen.py` is not called by the app and is not the official CSV pair.
 
 ## What we deliberately did NOT do
 
@@ -265,7 +265,7 @@ Windows (PowerShell):
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe scripts\validate_submission.py
-.\.venv\Scripts\python.exe run_cli.py
+.\.venv\Scripts\python.exe scripts\run_cli.py
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe -m streamlit run app.py --server.port 8501 --server.headless true
 # App menu includes "Gains estimés" (pages/2_Gains_estimes.py): illustrative MAD savings from user inputs + OOF ranking.
@@ -289,7 +289,7 @@ On Linux and macOS, use `.venv/bin/python` instead of `.\.venv\Scripts\python.ex
 
 If `data/raw/energy_shifts_train.csv` or `data/raw/energy_shifts_evaluation.csv` is missing, the app and the CLI stop and name the files. They do not generate rows. The official files are already in this repository.
 
-`run_cli.py` in this stage exited 0. It printed a classification report on a train-only day split (1440 past days' rows / 360 future rows) and a top 10 of evaluation scores. It computed no metric on the evaluation file. The classification-report floats are that single split, not the 5-fold table above.
+`scripts/run_cli.py` in this stage exited 0. It printed a classification report on a train-only day split (1440 past days' rows / 360 future rows) and a top 10 of evaluation scores. It computed no metric on the evaluation file. The classification-report floats are that single split, not the 5-fold table above.
 
 ## Dashboard
 
@@ -334,7 +334,7 @@ Copy `.env.example` to `.env`. `.env` is gitignored. Leave `NVIDIA_API_KEY` empt
 | Command | What this stage observed |
 | --- | --- |
 | `python scripts/validate_submission.py` | Exit 0. `submission.csv: 600 rows, ranks and predictions match the score rule.` |
-| `python run_cli.py` | Exit 0. Train-only report, 1440 / 360, then a top 10 of evaluation scores. No evaluation metric. |
+| `python scripts/run_cli.py` | Exit 0. Train-only report, 1440 / 360, then a top 10 of evaluation scores. No evaluation metric. |
 | `python -m pytest -q` | 92 passed, 0 failed, ~10 seconds, Python 3.11 |
 | `python -m agent.cli` | Interactive. Empty line or `quit` stops. Not run this stage, because it waits for input. |
 | `python -m agent.explain` | Exports `agent/logistic_params.json` from the training file. Not run this stage, so that file was not rewritten. |
@@ -359,22 +359,23 @@ Annotated tree (tracked at this commit; see [docs/README.md](docs/README.md) for
 
 ```text
 openaudit-hns-/
-├── README.md, LICENSE, CITATION.cff, CONTRIBUTING.md, AGENTS.md, CLAUDE.md
+├── README.md, LICENSE, CITATION.cff, CONTRIBUTING.md
 ├── Makefile, requirements.txt, .env.example, .gitignore, .gitattributes
 ├── solution.ipynb, submission.csv, cv_metrics.csv   # deliverable + protected pins
-├── app.py, run_cli.py, pages/, ui/         # Streamlit 8501 (+ menu "Gains estimés"), shared theme
+├── app.py, pages/, ui/                    # Streamlit 8501 (+ menu "Gains estimés"), shared theme
 ├── src/                     # ML: model, features, CV, audit queue, savings
 ├── agent/                   # LLM agent tools, providers, dashboard (8502)
 ├── data/raw/                # official CSVs (no target on evaluation)
 ├── reports/                 # versioned metrics/OOF; reports/generated/ gitignored
-├── scripts/, tests/, .github/
+├── scripts/                 # validate_submission, export_cv, run_cli, …
+├── tests/, .github/
 └── docs/
     ├── README.md            # documentation index
     ├── architecture/        # ARCHITECTURE.md, diagrams/
     ├── cards/               # DATA_CARD, MODEL_CARD
-    ├── product/             # SPEC, PLAN, AGENT, playbook, PERSPECTIVE*
+    ├── product/             # SPEC, PLAN, AGENT, AGENTS, playbook, PERSPECTIVE*
     ├── pitch/, img/
-    └── _internal/           # _facts, _progress, release notes
+    └── _internal/           # _facts, _progress, CLAUDE, release notes
 ```
 
 Full inventory: [docs/_internal/_inventory.md](docs/_internal/_inventory.md).

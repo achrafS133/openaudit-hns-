@@ -1,6 +1,6 @@
-# Agent entry points (root stub)
+# Agent entry points
 
-Full operator guide: **[docs/product/AGENT.md](docs/product/AGENT.md)**. System diagrams: [docs/architecture/ARCHITECTURE.md](docs/architecture/ARCHITECTURE.md).
+Full operator guide: **[AGENT.md](AGENT.md)**. System diagrams: [ARCHITECTURE.md](../architecture/ARCHITECTURE.md).
 
 ## Commands (from repo root)
 
@@ -25,4 +25,4 @@ Tests: `tests/test_agent.py`, `tests/test_providers.py` (no network).
 
 ## Authors
 
-ER-RAHOUTI Achraf — agent implementation. SOUBAI Zakaria — audit vocabulary and playbook validation ([docs/product/AUDIT_PLAYBOOK.md](docs/product/AUDIT_PLAYBOOK.md), heuristics, not model output).
+ER-RAHOUTI Achraf — agent implementation. SOUBAI Zakaria — audit vocabulary and playbook validation ([AUDIT_PLAYBOOK.md](AUDIT_PLAYBOOK.md), heuristics, not model output).

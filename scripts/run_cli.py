@@ -3,10 +3,17 @@
 The official evaluation file has no target. No metric is computed on it.
 """
 
+from __future__ import annotations
+
+import sys
 from pathlib import Path
 
 import pandas as pd
 from sklearn.metrics import classification_report
+
+_ROOT = Path(__file__).resolve().parents[1]
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
 
 from src.model import (
     fit_calibrated_logistic,
@@ -17,7 +24,6 @@ from src.model import (
     rank_scores,
 )
 
-DATA_DIR = Path(__file__).resolve().parent / "data"
 TEST_DAYS_SHARE = 0.2  # derniers 20 % des jours = futur simulé
 
 
@@ -30,10 +36,10 @@ def temporal_split(train: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
 
 
 def main() -> None:
-    message = missing_official_message(DATA_DIR)
+    message = missing_official_message()
     if message:
         raise FileNotFoundError(message)
-    train, evaluation = load_shift_tables(DATA_DIR)
+    train, evaluation = load_shift_tables()
 
     past, future = temporal_split(train)
     model_val = fit_calibrated_logistic(past)

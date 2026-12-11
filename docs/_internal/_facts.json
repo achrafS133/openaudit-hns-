@@ -299,7 +299,7 @@
       "stdout": "submission.csv: 600 rows, ranks and predictions match the score rule."
     },
     "run_cli": {
-      "command": ".\\.venv\\Scripts\\python.exe run_cli.py",
+      "command": ".\\.venv\\Scripts\\python.exe scripts\\run_cli.py",
       "exit_code": 0,
       "past_rows": 1440,
       "future_rows": 360,
