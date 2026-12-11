@@ -122,13 +122,9 @@ The checks a person would run on the three signals are in [docs/product/AUDIT_PL
 
 `train.csv` feeds day-blocked cross-validation; the calibrated logistic scores the evaluation file (no metric) and writes `submission.csv`. The app (8501), the agent dashboard (8502), and `scripts/run_cli.py` read that file and never rewrite it. The LLM routes and phrases; Python tools compute. A person decides.
 
-![OpenAudit-HNS architecture: official files, day-blocked scoring, submission.csv, surfaces on ports 8501 and 8502, agent tools, and the human auditor](docs/img/architecture_dark.svg)
-
-*Primary figure — Mermaid source of truth: [docs/architecture/diagrams/architecture.mmd](docs/architecture/diagrams/architecture.mmd).*
-
 ![Eraser render of the OpenAudit batch architecture (navy/amber `#1f4e79`/`#c47b2b`): official files, day-blocked scoring, submission.csv, surfaces on ports 8501/8502, agent tools, and the human auditor; tool logos used for stack clarity only, no partnership or endorsement](docs/img/openaudit_architecture.png)
 
-*Eraser render — [Eraser workspace](https://app.eraser.io/workspace/h2NknFh4Wf4ofFw8TxvK?diagram=wjj3pfYit66H_RJy8x8P) · DSL [docs/architecture/diagrams/openaudit_architecture.eraser](docs/architecture/diagrams/openaudit_architecture.eraser). Full diagram set (sequence, entity, pipeline, provider chain, human validation): [docs/architecture/ARCHITECTURE.md](docs/architecture/ARCHITECTURE.md).*
+*[Eraser workspace](https://app.eraser.io/workspace/h2NknFh4Wf4ofFw8TxvK?diagram=wjj3pfYit66H_RJy8x8P) · DSL [docs/architecture/diagrams/openaudit_architecture.eraser](docs/architecture/diagrams/openaudit_architecture.eraser) · Mermaid [docs/architecture/diagrams/architecture.mmd](docs/architecture/diagrams/architecture.mmd). Full diagram set: [docs/architecture/ARCHITECTURE.md](docs/architecture/ARCHITECTURE.md).*
 
 `EXPLAINABILITY`
 
@@ -409,11 +405,11 @@ The CSVs in this repository are synthetic. The target is simulated. They are not
 
 **Future perspectives (not shipped):** *local automation* — a scheduled job (Makefile/cron/Task Scheduler) that re-runs scoring + `validate_submission`, and a one-command Docker run of the app/agent; *cloud deployment* — the same batch pipeline and Streamlit surfaces on a generic managed container runtime with CSVs and `submission.csv` in object storage (GCP Cloud Run / Cloud Storage named only as illustrations). Synthetic data, simulated target, no plant integration, no automatic line shutdown — a person decides; the LLM only routes/phrases, Python tools compute. *Local automation* and *cloud deployment* are text-only in [docs/product/PERSPECTIVE.md](docs/product/PERSPECTIVE.md) ([fr](docs/product/PERSPECTIVE.fr.md)) (no diagram assets). A generic *real-time data* extension (event source → stream processor → same scoring/ranking contract → HITL) is sketched below — [full narrative](docs/product/PERSPECTIVE.md#real-time-data-perspective-not-shipped).
 
-![OpenAudit real-time perspective — light mode, not shipped (Kafka, Medallion, GitHub Actions, MLflow, Power BI as illustrations)](docs/img/realtime_perspective_light.svg)
+![Perspective real-time pipeline (Eraser logos, illustration): Kafka, Medallion Bronze/Silver/Gold, calibrated scoring, Power BI, Streamlit 8501, agent 8502, human validation — not shipped](docs/img/perspective_realtime_pipeline_eraser.png)
 
-![Eraser render — light mode with Kafka, Medallion, GitHub Actions, MLflow, Power BI logos (illustration)](docs/img/realtime_perspective_eraser.png)
+![Perspective cloud GCP (Eraser logos, illustration): Scheduler, scoring job, Cloud Storage, Cloud Run for Streamlit/agent, human decision — illustrative, not deployed](docs/img/perspective_cloud_gcp_eraser.png)
 
-*[Eraser workspace](https://app.eraser.io/workspace/NZV89msO10kMmA21q9g1) · DSL [docs/architecture/diagrams/realtime_perspective.eraser](docs/architecture/diagrams/realtime_perspective.eraser) · Mermaid [docs/architecture/diagrams/realtime-perspective.mmd](docs/architecture/diagrams/realtime-perspective.mmd). Dark SVG: [docs/img/realtime_perspective_dark.svg](docs/img/realtime_perspective_dark.svg). Logos = examples, not partnerships.*
+*[Eraser workspace](https://app.eraser.io/workspace/NZV89msO10kMmA21q9g1) · DSL [perspective-realtime-pipeline.eraser](docs/architecture/diagrams/perspective-realtime-pipeline.eraser) · [perspective-cloud-gcp.eraser](docs/architecture/diagrams/perspective-cloud-gcp.eraser). Logos = examples, not partnerships.*
 
 ## Design inspirations
 

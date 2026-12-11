@@ -20,7 +20,7 @@ Repository: [achrafS133/openaudit-hns-](https://github.com/achrafS133/openaudit-
 
 - **Ranking quality:** NDCG at 5%, 10%, and 20% cutoffs (`reports/cv_metrics_flat.csv`). **Capacity curve** and **line share** views via `src/capacity.py` on pooled OOF scores (1500 rows).
 - **Agent:** Eight Python tools (`top_k`, `explain_row`, `segment_summary`, `compare_segments`, `compare_days`, `daily_audit_plan`, `audit_dashboard`, `audit_devis_pdf`). **LLM routes and phrases only;** tools compute numbers; ungrounded figures are dropped. Default **Ollama** (`LLM_PROVIDER` unset); optional **NVIDIA**; **rules fallback** if providers fail.
-- **Documentation:** English **README**, dark minimal hero (`docs/img/banner.svg`), primary architecture figure (`docs/img/architecture_dark.svg`), Eraser renders, six Mermaid diagrams under `docs/architecture/diagrams/`. French perspective notes: `docs/product/PERSPECTIVE.fr.md`.
+- **Documentation:** English **README**, dark minimal hero (`docs/img/banner.svg`), primary architecture figure (`docs/img/openaudit_architecture.png`), Eraser renders, six Mermaid diagrams under `docs/architecture/diagrams/`. French perspective notes: `docs/product/PERSPECTIVE.fr.md`.
 - **Pitch pack:** `docs/pitch/` (2-minute pitch, slides outline, demo script, jury Q&A).
 - **Cards:** `docs/cards/MODEL_CARD.md`, `docs/cards/DATA_CARD.md` — grounded in `reports/cv_metrics.csv` and `docs/_internal/_facts.json`.
 - **License:** MIT (both authors). **CI:** GitHub Actions — `pytest` + `scripts/validate_submission.py` on push/PR to `main`.

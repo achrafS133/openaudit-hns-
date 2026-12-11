@@ -8,10 +8,9 @@ Default artwork is **dark mode**: near-black canvas, white typography, gray acce
 |-------|--------|----------|
 | [`banner.svg`](banner.svg) | **Default** — minimal dark hero | README hero, juror PDFs, print |
 | [`social_preview.svg`](social_preview.svg) | **Default** — centered dark card | GitHub / Open Graph preview |
-| [`architecture_dark.svg`](architecture_dark.svg) | **Default** — minimal dark architecture figure (near-black, white text, gray edges) matching the hero. Flow: train/eval CSVs → TimeSeriesSplit → calibrated logistic → submission.csv → app 8501 / agent 8502 / scripts/run_cli.py → human | README Architecture section |
-| [`realtime_perspective_light.svg`](realtime_perspective_light.svg) | **Default (perspective)** — light mode figure. Illustrations: Kafka, Medallion bronze/silver/gold, GitHub Actions CI, `src/model.py`, MLflow, Power BI, Streamlit 8501 / agent 8502 → HITL. Not shipped. Mermaid `docs/architecture/diagrams/realtime-perspective.mmd` | README + `docs/product/PERSPECTIVE.md` |
-| [`realtime_perspective_dark.svg`](realtime_perspective_dark.svg) | **Alternate** — dark minimal figure (legacy generic queue flow) | Archive / comparison |
-| [`openaudit_architecture.png`](openaudit_architecture.png) | Navy/amber Eraser render (`#1f4e79`, `#c47b2b`) | Alternate / reference; linked from README |
+| [`openaudit_architecture.png`](openaudit_architecture.png) | Eraser batch architecture (navy/amber) | README Architecture |
+| [`perspective_realtime_pipeline_eraser.png`](perspective_realtime_pipeline_eraser.png) | Eraser real-time perspective (logos) | README Perspective · PERSPECTIVE.md |
+| [`perspective_cloud_gcp_eraser.png`](perspective_cloud_gcp_eraser.png) | Eraser GCP cloud perspective (logos) | README Perspective · PERSPECTIVE.md |
 | [`archive/banner_tech_temple.svg`](archive/banner_tech_temple.svg) | **Deprecated** — ornate tech-temple (navy/orange, Drift Radar) | History only; never use in README hero or OG |
 | [`archive/social_preview_tech_temple.svg`](archive/social_preview_tech_temple.svg) | **Deprecated** — temple social variant | History only; do not use for OG tags |
 

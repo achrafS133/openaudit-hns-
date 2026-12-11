@@ -38,21 +38,19 @@ What would **not** change:
 
 Also a **perspective only**, and **not shipped** — nothing here is implemented today. This extends the **batch** path to event-driven data. **Kafka, Medallion layers, GitHub Actions, MLflow, and Power BI are named only as familiar illustrations** — not partnerships and not plant commitments.
 
-Primary figure (light): [`docs/img/realtime_perspective_light.svg`](../img/realtime_perspective_light.svg). Mermaid: [`docs/architecture/diagrams/realtime-perspective.mmd`](../architecture/diagrams/realtime-perspective.mmd). Older dark figure: [`docs/img/realtime_perspective_dark.svg`](../img/realtime_perspective_dark.svg).
+Figures (Eraser, illustration only): [`perspective_realtime_pipeline_eraser.png`](../img/perspective_realtime_pipeline_eraser.png), [`perspective_cloud_gcp_eraser.png`](../img/perspective_cloud_gcp_eraser.png). Mermaid sources: [`perspective-realtime-pipeline.mmd`](../architecture/diagrams/perspective-realtime-pipeline.mmd), [`perspective-cloud-gcp.mmd`](../architecture/diagrams/perspective-cloud-gcp.mmd).
 
-![OpenAudit real-time perspective — light mode (not shipped)](../img/realtime_perspective_light.svg)
+![Perspective real-time pipeline (Eraser logos, not shipped)](../img/perspective_realtime_pipeline_eraser.png)
 
 - **Ingest (illustration):** shift *event source* → **Apache Kafka** (example broker).
 - **Medallion (illustration):** **Bronze** raw landing → **Silver** validation → **Gold** features with the **same schema** as batch (`consumption_gap_pct`, `idle_time_pct`, `load_variability_pct`, `segment`).
-- **CI/CD (illustration):** **GitHub Actions** runs the same gates as today (`pytest`, `validate_submission`) before promoting scoring artifacts — still **no evaluation `target` leakage**.
 - **Scoring (shipped contract):** **`src/model.py`** calibrated ranking → refreshed `submission.csv`-style rows.
-- **Registry (illustration):** **MLflow** stores the trained model, CV metrics, and run metadata (not from the 600-row eval set).
-- **Surfaces:** **Power BI** (illustration) for KPI views; **Streamlit 8501** and **agent 8502** (shipped today); chatbot path **reads model + metrics from MLflow** in this perspective sketch — tools still compute live numbers from ranked data; the **LLM only routes and phrases**.
+- **Surfaces:** **Power BI** (illustration); **Streamlit 8501** and **agent 8502** (shipped today); the **LLM only routes and phrases**.
 - **Human-in-the-loop:** confirm / dismiss — **no automatic line shutdown**.
 
-![Eraser render — light mode with product logos (illustration only)](../img/realtime_perspective_eraser.png)
+![Perspective cloud GCP (Eraser logos, illustrative, not deployed)](../img/perspective_cloud_gcp_eraser.png)
 
-*Eraser: [workspace](https://app.eraser.io/workspace/NZV89msO10kMmA21q9g1) · DSL [`docs/architecture/diagrams/realtime_perspective.eraser`](../architecture/diagrams/realtime_perspective.eraser). Official icons: Apache Kafka, GitHub Actions, MLflow, Power BI, scikit-learn, pandas, Streamlit, Python.*
+*Eraser: [workspace](https://app.eraser.io/workspace/NZV89msO10kMmA21q9g1) · DSL [`perspective-realtime-pipeline.eraser`](../architecture/diagrams/perspective-realtime-pipeline.eraser) · [`perspective-cloud-gcp.eraser`](../architecture/diagrams/perspective-cloud-gcp.eraser). Logos = examples, not partnerships.*
 
 As with the rest of this document, the data is **synthetic**, the target is **simulated**, there is **no real plant integration**, and **none of this is implemented today**.
 

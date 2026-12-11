@@ -25,7 +25,7 @@ MUTED = (120, 120, 120)
 WHITE = (255, 255, 255)
 
 IMG_IN_MD = re.compile(r"!\[([^\]]*)\]\(([^)]+)\)")
-SVG_FALLBACK = {"architecture_dark.svg": "openaudit_architecture.png"}
+SVG_FALLBACK: dict[str, str] = {}
 ASSETS = ROOT / "docs" / "rapport" / "assets"
 COVER_BG = ASSETS / "cover_bg.jpg"
 # Cover layout (mm) — A4 210x297, everything centred on X = 105

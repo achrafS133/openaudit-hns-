@@ -38,21 +38,19 @@ Ce qui ne changerait **pas** :
 
 Également une **perspective seulement**, et **non livré**. Extension **batch** → flux : **Kafka, Medallion (bronze/silver/gold), GitHub Actions, MLflow et Power BI** sont cités **comme illustrations familières** — pas un engagement usine ni un partenariat.
 
-Figure principale (clair) : [`docs/img/realtime_perspective_light.svg`](../img/realtime_perspective_light.svg). Mermaid : [`docs/architecture/diagrams/realtime-perspective.mmd`](../architecture/diagrams/realtime-perspective.mmd).
+Figures (Eraser, illustration) : [`perspective_realtime_pipeline_eraser.png`](../img/perspective_realtime_pipeline_eraser.png), [`perspective_cloud_gcp_eraser.png`](../img/perspective_cloud_gcp_eraser.png). Sources Mermaid : [`perspective-realtime-pipeline.mmd`](../architecture/diagrams/perspective-realtime-pipeline.mmd), [`perspective-cloud-gcp.mmd`](../architecture/diagrams/perspective-cloud-gcp.mmd).
 
-![Perspective temps réel OpenAudit — mode clair (non livré)](../img/realtime_perspective_light.svg)
+![Perspective pipeline temps réel (logos Eraser, non livré)](../img/perspective_realtime_pipeline_eraser.png)
 
 - **Ingestion (illustration) :** source d'événements → **Apache Kafka**.
 - **Medallion (illustration) :** bronze → silver → or ; même schéma de features que le batch.
-- **CI/CD (illustration) :** **GitHub Actions** — `pytest`, `validate_submission` ; **pas de fuite** sur les 600 lignes sans `target`.
 - **Score (contrat livré) :** `src/model.py` → classement façon `submission.csv`.
-- **Registre (illustration) :** **MLflow** — modèle, métriques CV, artefacts d'entraînement.
-- **Surfaces :** **Power BI** (illustration) ; **Streamlit 8501** / **agent 8502** (livrés) ; piste chatbot qui **lit modèle + métriques dans MLflow** — les outils calculent ; le LLM reformule seulement.
+- **Surfaces :** **Power BI** (illustration) ; **Streamlit 8501** / **agent 8502** (livrés) ; le LLM reformule seulement.
 - **HITL** — confirmer / écarter ; **pas d'arrêt de ligne automatique**.
 
-![Rendu Eraser — mode clair avec logos (illustration)](../img/realtime_perspective_eraser.png)
+![Perspective cloud GCP (logos Eraser, illustratif, non déployé)](../img/perspective_cloud_gcp_eraser.png)
 
-*[Workspace Eraser](https://app.eraser.io/workspace/NZV89msO10kMmA21q9g1) · Kafka, GitHub Actions, MLflow, Power BI, etc. — exemples seulement.*
+*[Workspace Eraser](https://app.eraser.io/workspace/NZV89msO10kMmA21q9g1) · DSL [`perspective-realtime-pipeline.eraser`](../architecture/diagrams/perspective-realtime-pipeline.eraser) · [`perspective-cloud-gcp.eraser`](../architecture/diagrams/perspective-cloud-gcp.eraser). Logos = exemples, pas de partenariat.*
 
 Comme dans le reste de ce document, les données sont **synthétiques**, la cible est **simulée**, il n'y a **aucune intégration usine réelle**, et **rien de tout cela n'est implémenté aujourd'hui**.
 

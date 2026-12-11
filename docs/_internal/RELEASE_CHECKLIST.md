@@ -31,7 +31,7 @@ Every item below was verified against the files on disk on 2026-11-30 (branch `c
 | 19 | `docs/_private` gitignored | PASS | `.gitignore` lists `docs/_private/`; `REALTIME_ARCHITECTURE_BRIDGE.md` and `realtime-openaudit-bridge.mmd` are untracked. |
 | 20 | `docs/product/PERSPECTIVE.md` generic only | PASS | Forward-view, not-shipped framing; prior work described without reproducing architecture, figures, or report text. |
 | 21 | Mermaid diagrams present | PASS | 6 tracked `.mmd` under `docs/architecture/diagrams/`: architecture, agent-sequence, ml-pipeline, provider-chain, human-validation, schema. |
-| 22 | Architecture figures linked | PASS | `docs/img/architecture_dark.svg` (default, minimal dark) and `docs/img/openaudit_architecture.png` (Eraser render) linked from both READMEs; agent-sequence PNG linked. |
+| 22 | Architecture figures linked | PASS | `docs/img/openaudit_architecture.png` (Eraser render) linked from both READMEs; agent-sequence PNG linked. |
 | 23 | `banner.svg` minimal dark bilingual | PASS | Near-black `#0a0a0b`, white title "OpenAudit-HNS", EN + FR subtitles ("Mission Control · Energy drift ranking" / "Classement des dérives énergétiques"). |
 | 24 | LLM-never-computes framing intact | PASS | README, PERSPECTIVE, `_facts.json`, CONTRIBUTING all state the LLM routes/phrases only; Python computes scores, ranks, metrics. |
 | 25 | App screenshots `docs/img/app-*.png` | OPEN (not a failure) | No `app-*.png` captured. Tracked as a known open item below; does not block the deliverable. |

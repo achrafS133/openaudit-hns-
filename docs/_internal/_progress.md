@@ -488,3 +488,11 @@ Option 2. Moved `solution.ipynb` → `notebooks/solution.ipynb` and `cv_metrics.
 No push/merge without user **GO**.
 
 ## Do not start
+
+## README figures cleanup (`chore/readme-figures`, 2026-12-11)
+
+Removed low-quality SVG/PNG figures from README / PERSPECTIVE / rapport: `architecture_dark.svg`, `realtime_perspective_light.svg`, `realtime_perspective_dark.svg`, `realtime_perspective_eraser.png`, Mermaid-only `perspective_*.png`. Kept Eraser pipelines: `openaudit_architecture.png`, `perspective_realtime_pipeline_eraser.png`, `perspective_cloud_gcp_eraser.png`, agent sequence PNG. Regenerated `RAPPORT_OPENAUDIT.pdf`. **pytest 106 passed**. `submission.csv` sha256 unchanged.
+
+No push/merge without user **GO**.
+
+## Do not start

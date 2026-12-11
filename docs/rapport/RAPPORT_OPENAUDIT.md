@@ -123,7 +123,7 @@ Détails : [SPEC.md](../product/SPEC.md), section README « What we deliberately
 
 ### 4.1 Flux bout-en-bout
 
-![Architecture OpenAudit - fichiers officiels, scoring, submission, surfaces 8501/8502, auditeur humain](../img/architecture_dark.svg)
+![Architecture OpenAudit - fichiers officiels, scoring, submission, surfaces 8501/8502, auditeur humain](../img/openaudit_architecture.png)
 
 Figure - flux batch : train et éval, TimeSeriesSplit, logistique calibrée, submission.csv, applications 8501 et 8502, décision humaine.
 
